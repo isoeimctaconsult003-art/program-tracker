@@ -1470,11 +1470,19 @@ function renderOverview(st, board){
     .slice().sort((a,b) => a.date.localeCompare(b.date) ||
       String(a.time || "").localeCompare(String(b.time || "")) ||
       String(a.shift || "").localeCompare(String(b.shift || "")));
-  const b = up[0];
-  if (b) {
+
+  let heroIndex = 0;
+  const drawScheduleHero = () => {
+    if (!up.length) {
+      $("fcards").innerHTML = '<div class="schedule-hero-empty"><b>No upcoming schedules</b><p class="sub">There are no active schedules coming up for this account.</p><button type="button" id="heroBook">Book a schedule</button></div>';
+      const book = $("heroBook");
+      if (book) book.onclick = () => { show("cal"); openBook(isoToday()); };
+      return;
+    }
+    heroIndex = Math.max(0, Math.min(heroIndex, up.length - 1));
+    const b = up[heroIndex];
     const dateObj = new Date(b.date + "T00:00:00");
-    const todayObj = new Date(today + "T00:00:00");
-    const dayDiff = Math.round((dateObj - todayObj) / 86400000);
+    const dayDiff = Math.round((dateObj - new Date(today + "T00:00:00")) / 86400000);
     const dateLabel = dayDiff === 0 ? "TODAY" : dayDiff === 1 ? "TOMORROW" : "UPCOMING";
     const dateText = dateObj.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
     const timeText = String(b.time || "Time not set").trim();
@@ -1482,8 +1490,8 @@ function renderOverview(st, board){
     const assigned = b.assigneeName || b.consultant || "Unassigned";
     const agenda = (b.programs || []).join(", ") || "Scheduled visit";
     const participants = (b.participation || []).join(", ") || "Not specified";
-    $("fcards").innerHTML = `<article class="schedule-hero">
-      <div class="schedule-hero-top"><span class="schedule-hero-kicker">NEXT UP · ${dateLabel}</span><span class="schedule-hero-shift">${esc(shiftText)}</span></div>
+    $("fcards").innerHTML = `<article class="schedule-hero" aria-label="Upcoming schedule">
+      <div class="schedule-hero-top"><span class="schedule-hero-kicker">NEXT UP · ${dateLabel} · ${heroIndex+1} / ${up.length}</span><span class="schedule-hero-shift">${esc(shiftText)}</span></div>
       <div class="schedule-hero-time"><strong>${esc(timeText)}</strong><span>${esc(dateText)}</span></div>
       <div class="schedule-hero-program">${esc(agenda)}</div>
       <div class="schedule-hero-school">${esc(b.school || "School not specified")}</div>
@@ -1495,12 +1503,20 @@ function renderOverview(st, board){
         ${b.resources ? '<div class="schedule-hero-field wide"><small>Resources</small><b>' + esc(b.resources) + '</b></div>' : ''}
       </div>
       <div class="schedule-hero-actions"><button type="button" data-go="cal">View details</button><button type="button" class="secondary" data-go="mysch">All schedules</button></div>
+      <div class="schedule-swipe-hint">← Previous · Next →</div>
     </article>`;
-  } else {
-    $("fcards").innerHTML = '<div class="schedule-hero-empty"><b>No upcoming schedules</b><p class="sub">There are no active schedules coming up for this account.</p><button type="button" id="heroBook">Book a schedule</button></div>';
-    const book = $("heroBook"); if (book) book.onclick = () => { show("cal"); openBook(isoToday()); };
-  }
-
+    const card = $("fcards").querySelector(".schedule-hero");
+    let sx=0, sy=0;
+    card.addEventListener("touchstart",e=>{if(e.changedTouches.length){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;}},{passive:true});
+    card.addEventListener("touchend",e=>{
+      if(!e.changedTouches.length)return;
+      const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+      if(Math.abs(dx)<45 || Math.abs(dx)<Math.abs(dy))return;
+      if(dx>0 && heroIndex<up.length-1){heroIndex++;drawScheduleHero();}
+      else if(dx<0 && heroIndex>0){heroIndex--;drawScheduleHero();}
+    },{passive:true});
+  };
+  drawScheduleHero();
   $("rtot").textContent = "Total steps " + total;
   $("progressDone").textContent = donePct + "%";
   const stack = $("progressStack");
