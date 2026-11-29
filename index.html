@@ -1074,7 +1074,7 @@ function evOn(items, d){
   });
   return out;
 }
-const fmt = d => NepaliPatro.formatBSDate(isoToBs(d), "dddd, D MMMM YYYY", {language:"np"});
+const fmt = d => NepaliPatro.formatBSDate(isoToBs(d), "dddd, D MMMM YYYY", {language:"en"});
 function dayPanel(items){
   const canDone = !!ME && (ME.role === "admin" || ME.role === "branch_admin" || ME.role === "cro");
   const ev = evOn(items, calSel), bk = bookingsOn(calSel), c = $("cc").value, br = $("cb").value, n = ev.length + bk.length;
@@ -1103,13 +1103,13 @@ function calendarView(){
   sel.value = v;
   if (ME && ME.role === "consultant") { sel.innerHTML = '<option value="">My schedule</option>'; sel.value = ""; }
   const items = calItems(), firstIso = bsToIso(calY,calM,1), first = new Date(firstIso+"T00:00:00"), days = NepaliPatro.getDaysInMonth(calY,calM), today = isoToday();
-  $("cmon").textContent = NepaliPatro.formatBSDate({year:calY,month:calM,day:1}, "MMMM YYYY", {language:"np"});
-  let h = ["आइत","सोम","मंगल","बुध","बिहि","शुक्र","शनि"].map(d => `<div class="ch">${d}</div>`).join("");
+  $("cmon").textContent = NepaliPatro.formatBSDate({year:calY,month:calM,day:1}, "MMMM YYYY", {language:"en"});
+  let h = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<div class="ch">${d}</div>`).join("");
   for (let i = 0; i < first.getDay(); i++) h += '<div class="cd off"></div>';
   for (let d = 1; d <= days; d++) {
     const iso = bsToIso(calY,calM,d), ev = evOn(items, iso), bk = bookingsOn(iso), n = ev.length + bk.length;
     const cl = ev.some(e => e.k === "close"), op = ev.some(e => e.k === "open");
-    h += `<div class="cd${iso === today ? " today" : ""}${iso === calSel ? " sel" : ""}" data-d="${iso}"${cellStyle(ev, bk)}><span class="dn">${NepaliPatro.toNepaliDigits(d)}</span>${n ? `<span class="cn">${n}</span>` : ""}<span class="dots">${cl ? '<i style="background:#c8423f"></i>' : ""}${op ? '<i style="background:#9a79df"></i>' : ""}${bk.length ? `<i style="background:${bk.every(b => b.status === "Done") ? "#2f9e77" : "#e0b100"}"></i>` : ""}</span></div>`;
+    h += `<div class="cd${iso === today ? " today" : ""}${iso === calSel ? " sel" : ""}" data-d="${iso}"${cellStyle(ev, bk)}><span class="dn">${d}</span>${n ? `<span class="cn">${n}</span>` : ""}<span class="dots">${cl ? '<i style="background:#c8423f"></i>' : ""}${op ? '<i style="background:#9a79df"></i>' : ""}${bk.length ? `<i style="background:${bk.every(b => b.status === "Done") ? "#2f9e77" : "#e0b100"}"></i>` : ""}</span></div>`;
   }
   $("cgrid").innerHTML = h;
   dayPanel(items);
