@@ -843,7 +843,7 @@ $("sres").onchange = e => {
 
 // ===== Bikram Sambat date display (AD remains the stored/API format) =====
 function adIsoToBS(iso){ if(!window.NepaliPatro||!iso)return null; const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m)return null; try{return NepaliPatro.convertADToBS([+m[1],+m[2],+m[3]]);}catch(e){return null;} }
-function bsDateText(iso,withWeekday=false){ const bs=adIsoToBS(iso); if(!bs)return String(iso||'–'); try{const label=NepaliPatro.formatBS(bs,'MMMM D, YYYY'); if(!withWeekday)return label+' BS'; const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/); const wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(+m[1],+m[2]-1,+m[3]).getDay()]; return wd+', '+label+' BS';}catch(e){return String(iso||'–');} }
+function bsDateText(iso,withWeekday=false){ const bs=adIsoToBS(iso); if(!bs)return String(iso||'–'); try{const label=NepaliPatro.formatBSDate(bs,'MMMM D, YYYY'); if(!withWeekday)return label+' BS'; const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/); const wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(+m[1],+m[2]-1,+m[3]).getDay()]; return wd+', '+label+' BS';}catch(e){return String(iso||'–');} }
 function bsMonthDays(y,m){return NepaliPatro.getDaysInMonth(y,m);}
 function bsMonthToAdIso(y,m,d){const ad=NepaliPatro.convertBSToAD({year:y,month:m,day:d});const z=n=>String(n).padStart(2,'0');return ad.getFullYear()+'-'+z(ad.getMonth()+1)+'-'+z(ad.getDate());}
 // Consolidated Insights & Tools: all records are still filtered by server-side role scope.
@@ -1106,7 +1106,7 @@ function calendarView(){
   sel.value = v;
   if (ME && ME.role === "consultant") { sel.innerHTML = '<option value="">My schedule</option>'; sel.value = ""; }
   const items = calItems(), firstAd = NepaliPatro.convertBSToAD({year:calY,month:calM,day:1}), days = bsMonthDays(calY,calM), today = isoToday();
-  $("cmon").textContent = NepaliPatro.formatBS({year:calY,month:calM,day:1},"MMMM YYYY") + " BS";
+  $("cmon").textContent = NepaliPatro.formatBSDate({year:calY,month:calM,day:1},"MMMM YYYY") + " BS";
   let h = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(d => `<div class="ch">${d}</div>`).join("");
   for (let i = 0; i < firstAd.getDay(); i++) h += '<div class="cd off"></div>';
   for (let d = 1; d <= days; d++) {
