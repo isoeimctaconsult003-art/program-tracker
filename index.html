@@ -1464,6 +1464,13 @@ document.addEventListener("click", e => {
   const i = $(b.dataset.eye), reveal = i.type === "password";
   i.type = reveal ? "text" : "password"; b.classList.toggle("on", reveal); b.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
 });
+// Keep a single visible sign-out control if responsive UI sections duplicate it.
+function keepOneSignOutControl(){
+  const matches=[...document.querySelectorAll("button,a,[role='button']")].filter(el=>/^(sign out|log out|logout)$/i.test((el.textContent||"").trim()));
+  matches.slice(1).forEach(el=>el.remove());
+}
+keepOneSignOutControl();
+new MutationObserver(keepOneSignOutControl).observe(document.body,{childList:true,subtree:true});
 $("signout").onclick = () => { if (typeof gs !== "undefined" && gs && !confirm("A trip is still being tracked on this device. Sign out anyway? Your trip data stays on this device.")) return; signOut("You have signed out."); };
 $("chpw").onclick = () => { ["pw_o", "pw_n", "pw_n2"].forEach(i => { $(i).value = ""; }); $("pw_msg").textContent = ""; $("pwd").showModal(); };
 $("pw_cancel").onclick = () => $("pwd").close();
