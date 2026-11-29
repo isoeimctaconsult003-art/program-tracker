@@ -1380,14 +1380,28 @@ function openVisitReport(scheduleId){
   dlg.querySelector('#visitReportForm').onsubmit=async e=>{e.preventDefault();const btn=dlg.querySelector('#vrSave'),msg=dlg.querySelector('#vrMessage');btn.disabled=true;btn.textContent='Saving…';const j=await post({action:'saveVisitReport',scheduleId,whatWasDone:dlg.querySelector('#vrDone').value,participantCount:dlg.querySelector('#vrParticipants').value,issues:dlg.querySelector('#vrIssues').value,nextAction:dlg.querySelector('#vrNext').value});btn.disabled=false;btn.textContent=old?'Save changes':'Submit report';if(!j.ok){msg.textContent=j.error||'Could not save report.';return;}dlg.close();await loadVisitReports();};
 }
 
+function schedulesVisibleToMe(){
+  const all = DATA.__schedules || [];
+  const role = String(ME && ME.role || "").toLowerCase();
+  if (role === "admin" || role === "cro") return all;
+  const email = String(ME && ME.email || "").trim().toLowerCase();
+  const name = String(ME && ME.name || "").trim().toLowerCase();
+  return all.filter(b => {
+    const assignedEmail = String(b.assigneeEmail || b.assignedEmail || "").trim().toLowerCase();
+    const assignedName = String(b.assigneeName || b.consultant || "").trim().toLowerCase();
+    if (email && assignedEmail) return assignedEmail === email;
+    return !!name && !!assignedName && assignedName === name;
+  });
+}
+
 function renderMyUpcomingSchedules(){
   const box = $("mySchedulesList");
   if (!box || !ME) return;
   const role = ME.role || "";
   $("mySchedulesTitle").textContent = role === "admin" ? "All assigned jobs" :
     (role === "branch_admin" || role === "cro") ? "Branch assigned jobs" : "My assigned jobs";
-  const rows = (DATA.__schedules || [])
-    .filter(b => b.date && !/done|cancel+ed/i.test(String(b.status || "")))
+  const rows = schedulesVisibleToMe()
+    .filter(b => b.date && b.date >= isoToday() && !/done|cancel+ed/i.test(String(b.status || "")))
     .slice()
     .sort((a,b) => a.date.localeCompare(b.date) ||
       String(a.shift || "").localeCompare(String(b.shift || "")) ||
@@ -1411,36 +1425,29 @@ function renderMySchedulePage(){
   const box = $("mySchedulePageList");
   if (!box || !ME) return;
   const role = ME.role || "";
-  const admin = role === "admin";
-  const branchScoped = role === "cro" || role === "branch_admin";
+  const admin = role === "admin" || role === "cro";
   const branchSelect = $("myScheduleBranch");
   const scope = $("myScheduleScope");
   if (admin) {
     branchSelect.disabled = false;
-    scope.textContent = "All users · all branches";
-  } else if (branchScoped) {
-    const own = ME.branch || "";
-    branchSelect.innerHTML = `<option value="${esc(own)}">${esc(own || "Your branch")}</option>`;
-    branchSelect.value = own;
-    branchSelect.disabled = true;
-    scope.textContent = (role === "cro" ? "CRO · " : "Branch administrator · ") + (own || "assigned branch");
+    scope.textContent = role === "cro" ? "CRO · All users · all branches" : "All users · all branches";
   } else {
-    branchSelect.innerHTML = '<option value="">My bookings</option>';
+    branchSelect.innerHTML = '<option value="">My assigned schedules</option>';
     branchSelect.value = "";
     branchSelect.disabled = true;
     scope.textContent = "Only schedules assigned to your login";
   }
   const branch = branchSelect.value;
-  const rows = (DATA.__schedules || []).filter(b => !branch || b.branch === branch)
+  const rows = schedulesVisibleToMe().filter(b => !branch || b.branch === branch)
     .slice().sort((a,b) => String(a.date||"").localeCompare(String(b.date||"")) || String(a.shift||"").localeCompare(String(b.shift||"")));
   if (!rows.length) { box.innerHTML = '<div class="my-schedules-empty">No booked programs found for this selection.</div>'; return; }
   box.innerHTML = '<div class="my-schedules-scroll"><table><thead><tr><th>Date</th><th>School</th><th>Program</th><th>Shift / time</th>' +
-    (admin || branchScoped ? '<th>Assigned to</th>' : '') + '<th>Branch</th><th>Status</th><th>Visit report</th></tr></thead><tbody>' + rows.map(b =>
+    (admin ? '<th>Assigned to</th>' : '') + '<th>Branch</th><th>Status</th><th>Visit report</th></tr></thead><tbody>' + rows.map(b =>
       '<tr><td><b>' + esc(b.date || "–") + '</b>' + (b.bs ? '<div class="sub">BS: ' + esc(b.bs) + '</div>' : '') + '</td>' +
       '<td style="white-space:normal;min-width:150px">' + esc(b.school || "–") + '</td>' +
       '<td style="white-space:normal;min-width:170px">' + esc((b.programs || []).join(", ") || "–") + '</td>' +
       '<td>' + esc([b.shift,b.time].filter(Boolean).join(" · ") || "–") + '</td>' +
-      (admin || branchScoped ? '<td>' + esc(b.assigneeName || b.consultant || "–") + '</td>' : '') +
+      (admin ? '<td>' + esc(b.assigneeName || b.consultant || "–") + '</td>' : '') +
       '<td>' + esc(b.branch || "–") + '</td><td><span class="chip ' + (b.status === "Done" ? "ok" : "pa") + '">' + esc(b.status || "Booked") + '</span></td><td>' + ((DATA.__visitReports||[]).some(r=>r.scheduleId===b.id) ? '<span class="chip ok">Submitted</span> <button class="ghost sm" data-vr-edit="'+esc(b.id)+'">View / edit</button>' : '<span class="chip pa">Missing</span> <button class="sm" data-vr="'+esc(b.id)+'">Submit</button>') + '</td></tr>'
     ).join("") + '</tbody></table></div>';
 }
@@ -1458,7 +1465,7 @@ function renderOverview(st, board){
     '<div class="glance-tile"><b>' + active.length + '</b><span>Programs</span></div>' +
     '<div class="glance-tile"><b>' + all[0] + '</b><span>of ' + total + ' steps done</span></div>';
 
-  const up = (DATA.__schedules || [])
+  const up = schedulesVisibleToMe()
     .filter(b => b.date && b.date >= today && !/done|cancel+ed/i.test(String(b.status || "")))
     .slice().sort((a,b) => a.date.localeCompare(b.date) ||
       String(a.time || "").localeCompare(String(b.time || "")) ||
