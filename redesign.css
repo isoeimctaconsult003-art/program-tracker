@@ -327,3 +327,6 @@ html body #splash { display: none !important; }
   padding: 0 12px;
   box-sizing: border-box;
 }
+
+/* Keep account actions in the single Account panel only. */
+#me button#signout{display:none!important}#hubAcct #me button#signout{display:inline-flex!important}
