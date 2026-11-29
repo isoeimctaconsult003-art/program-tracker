@@ -1,4 +1,4 @@
-const CACHE_NAME = "third-eye-shell-v11";
+const CACHE_NAME = "third-eye-shell-v12";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./nepali-patro-js.umd.js?v=1", "./redesign.css?v=9", "./redesign.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
