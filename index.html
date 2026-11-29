@@ -530,7 +530,6 @@ body.locked .app{display:none}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="./nepali-patro-js.umd.js?v=1"></script>
 <script>
 // ====== Your Apps Script link ======
 const API_URL = "https://script.google.com/macros/s/AKfycbyUsqwypGpO6S99C6KviUGcw-lyjJlzbR0AhJOI4ZFihLoLpTvNLXz9CN4yI0X8Yhm7/exec";
@@ -765,7 +764,7 @@ async function load(){
   }
 }
 
-$("today").textContent = bsDateText(isoToday(), true) + " · AD " + isoToday();
+$("today").textContent = new Date().toLocaleDateString(undefined, {weekday: "long", year: "numeric", month: "long", day: "numeric"});
 $("ssel").onchange = () => { $("ss").value = $("ssel").value; schoolView(); };
 $("ss").oninput = schoolView; $("ss").onchange = schoolView;
 $("spsearch").oninput = () => { if (curSchool) schoolView0(); };
@@ -841,14 +840,9 @@ $("sres").onchange = e => {
   upload.hidden = status.value !== "Done" && status.value !== "Partially Done";
 };
 
-// ===== Bikram Sambat date display (AD remains the stored/API format) =====
-function adIsoToBS(iso){ if(!window.NepaliPatro||!iso)return null; const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m)return null; try{return NepaliPatro.convertADToBS([+m[1],+m[2],+m[3]]);}catch(e){return null;} }
-function bsDateText(iso,withWeekday=false){ const bs=adIsoToBS(iso); if(!bs)return String(iso||'–'); try{const label=NepaliPatro.formatBSDate(bs,'MMMM D, YYYY'); if(!withWeekday)return label+' BS'; const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/); const wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(+m[1],+m[2]-1,+m[3]).getDay()]; return wd+', '+label+' BS';}catch(e){return String(iso||'–');} }
-function bsMonthDays(y,m){return NepaliPatro.getDaysInMonth(y,m);}
-function bsMonthToAdIso(y,m,d){const ad=NepaliPatro.convertBSToAD({year:y,month:m,day:d});const z=n=>String(n).padStart(2,'0');return ad.getFullYear()+'-'+z(ad.getMonth()+1)+'-'+z(ad.getDate());}
 // Consolidated Insights & Tools: all records are still filtered by server-side role scope.
 let TOOL_NOTIFICATIONS=[], TOOL_CLAIMS=[], TOOL_AUDIT=[];
-const toolDate = v => { const s=String(v||""); return /^\d{4}-\d{2}-\d{2}/.test(s) ? bsDateText(s.slice(0,10)) : (isNaN(new Date(v))?s:bsDateText(new Date(v).toISOString().slice(0,10))); };
+const toolDate = v => { const d=new Date(v); return isNaN(d)?String(v||""):d.toLocaleDateString(); };
 async function loadToolsData(){
   const [n,c]=await Promise.all([post({action:"getDataSection",section:"notifications"}),post({action:"getDataSection",section:"costClaims"})]);
   TOOL_NOTIFICATIONS=n.ok?(n.data||[]):[]; TOOL_CLAIMS=c.ok?(c.data||[]):[];
@@ -1053,8 +1047,7 @@ $("tres").onclick = e => {
 
 
 // ===== Consultant calendar =====
-let _bsToday = NepaliPatro.getCurrentBSDate();
-let calY = _bsToday.year, calM = _bsToday.month, calSel = isoToday();
+let calY = new Date().getFullYear(), calM = new Date().getMonth(), calSel = isoToday();
 function consOf(t){
   const sn = t.school.toLowerCase(), pn = t.program.toLowerCase();
   let any = "";
@@ -1077,7 +1070,7 @@ function evOn(items, d){
   });
   return out;
 }
-const fmt = d => bsDateText(d, true);
+const fmt = d => new Date(d + "T00:00:00").toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "long", year: "numeric"});
 function dayPanel(items){
   const canDone = !!ME && (ME.role === "admin" || ME.role === "branch_admin" || ME.role === "cro");
   const ev = evOn(items, calSel), bk = bookingsOn(calSel), c = $("cc").value, br = $("cb").value, n = ev.length + bk.length;
@@ -1089,7 +1082,7 @@ function dayPanel(items){
   if (bk.length) h += sh("Booked schedules") + '<div class="scroll"><table><tr><th>Shift / time</th><th>School</th><th>Consultant</th><th>Agenda</th><th>Sub programs / service</th><th>Resources</th><th>Participation</th><th>Status</th><th></th></tr>' +
     bk.map(b => `<tr><td><b>${esc(b.shift)}</b><br>${esc(b.time)}</td><td>${esc(b.school)}</td><td>${esc(b.consultant)}</td><td>${esc((b.programs || []).join(", "))}</td><td>${short(b.subs)}</td><td>${esc(b.resources) || "–"}</td><td>${esc((b.participation || []).join(", ")) || "–"}</td><td><span class="chip" style="${b.status === "Done" ? "background:#2f9e77;color:#fff" : b.status === "Cancelled" ? "background:#e6e3f2;color:#6b7890" : "background:#ffe69a;color:#6b5200"}">${esc(b.status || "Booked")}</span></td><td style="white-space:nowrap">${b.invite ? `<a class="ghost" href="${esc(b.invite)}" target="_blank" rel="noopener">Invitation</a>` : `<button class="ghost" data-inv="${esc(b.id)}" style="margin:0 6px 0 0">Make invitation</button>`}${canDone ? `<button class="ghost" data-st="${esc(b.id)}" data-to="${b.status === "Done" || b.status === "Cancelled" ? "Booked" : "Done"}" style="margin:0 6px 0 0">${b.status === "Done" || b.status === "Cancelled" ? "Reopen" : "Mark done"}</button><button class="ghost" data-reschedule="${esc(b.id)}" style="margin:0 6px 0 0">Reschedule</button>${b.status === "Cancelled" ? "" : `<button class="ghost" data-st="${esc(b.id)}" data-to="Cancelled" style="margin:0 6px 0 0">Cancel</button>`}` : ""}${ME && ["admin","cro","branch_admin"].includes(ME.role) ? `<button class="ghost" data-del="${esc(b.id)}" style="margin:0">Delete</button>` : ""}</td></tr>`).join("") + "</table></div>";
   if (ev.length) h += sh("Target dates") + '<div class="scroll"><table><tr><th>School</th><th>Program</th><th>Consultant</th><th>Type</th><th>Discussion</th><th>Dates</th></tr>' +
-    ev.map(e => `<tr><td>${esc(e.t.school)}</td><td>${esc(e.t.program)}</td><td>${esc(e.t.cons)}</td><td><span class="chip" style="${kl[e.k][1]}">${kl[e.k][0]}</span></td><td style="min-width:180px;max-width:320px">${esc(e.t.discussion) || "–"}</td><td>${esc(e.t.open ? bsDateText(e.t.open) : "–")} → ${esc(e.t.close ? bsDateText(e.t.close) : "–")}</td></tr>`).join("") + "</table></div>";
+    ev.map(e => `<tr><td>${esc(e.t.school)}</td><td>${esc(e.t.program)}</td><td>${esc(e.t.cons)}</td><td><span class="chip" style="${kl[e.k][1]}">${kl[e.k][0]}</span></td><td style="min-width:180px;max-width:320px">${esc(e.t.discussion) || "–"}</td><td>${esc(e.t.open) || "–"} → ${esc(e.t.close) || "–"}}</td></tr>`).join("") + "</table></div>";
   if (!n) h += '<p class="sub">Nothing scheduled on this day for this selection.</p>';
   $("cday").innerHTML = h;
 }
@@ -1105,12 +1098,12 @@ function calendarView(){
   sel.innerHTML = '<option value="">All consultants</option>' + (br ? og(br, BRANCH[br]) : og("Kathmandu branch", BRANCH.Kathmandu) + og("Itahari branch", BRANCH.Itahari) + og("Other", [...oth].sort()));
   sel.value = v;
   if (ME && ME.role === "consultant") { sel.innerHTML = '<option value="">My schedule</option>'; sel.value = ""; }
-  const items = calItems(), firstAd = NepaliPatro.convertBSToAD({year:calY,month:calM,day:1}), days = bsMonthDays(calY,calM), today = isoToday();
-  $("cmon").textContent = NepaliPatro.formatBSDate({year:calY,month:calM,day:1},"MMMM YYYY") + " BS";
+  const items = calItems(), first = new Date(calY, calM, 1), days = new Date(calY, calM + 1, 0).getDate(), z = n => String(n).padStart(2, "0"), today = isoToday();
+  $("cmon").textContent = first.toLocaleDateString(undefined, {month: "long", year: "numeric"});
   let h = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(d => `<div class="ch">${d}</div>`).join("");
-  for (let i = 0; i < firstAd.getDay(); i++) h += '<div class="cd off"></div>';
+  for (let i = 0; i < first.getDay(); i++) h += '<div class="cd off"></div>';
   for (let d = 1; d <= days; d++) {
-    const iso = bsMonthToAdIso(calY,calM,d), ev = evOn(items, iso), bk = bookingsOn(iso), n = ev.length + bk.length;
+    const iso = calY + "-" + z(calM + 1) + "-" + z(d), ev = evOn(items, iso), bk = bookingsOn(iso), n = ev.length + bk.length;
     const cl = ev.some(e => e.k === "close"), op = ev.some(e => e.k === "open");
     h += `<div class="cd${iso === today ? " today" : ""}${iso === calSel ? " sel" : ""}" data-d="${iso}"${cellStyle(ev, bk)}><span class="dn">${d}</span>${n ? `<span class="cn">${n}</span>` : ""}<span class="dots">${cl ? '<i style="background:#c8423f"></i>' : ""}${op ? '<i style="background:#9a79df"></i>' : ""}${bk.length ? `<i style="background:${bk.every(b => b.status === "Done") ? "#2f9e77" : "#e0b100"}"></i>` : ""}</span></div>`;
   }
@@ -1118,9 +1111,9 @@ function calendarView(){
   dayPanel(items);
 }
 $("cgrid").onclick = e => { const c = e.target.closest("[data-d]"); if (c) { calSel = c.dataset.d; calendarView(); if (calSel >= isoToday()) openBook(calSel); } };
-$("cprev").onclick = () => { calM--; if (calM < 1) { calM = 12; calY--; } calendarView(); };
-$("cnext").onclick = () => { calM++; if (calM > 12) { calM = 1; calY++; } calendarView(); };
-$("ctod").onclick = () => { const d = NepaliPatro.getCurrentBSDate(); calY = d.year; calM = d.month; calSel = isoToday(); calendarView(); };
+$("cprev").onclick = () => { calM--; if (calM < 0) { calM = 11; calY--; } calendarView(); };
+$("cnext").onclick = () => { calM++; if (calM > 11) { calM = 0; calY++; } calendarView(); };
+$("ctod").onclick = () => { const d = new Date(); calY = d.getFullYear(); calM = d.getMonth(); calSel = isoToday(); calendarView(); };
 $("cc").onchange = calendarView;
 $("cb").onchange = () => { $("cc").value = ""; calendarView(); };
 
@@ -1341,7 +1334,7 @@ function renderMyUpcomingSchedules(){
     (role === "admin" || role === "branch_admin" || role === "cro" ? '<th>Assigned to</th>' : '') +
     '<th>Status</th><th>Visit report</th></tr></thead><tbody>' + rows.map(b => {
       const programsText = (b.programs || []).join(", ") || "–";
-      return '<tr><td><b>' + esc(bsDateText(b.date)) + '</b></td><td style="white-space:normal;min-width:150px">' + esc(b.school || "–") +
+      return '<tr><td><b>' + esc(b.date) + '</b></td><td style="white-space:normal;min-width:150px">' + esc(b.school || "–") +
         '</td><td style="white-space:normal;min-width:160px">' + esc(programsText) + '</td><td>' +
         esc([b.shift,b.time].filter(Boolean).join(" · ") || "–") + '</td>' +
         (role === "admin" || role === "branch_admin" || role === "cro" ? '<td>' + esc(b.assigneeName || b.consultant || "–") + '</td>' : '') +
@@ -1377,7 +1370,7 @@ function renderMySchedulePage(){
   if (!rows.length) { box.innerHTML = '<div class="my-schedules-empty">No booked programs found for this selection.</div>'; return; }
   box.innerHTML = '<div class="my-schedules-scroll"><table><thead><tr><th>Date</th><th>School</th><th>Program</th><th>Shift / time</th>' +
     (admin || branchScoped ? '<th>Assigned to</th>' : '') + '<th>Branch</th><th>Status</th><th>Visit report</th></tr></thead><tbody>' + rows.map(b =>
-      '<tr><td><b>' + esc(b.date ? bsDateText(b.date) : "–") + '</b>' + (b.bs ? '<div class="sub">BS: ' + esc(b.bs) + '</div>' : '') + '</td>' +
+      '<tr><td><b>' + esc(b.date || "–") + '</b>' + (b.bs ? '<div class="sub">BS: ' + esc(b.bs) + '</div>' : '') + '</td>' +
       '<td style="white-space:normal;min-width:150px">' + esc(b.school || "–") + '</td>' +
       '<td style="white-space:normal;min-width:170px">' + esc((b.programs || []).join(", ") || "–") + '</td>' +
       '<td>' + esc([b.shift,b.time].filter(Boolean).join(" · ") || "–") + '</td>' +
@@ -1420,7 +1413,7 @@ function renderOverview(st, board){
     options: {maintainAspectRatio: false, plugins: {legend: {display: false}, tooltip: {filter: i => i.datasetIndex === 1, callbacks: {title: i => tp[i[0].dataIndex].name, label: c => c.raw + "% complete"}}},
       scales: {x: {grid: {display: false}, border: {display: false}, ticks: {font: {size: 10}}}, y: {display: false, min: 0, max: 100}}}}));
   const soon = (DATA.__targets || []).filter(t => t.close && t.close >= today).sort((a, b) => a.close.localeCompare(b.close)).slice(0, 4);
-  $("soon").innerHTML = soon.map((t, i) => `<div class="sn"><span class="snic">${i + 1}</span><div><b>${esc(t.school)}</b><small>${esc(t.program)} · ${esc(bsDateText(t.close))}</small></div>${dueChip(t.close)}</div>`).join("") || '<p class="sub">No closing dates coming up.</p>';
+  $("soon").innerHTML = soon.map((t, i) => `<div class="sn"><span class="snic">${i + 1}</span><div><b>${esc(t.school)}</b><small>${esc(t.program)} · ${esc(t.close)}</small></div>${dueChip(t.close)}</div>`).join("") || '<p class="sub">No closing dates coming up.</p>';
 }
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g && g.dataset.go) show(g.dataset.go); });
 $("newbk").onclick = () => { show("cal"); openBook(isoToday()); };
