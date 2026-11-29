@@ -83,7 +83,7 @@
   q(".topbar").appendChild(hdr);
   $("rfBtn").onclick = () => $("rf").click(); $("bellBtn").onclick = () => go("hub", "inbox");
   const acct = document.createElement("section"); acct.id = "hubAcct"; acct.style.display = "none";
-  acct.innerHTML = "<h2>Account</h2>"; acct.appendChild($("me")); q("main").appendChild(acct);
+  acct.innerHTML = "<h2>Account</h2>"; const accountControls = $("me"); acct.appendChild(accountControls); q("main").appendChild(acct); document.querySelectorAll("button").forEach(b => { if (b !== $("signout") && /^(sign out|log out|logout)$/i.test((b.textContent || "").trim())) b.remove(); });
   // tables to cards
   let raf; const card = () => document.querySelectorAll("table:not(.tt)").forEach(t => {
     const rows = [...t.rows], hr = rows.find(r => r.querySelector("th")); if (!hr) return;
