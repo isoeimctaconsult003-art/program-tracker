@@ -11,7 +11,7 @@
   "theme_color": "#26215c",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "./icon.svg?v=logo-fix-2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
