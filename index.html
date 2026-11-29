@@ -1388,7 +1388,7 @@ function renderOverview(st, board){
   if (up.length) {
     $("ftitle").textContent = up[0].date === today ? "Today's schedule" : "Upcoming schedule";
     cards = up.map((b, i) => { const ss = schoolSteps(b.school, b.programs);
-      return `<div class="fc c${i + 1}" data-go="cal"><span class="fchip">${b.date === today ? "Today" : esc(bsDateText(b.date))} · ${esc(b.shift)}</span><div class="ft">${esc(b.programs[0] || "Schedule")}${b.programs.length > 1 ? ` <small>+${b.programs.length - 1} more</small>` : ""}</div><div class="fs">${esc(b.school)}</div><div class="fa">${av(b.consultant, i)}<span class="fcn">${esc(b.consultant)}</span></div><div class="fp"><i><b style="width:${Math.round(ss.v * 100)}%"></b></i><span>${ss.d}/${ss.t}</span></div></div>`; });
+      return `<div class="fc c${i + 1}" data-go="cal"><span class="fchip">${b.date === today ? "Today" : esc(b.date)} · ${esc(b.shift)}</span><div class="ft">${esc(b.programs[0] || "Schedule")}${b.programs.length > 1 ? ` <small>+${b.programs.length - 1} more</small>` : ""}</div><div class="fs">${esc(b.school)}</div><div class="fa">${av(b.consultant, i)}<span class="fcn">${esc(b.consultant)}</span></div><div class="fp"><i><b style="width:${Math.round(ss.v * 100)}%"></b></i><span>${ss.d}/${ss.t}</span></div></div>`; });
   } else {
     $("ftitle").textContent = "Programs in focus";
     cards = [...active].sort((a, b) => b.pct - a.pct).slice(0, 3).map((p, i) => {
