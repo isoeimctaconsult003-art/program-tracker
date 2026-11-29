@@ -414,6 +414,19 @@ body.locked .app{display:none}
 }
 @media(max-width:360px){.schedule-hero-grid{grid-template-columns:1fr}.schedule-hero-field.wide{grid-column:auto}}
 
+
+/* Dashboard header and schedule-card contrast refinements */
+@media(max-width:760px){
+  #ov #today{display:none}
+  #ov .top .sub{margin-top:5px}
+  #fcards .schedule-hero{background:linear-gradient(135deg,#f1edff 0%,#e5deff 100%)!important;color:#30285f!important;border:1px solid #dcd3fb!important;box-shadow:0 5px 14px rgba(91,65,190,.09)!important}
+  #fcards .schedule-hero-shift{display:inline-flex;align-items:center;padding:5px 9px;border-radius:8px;background:#d4c9ff!important;color:#40317f!important;font-weight:800}
+  #fcards .schedule-hero-time span{display:inline-flex;align-items:center;padding:4px 8px;border-radius:7px;background:#dcd4ff!important;color:#43367f!important;font-weight:700}
+  #fcards .schedule-hero-kicker{background:#d9d0ff!important;color:#493b88!important}
+  #fcards .schedule-hero-field{background:#fff!important;border:1px solid #dcd5f1!important}
+  #fcards .schedule-hero-field small{color:#746b94!important}
+  #fcards .schedule-hero-field b{color:#30294f!important}
+}
 </style>
 <link rel="stylesheet" href="./redesign.css?v=9">
 <meta name="theme-color" content="#26215c">
@@ -1572,7 +1585,7 @@ const lgMsg = (t, ok) => { const m = $("lg_msg"); m.textContent = t || ""; m.sty
 function lgView(v){ ["in", "f1", "f2"].forEach(k => { $("lgv_" + k).hidden = k !== v; }); lgMsg(""); }
 function showLogin(msg){ document.body.classList.add("locked"); $("login").classList.remove("hide"); lgView("in"); if (msg) lgMsg(msg); }
 const ROLE_LBL = {admin: "Super admin", branch_admin: "Branch admin", cro: "CRO", consultant: "Consultant"};
-function meUi(){ const on = !!ME; $("me").style.display = on ? "flex" : "none"; $("who").textContent = on ? (ME.name || ME.email) + " · " + (ROLE_LBL[ME.role] || ME.role) : ""; $("meName").textContent = on ? (ME.name || ME.email) + " · " + (ROLE_LBL[ME.role] || ME.role) + (ME.branch ? " · " + ME.branch : "") : ""; $("navUsr").style.display = on && (ME.role === "admin" || ME.role === "branch_admin") ? "" : "none"; }
+function meUi(){ const on = !!ME; $("me").style.display = on ? "flex" : "none"; $("who").textContent = on ? (ROLE_LBL[ME.role] || ME.role) : ""; $("meName").textContent = on ? (ME.name || ME.email) + " · " + (ROLE_LBL[ME.role] || ME.role) + (ME.branch ? " · " + ME.branch : "") : ""; $("navUsr").style.display = on && (ME.role === "admin" || ME.role === "branch_admin") ? "" : "none"; }
 function signOut(msg){
   TOK = ""; ME = null; DATA = {};
   try { localStorage.removeItem("te_tok"); sessionStorage.removeItem("te_tok"); } catch (e) {}
