@@ -346,7 +346,7 @@ body.locked .app{display:none}
 /* ===== Dashboard home refresh: schedule hero, glance tiles and progress ===== */
 #ov .schedule-hero-section{padding:0;background:transparent;border:0;box-shadow:none;margin-bottom:14px}
 #fcards{display:block}
-#fcards .schedule-hero{display:block;position:relative;overflow:hidden;color:#fff;background:linear-gradient(125deg,#5639cf 0%,#7652e8 100%);border:0;border-radius:22px;padding:20px 22px;box-shadow:0 12px 24px rgba(91,65,190,.22);cursor:default}
+#fcards .schedule-hero{display:block;position:relative;overflow:hidden;color:#fff;background:linear-gradient(125deg,#5639cf 0%,#7652e8 100%);border:0;border-radius:22px;padding:20px 22px;box-shadow:0 12px 24px rgba(91,65,190,.22);cursor:default;touch-action:pan-y}
 .schedule-hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .schedule-hero-kicker{display:inline-flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.22);padding:4px 10px;font-size:10px;font-weight:700;letter-spacing:.04em}
 .schedule-hero-shift{font-size:11px;font-weight:700;text-transform:uppercase;color:#eee8ff}
@@ -1503,7 +1503,6 @@ function renderOverview(st, board){
         ${b.resources ? '<div class="schedule-hero-field wide"><small>Resources</small><b>' + esc(b.resources) + '</b></div>' : ''}
       </div>
       <div class="schedule-hero-actions"><button type="button" data-go="cal">View details</button><button type="button" class="secondary" data-go="mysch">All schedules</button></div>
-      <div class="schedule-swipe-hint">← Previous · Next →</div>
     </article>`;
     const card = $("fcards").querySelector(".schedule-hero");
     let sx=0, sy=0;
