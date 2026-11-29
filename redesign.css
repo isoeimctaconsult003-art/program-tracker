@@ -330,3 +330,11 @@ html body #splash { display: none !important; }
 
 /* Keep account actions in the single Account panel only. */
 #me button#signout{display:none!important}#hubAcct #me button#signout{display:inline-flex!important}
+
+/* Current and upcoming schedule cards: show assignment details clearly on every role dashboard. */
+.schedule-focus-card{flex-basis:min(88%,390px)!important;min-height:210px!important;padding:16px!important;white-space:normal}
+.schedule-focus-card .ft{font-size:16px;line-height:1.35;margin:8px 0 4px}
+.schedule-focus-card .fs{font-weight:700;margin-bottom:8px}
+.schedule-focus-meta{display:grid;gap:5px;font-size:12px;color:var(--mu);line-height:1.4}
+.schedule-focus-meta b{color:var(--tx);font-weight:650}
+@media(max-width:760px){.schedule-focus-card{flex-basis:88%!important}.schedule-focus-meta{font-size:12px}}
