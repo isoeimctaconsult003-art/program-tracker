@@ -1,5 +1,5 @@
-const CACHE_NAME = "third-eye-shell-v15";
-const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./redesign.css?v=9", "./redesign.js"];
+const CACHE_NAME = "third-eye-shell-v16";
+const APP_SHELL = ["./", "./index.html", "./nepali-patro-js.umd.js?v=1", "./manifest.json", "./icon.svg", "./redesign.css?v=9", "./redesign.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
