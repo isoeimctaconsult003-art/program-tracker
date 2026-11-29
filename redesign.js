@@ -38,7 +38,8 @@
       {k: "inbox", l: "Inbox", base: "tools", after: () => tools(/Notifications/)},
       {k: "insights", l: "Insights", base: "tools", after: () => tools(/Global search|Needs attention|Workload|Branch comparison|Planned vs actual/)},
       {k: "reports", l: "Reports", base: "tools", after: () => tools(/Monthly reports/)},
-      {k: "admin", l: "Admin", base: "usr", only: adm, extra: ["tools"], after: () => { tools(/Audit log|Backup/); loadToolsData(); }}]}
+      {k: "admin", l: "Admin", base: "usr", only: adm, extra: ["tools"], after: () => { tools(/Audit log|Backup/); loadToolsData(); }},
+      {k: "account", l: "Account", base: "tools", after: () => { tools(/$^/); }}]}
   };
   const MAP = {ov: ["today"], cal: ["plan", "cal"], mysch: ["plan", "list"], pr: ["progress", "prog"], pi: ["progress", "status"],
     dt: ["progress", "detail"], sl: ["progress", "schools"], gps: ["travel", "trip"], tools: ["hub", "inbox"], usr: ["hub", "admin"]};
@@ -53,7 +54,7 @@
     (S.extra || []).forEach(id => { $(id).style.display = ""; });
     if (S.after) S.after();
     cur = {tab, seg: S.k}; title();
-    $("hubAcct").style.display = tab === "hub" ? "" : "none";
+    $("hubAcct").style.display = tab === "hub" && S.k === "account" ? "" : "none";
     $("fab").style.display = tab === "today" || tab === "plan" ? "" : "none";
     const sb = $("segbar"), list = tb.segs.filter(s => s.l && (!s.only || s.only()));
     sb.style.display = list.length > 1 ? "" : "none";
@@ -115,6 +116,7 @@
     {label:"Detail",tab:"progress",seg:"detail",icon:"≡"},
     {label:"Schools",tab:"progress",seg:"schools",icon:"⌂"},
     {head:"INSIGHTS & TOOLS"},
+    {label:"Account",tab:"hub",seg:"account",icon:"◎"},
     {label:"Notifications inbox",tab:"hub",seg:"inbox",icon:"♧"},
     {label:"Insights & analysis",tab:"hub",seg:"insights",icon:"⌁"},
     {label:"Monthly reports",tab:"hub",seg:"reports",icon:"▤"},
