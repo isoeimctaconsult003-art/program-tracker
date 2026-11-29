@@ -530,6 +530,7 @@ body.locked .app{display:none}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="./nepali-patro-js.umd.js?v=1"></script>
 <script>
 // ====== Your Apps Script link ======
 const API_URL = "https://script.google.com/macros/s/AKfycbyUsqwypGpO6S99C6KviUGcw-lyjJlzbR0AhJOI4ZFihLoLpTvNLXz9CN4yI0X8Yhm7/exec";
@@ -1047,7 +1048,10 @@ $("tres").onclick = e => {
 
 
 // ===== Consultant calendar =====
-let calY = new Date().getFullYear(), calM = new Date().getMonth(), calSel = isoToday();
+const bsToday = NepaliPatro.convertAdToBs((() => { const d = new Date(); return {year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate()}; })());
+let calY = bsToday.year, calM = bsToday.month, calSel = isoToday();
+const bsToIso = (y,m,d) => { const a = NepaliPatro.convertBsToAd({year:y,month:m,day:d}); return a.year+"-"+String(a.month).padStart(2,"0")+"-"+String(a.day).padStart(2,"0"); };
+const isoToBs = iso => { const p=String(iso).slice(0,10).split("-").map(Number); return NepaliPatro.convertAdToBs({year:p[0],month:p[1],day:p[2]}); };
 function consOf(t){
   const sn = t.school.toLowerCase(), pn = t.program.toLowerCase();
   let any = "";
@@ -1070,7 +1074,7 @@ function evOn(items, d){
   });
   return out;
 }
-const fmt = d => new Date(d + "T00:00:00").toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "long", year: "numeric"});
+const fmt = d => NepaliPatro.formatBSDate(isoToBs(d), "dddd, D MMMM YYYY", {language:"np"});
 function dayPanel(items){
   const canDone = !!ME && (ME.role === "admin" || ME.role === "branch_admin" || ME.role === "cro");
   const ev = evOn(items, calSel), bk = bookingsOn(calSel), c = $("cc").value, br = $("cb").value, n = ev.length + bk.length;
@@ -1098,22 +1102,22 @@ function calendarView(){
   sel.innerHTML = '<option value="">All consultants</option>' + (br ? og(br, BRANCH[br]) : og("Kathmandu branch", BRANCH.Kathmandu) + og("Itahari branch", BRANCH.Itahari) + og("Other", [...oth].sort()));
   sel.value = v;
   if (ME && ME.role === "consultant") { sel.innerHTML = '<option value="">My schedule</option>'; sel.value = ""; }
-  const items = calItems(), first = new Date(calY, calM, 1), days = new Date(calY, calM + 1, 0).getDate(), z = n => String(n).padStart(2, "0"), today = isoToday();
-  $("cmon").textContent = first.toLocaleDateString(undefined, {month: "long", year: "numeric"});
-  let h = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(d => `<div class="ch">${d}</div>`).join("");
+  const items = calItems(), firstIso = bsToIso(calY,calM,1), first = new Date(firstIso+"T00:00:00"), days = NepaliPatro.getDaysInMonth(calY,calM), today = isoToday();
+  $("cmon").textContent = NepaliPatro.formatBSDate({year:calY,month:calM,day:1}, "MMMM YYYY", {language:"np"});
+  let h = ["आइत","सोम","मंगल","बुध","बिहि","शुक्र","शनि"].map(d => `<div class="ch">${d}</div>`).join("");
   for (let i = 0; i < first.getDay(); i++) h += '<div class="cd off"></div>';
   for (let d = 1; d <= days; d++) {
-    const iso = calY + "-" + z(calM + 1) + "-" + z(d), ev = evOn(items, iso), bk = bookingsOn(iso), n = ev.length + bk.length;
+    const iso = bsToIso(calY,calM,d), ev = evOn(items, iso), bk = bookingsOn(iso), n = ev.length + bk.length;
     const cl = ev.some(e => e.k === "close"), op = ev.some(e => e.k === "open");
-    h += `<div class="cd${iso === today ? " today" : ""}${iso === calSel ? " sel" : ""}" data-d="${iso}"${cellStyle(ev, bk)}><span class="dn">${d}</span>${n ? `<span class="cn">${n}</span>` : ""}<span class="dots">${cl ? '<i style="background:#c8423f"></i>' : ""}${op ? '<i style="background:#9a79df"></i>' : ""}${bk.length ? `<i style="background:${bk.every(b => b.status === "Done") ? "#2f9e77" : "#e0b100"}"></i>` : ""}</span></div>`;
+    h += `<div class="cd${iso === today ? " today" : ""}${iso === calSel ? " sel" : ""}" data-d="${iso}"${cellStyle(ev, bk)}><span class="dn">${NepaliPatro.toNepaliDigits(d)}</span>${n ? `<span class="cn">${n}</span>` : ""}<span class="dots">${cl ? '<i style="background:#c8423f"></i>' : ""}${op ? '<i style="background:#9a79df"></i>' : ""}${bk.length ? `<i style="background:${bk.every(b => b.status === "Done") ? "#2f9e77" : "#e0b100"}"></i>` : ""}</span></div>`;
   }
   $("cgrid").innerHTML = h;
   dayPanel(items);
 }
 $("cgrid").onclick = e => { const c = e.target.closest("[data-d]"); if (c) { calSel = c.dataset.d; calendarView(); if (calSel >= isoToday()) openBook(calSel); } };
-$("cprev").onclick = () => { calM--; if (calM < 0) { calM = 11; calY--; } calendarView(); };
-$("cnext").onclick = () => { calM++; if (calM > 11) { calM = 0; calY++; } calendarView(); };
-$("ctod").onclick = () => { const d = new Date(); calY = d.getFullYear(); calM = d.getMonth(); calSel = isoToday(); calendarView(); };
+$("cprev").onclick = () => { calM--; if (calM < 1) { calM = 12; calY--; } calendarView(); };
+$("cnext").onclick = () => { calM++; if (calM > 12) { calM = 1; calY++; } calendarView(); };
+$("ctod").onclick = () => { const d = new Date(); const bs = NepaliPatro.convertAdToBs({year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate()}); calY = bs.year; calM = bs.month; calSel = isoToday(); calendarView(); };
 $("cc").onchange = calendarView;
 $("cb").onchange = () => { $("cc").value = ""; calendarView(); };
 
@@ -1383,12 +1387,22 @@ function renderOverview(st, board){
   ovCharts.forEach(c => c.destroy()); ovCharts = [];
   const {active, names, all} = st, total = all[0] + all[1] + all[2], today = isoToday(), pc = i => total ? Math.round(all[i] / total * 100) : 0;
   $("stats").innerHTML = `<span class="pill"><b>${names.length}</b> schools</span><span class="pill"><b>${active.length}</b> programs</span><span class="pill"><b>${all[0]} / ${total}</b> steps done</span><span class="pill soft">${esc(st.deltaTxt)}</span>`;
-  const up = (DATA.__schedules || []).filter(b => b.date >= today && !/done|cancel+ed/i.test(String(b.status || ""))).sort((a, b) => a.date.localeCompare(b.date) || a.shift.localeCompare(b.shift)).slice(0, 3);
+  const up = (DATA.__schedules || []).filter(b => b.date >= today && !/done|cancel+ed/i.test(String(b.status || ""))).slice().sort((a, b) => a.date.localeCompare(b.date) || String(a.time||"").localeCompare(String(b.time||"")) || String(a.shift||"").localeCompare(String(b.shift||""))).slice(0, 4);
   let cards;
   if (up.length) {
-    $("ftitle").textContent = up[0].date === today ? "Today's schedule" : "Upcoming schedule";
-    cards = up.map((b, i) => { const ss = schoolSteps(b.school, b.programs);
-      return `<div class="fc c${i + 1}" data-go="cal"><span class="fchip">${b.date === today ? "Today" : esc(b.date)} · ${esc(b.shift)}</span><div class="ft">${esc(b.programs[0] || "Schedule")}${b.programs.length > 1 ? ` <small>+${b.programs.length - 1} more</small>` : ""}</div><div class="fs">${esc(b.school)}</div><div class="fa">${av(b.consultant, i)}<span class="fcn">${esc(b.consultant)}</span></div><div class="fp"><i><b style="width:${Math.round(ss.v * 100)}%"></b></i><span>${ss.d}/${ss.t}</span></div></div>`; });
+    $("ftitle").textContent = "Today’s & upcoming schedules";
+    cards = up.map((b, i) => {
+      const assigned = b.assigneeName || b.consultant || "Unassigned";
+      const label = b.date === today ? "TODAY" : "UPCOMING";
+      const agenda = (b.programs || []).join(", ") || "Schedule";
+      const participants = (b.participation || []).join(", ");
+      return `<div class="fc c${i + 1} schedule-focus-card" data-go="cal">
+        <span class="fchip">${label} · ${esc(b.date)} · ${esc(b.shift || "")}</span>
+        <div class="ft">${esc(agenda)}</div>
+        <div class="fs">${esc(b.school || "School not specified")}</div>
+        <div class="schedule-focus-meta"><span><b>Time:</b> ${esc(b.time || "Not specified")}</span><span><b>Assigned:</b> ${esc(assigned)}</span><span><b>Branch:</b> ${esc(b.branch || "–")}</span><span><b>Status:</b> ${esc(b.status || "Booked")}</span>${b.resources ? `<span><b>Resources:</b> ${esc(b.resources)}</span>` : ""}${participants ? `<span><b>Participants:</b> ${esc(participants)}</span>` : ""}</div>
+      </div>`;
+    });
   } else {
     $("ftitle").textContent = "Programs in focus";
     cards = [...active].sort((a, b) => b.pct - a.pct).slice(0, 3).map((p, i) => {
