@@ -96,6 +96,28 @@ nav a.on{background:rgba(255,255,255,.14);border-left-color:var(--pa);color:#fff
 @media(max-width:520px){.school-lookup-tools{flex-wrap:wrap}.school-lookup-tools #ssel,.school-lookup-tools #spsearch{width:100%}}
 
 .sd tr.gr td{background:#eef2f9!important;font-weight:600;color:var(--mar);border-top:2px solid var(--bd)}
+.sd{border-collapse:separate;border-spacing:0 8px}
+.sd tr.gr td{padding:0!important;background:transparent!important;border:0!important}
+.program-group-header{padding:14px 16px;border:1px solid #dcd6ef;border-radius:15px;background:linear-gradient(135deg,#f2effb 0%,#e9e5f6 100%);color:var(--mar);box-shadow:0 3px 10px rgba(54,39,105,.05)}
+.program-group-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.program-group-label{font-size:10px;letter-spacing:.08em;color:#81769f;font-weight:700}
+.program-group-title strong{font-size:14px;font-weight:700;color:#29215f}
+.program-group-owner{font-size:12px;font-weight:400;color:#77718d;margin-left:auto}
+.program-group-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;padding-top:10px;border-top:1px solid #d9d2e9}
+.program-group-meta>span{display:flex;align-items:center;gap:8px}
+.program-group-meta small{font-size:10px;letter-spacing:.07em;color:#81769f;font-weight:700}
+.program-group-meta b{font-size:12px;color:#30265f}
+.sd tr:not(.gr) td{background:#fff;border-top:1px solid #e7e3f0;border-bottom:1px solid #e7e3f0;padding:12px 14px}
+.sd tr:not(.gr) td:first-child{border-left:1px solid #e7e3f0;border-radius:11px 0 0 11px}
+.sd tr:not(.gr) td:last-child{border-right:1px solid #e7e3f0;border-radius:0 11px 11px 0}
+.sd tr:not(.gr):hover td{background:#faf9fd}
+@media(max-width:600px){
+ .program-group-header{padding:13px 12px}
+ .program-group-title{align-items:flex-start;gap:6px;flex-direction:column}
+ .program-group-owner{margin-left:0}
+ .program-group-meta{margin-top:9px;padding-top:8px}
+ .sd tr:not(.gr) td{padding:10px 8px}
+}
 .mu2{display:none}
 @media(max-width:900px){
  html,body{overflow-x:hidden}
@@ -786,7 +808,10 @@ function schoolView0(){
   h += '<div class="scroll"><table class="sd"><tr><th>Program / step</th><th>Status</th><th>Progress</th></tr>';
   rows.forEach(r => {
     const k = r.s.sc === 1 ? ["Completed", "ok"] : r.s.sc > 0 ? ["In progress", "pa"] : ["Not started", ""];
-    h += `<tr class="gr"><td>${esc(r.p.name)}${r.s.consultant ? ` <span style="font-weight:400;color:var(--mu)">· ${esc(r.s.consultant)}</span>` : ""}</td><td><span class="chip ${k[1]}">${k[0]}</span></td><td><b>${pct(r.s.sc)}</b></td></tr>`;
+    h += `<tr class="gr"><td colspan="3"><div class="program-group-header">
+      <div class="program-group-title"><span class="program-group-label">PROGRAM</span><strong>${esc(r.p.name)}</strong>${r.s.consultant ? `<span class="program-group-owner">· ${esc(r.s.consultant)}</span>` : ""}</div>
+      <div class="program-group-meta"><span><small>STATUS</small><span class="chip ${k[1]}">${k[0]}</span></span><span><small>PROGRESS</small><b>${pct(r.s.sc)}</b></span></div>
+    </div></td></tr>`;
     r.p.steps.forEach((t, i) => {
       const v = String(r.s.vals[i] || "").trim(), x = score(v);
       const proof = (DATA.__proofs || []).find(p => p.school.toLowerCase() === hit.toLowerCase() && p.program === r.p.name && p.step === t);
