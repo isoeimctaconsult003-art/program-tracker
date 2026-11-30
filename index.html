@@ -258,6 +258,10 @@ details.tset summary{padding:11px 14px;cursor:pointer;font-weight:500;color:var(
 .msearch{position:absolute;top:12px;left:12px;right:12px;z-index:1200;max-width:430px}.msearch .srow input{box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .msr{background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);margin-top:6px;overflow:hidden}.msr:empty{display:none}
 .msr button{display:block;width:100%;text-align:left;background:#fff;color:var(--tx);border:0;border-radius:0;padding:9px 12px;margin:0;font-size:12.5px;border-bottom:1px solid #eee}.msr button:hover{background:#f3effc;filter:none}
+.msr .g-school-option{display:flex;align-items:center;gap:9px}
+.msr .g-school-option:before{content:"🏫";font-size:15px}
+.msr .g-school-caption{padding:7px 12px;background:#f7f5fc;color:#77718d;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+
 .stp{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ece9f6}.stp span{flex:1;font-size:12.5px;min-width:0}.stp b{display:flex;gap:4px}
 .dot{width:16px;height:16px;border-radius:50%;cursor:pointer;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px #d6d2e6}
 button.sm{padding:2px 9px;font-size:12px;margin:0}
@@ -1749,6 +1753,38 @@ async function gSearch(){
     $("g_r").innerHTML = gfound.length ? gfound.map((x, i) => `<button type="button" data-gf="${i}">${esc(x.display_name)}</button>`).join("") : '<button type="button" disabled>No place found. Try a landmark.</button>';
   } catch (e) { $("g_r").innerHTML = '<button type="button" disabled>Search failed. Please try again.</button>'; }
 }
+function gSchoolsForBranch(){
+  const branch = ME && (ME.branch || branchOf(ME.name));
+  const found = new Map();
+  (programs || []).forEach(p => (p.schools || []).forEach(sc => {
+    const name = String(sc.name || "").trim();
+    if (!name) return;
+    const assignedBranch = sc.branch || branchOf(sc.consultant || "");
+    if (branch && assignedBranch && assignedBranch !== branch) return;
+    if (branch && !assignedBranch) return;
+    if (!found.has(name.toLowerCase())) found.set(name.toLowerCase(), name);
+  }));
+  return [...found.values()].sort((a,b)=>a.localeCompare(b));
+}
+function gShowSchoolSuggestions(){
+  const q = $("g_q").value.trim().toLowerCase();
+  const schools = gSchoolsForBranch().filter(n => !q || n.toLowerCase().includes(q)).slice(0,12);
+  if (!schools.length) { $("g_r").innerHTML = q ? "" : '<div class="g-school-caption">No schools assigned to this branch</div>'; return; }
+  $("g_r").innerHTML = '<div class="g-school-caption">Schools in your branch · choose a school</div>' +
+    schools.map(n => `<button type="button" class="g-school-option" data-gschool="${esc(n)}">${esc(n)}</button>`).join("");
+}
+async function gChooseSchool(name){
+  $("g_q").value = name;
+  $("g_r").innerHTML = "";
+  const saved = (DATA.__kv || {})["loc:school:" + name];
+  if (saved && Number.isFinite(+saved.lat) && Number.isFinite(+saved.lng)) {
+    const lat=+saved.lat, lng=+saved.lng;
+    if (!gdest.some(x=>x.n.toLowerCase()===name.toLowerCase())) gdest.push({n:name,lat,lng});
+    initK(); gDestHtml(); if(kmap){gPick(L.latLng(lat,lng));kmap.setView([lat,lng],15);}
+    return;
+  }
+  await gSearch();
+}
 function nearestDest(a){ let best = "", bd = 150; (gs ? gs.dests : []).forEach(x => { const d = hav(a, x); if (d < bd) { bd = d; best = x.n; } }); return best; }
 function gOpenStop(){
   const o = {id:"STP"+gs.id+"_"+gs.anchor.ts, lat:gs.anchor.lat, lng:gs.anchor.lng, arrive:gs.anchor.ts, depart:0, min:0, name:"Checking nearby schools…", addr:"", dest:nearestDest(gs.anchor), verification:"CHECKING"};
@@ -2014,8 +2050,19 @@ $("g_psave").onclick = async () => {
   (DATA.__kv = DATA.__kv || {})[key] = value; for (const k in placeCache) delete placeCache[k]; gMsg("Place saved ✓ Stops near it will now use this name.", true);
 };
 $("g_start").onclick = gStart; $("g_end").onclick = gEnd; $("g_loc").onclick = gLocate;
-$("g_qb").onclick = gSearch; $("g_q").onkeydown = e => { if (e.key === "Enter") gSearch(); };
-$("g_r").onclick = e => { const b = e.target.closest("[data-gf]"); if (!b) return; const x = gfound[+b.dataset.gf]; gdest.push({n: x.display_name.split(",").slice(0, 2).join(",").trim(), lat: +(+x.lat).toFixed(6), lng: +(+x.lon).toFixed(6)}); $("g_r").innerHTML = ""; initK(); gDestHtml(); gPick(L.latLng(+x.lat, +x.lon)); if (kmap) kmap.setView([+x.lat, +x.lon], 15); };
+$("g_qb").onclick = gSearch;
+$("g_q").onfocus = gShowSchoolSuggestions;
+$("g_q").oninput = gShowSchoolSuggestions;
+$("g_q").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); gSearch(); } if (e.key === "Escape") $("g_r").innerHTML = ""; };
+$("g_r").onclick = e => {
+  const school = e.target.closest("[data-gschool]");
+  if (school) { gChooseSchool(school.dataset.gschool); return; }
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  const x = gfound[+b.dataset.gf], lat=+x.lat, lng=+x.lon, name=x.display_name.split(",").slice(0,2).join(",").trim();
+  if (!gdest.some(d=>d.n.toLowerCase()===name.toLowerCase())) gdest.push({n:name,lat:+lat.toFixed(6),lng:+lng.toFixed(6)});
+  $("g_r").innerHTML = ""; initK(); gDestHtml(); gPick(L.latLng(lat,lng)); if(kmap) kmap.setView([lat,lng],15);
+};
 $("g_dests").onclick = e => { const b = e.target.closest("[data-gx]"); if (b) { gdest.splice(+b.dataset.gx, 1); gDestHtml(); } };
 $("g_log").onclick = e => { const b = e.target.closest("[data-gv]"); if (b) gView(b.dataset.gv); };
 $("g_visit_review").onclick=async e=>{const b=e.target.closest("[data-history-verify]");if(!b)return;const st=((DATA.__travel||{}).stops||[]).find(x=>x.id===b.dataset.historyVerify);if(!st)return;const nm=prompt("Confirm school name:",st.schoolName||"");if(!nm)return;const j=await post({action:"verifyTravelVisit",stopId:st.id,schoolName:nm,confirmed:true});if(!j.ok)return gMsg(j.error||"Could not confirm visit.");st.verification="CONFIRMED";gHistory();gMsg("School visit confirmed.",true);};
