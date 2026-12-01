@@ -29,7 +29,6 @@
       {k: "targets", l: "Target dates", base: "sl", after: () => setTab("t")}]},
     travel: {t: "Travel", segs: [
       {k: "trip", l: "Trip", base: "gps", after: () => gps("trip")}, {k: "history", l: "History", base: "gps", after: () => gps("history")},
-      {k: "places", l: "Places", base: "gps", after: () => gps("places")}, {k: "visits", l: "Visits", base: "gps", after: () => gps("visits")},
       {k: "claims", l: "Claims", base: "tools", after: () => tools(/Travel cost claims/)}]},
     progress: {t: "Progress", segs: [
       {k: "prog", l: "Programs", base: "pr"}, {k: "status", l: "Status", base: "pi"},
@@ -107,8 +106,6 @@
     {head:"FIELD WORK"},
     {label:"Trip & live tracking",tab:"travel",seg:"trip",icon:"⌖"},
     {label:"Travel history",tab:"travel",seg:"history",icon:"↗"},
-    {label:"Saved places",tab:"travel",seg:"places",icon:"⌖"},
-    {label:"Visit verification",tab:"travel",seg:"visits",icon:"✓"},
     {label:"Travel cost claims",tab:"travel",seg:"claims",icon:"₹"},
     {head:"PERFORMANCE"},
     {label:"Programs",tab:"progress",seg:"prog",icon:"▥"},
@@ -124,7 +121,7 @@
   ];
   const shade = document.createElement("div"); shade.id = "featureShade";
   const panel = document.createElement("aside"); panel.id = "featureDrawer"; panel.setAttribute("aria-label","Dashboard features");
-  panel.innerHTML = '<div class="drawerHead"><div class="drawerBrand"><img src="./logo.jpg" alt="EIMCTA company logo"><div><b>Third Eye</b><small>by EIMCTA · Operations Suite</small></div></div><button type="button" id="drawerClose" aria-label="Close menu">×</button></div><div class="drawerUser" id="drawerUser"></div><nav id="drawerLinks"></nav><div class="drawerFoot">EIMCTA · Dashboard</div>';
+  panel.innerHTML = '<div class="drawerHead"><div class="drawerBrand"><img src="./logo.jpg" alt="EIMCTA company logo"><div><b>EIMCTA Operations Suite</b><small>by EIMCTA</small></div></div><button type="button" id="drawerClose" aria-label="Close menu">×</button></div><div class="drawerUser" id="drawerUser"></div><nav id="drawerLinks"></nav><div class="drawerFoot">EIMCTA · Dashboard</div>';
   function renderDrawer(){
     const host = panel.querySelector("#drawerLinks");
     host.innerHTML = drawerItems.filter(x => !x.admin || adm()).map(x => x.head ? '<div class="drawerGroup">'+x.head+'</div>' : '<button type="button" class="drawerLink" data-dtab="'+x.tab+'" data-dseg="'+x.seg+'"><span class="drawerIcon">'+x.icon+'</span><span>'+x.label+'</span></button>').join("");
