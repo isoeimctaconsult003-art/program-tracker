@@ -575,48 +575,19 @@ body.locked .app{display:none}
     <div class="two"><div class="fl" id="u_brbox"><span>Branch</span><select id="u_b"><option value="">No branch (super administrator)</option><option>Kathmandu</option><option>Itahari</option></select></div><div class="fl"><span>&nbsp;</span><button id="u_add" style="margin:0">Add user &amp; email the password</button></div></div>
     <div id="u_msg" class="sub" style="font-weight:600;margin-bottom:10px"></div>
     <div class="scroll"><table id="u_tab"></table></div></section>
-<section id="gps"><h2>Travel: live GPS, distance, speed and stops</h2>
-
-    <div id="g_banner" class="tactive" style="display:none"></div>
-    <div class="trgrid">
-      <div class="trl">
-        <div class="fl"><span>From: your current GPS location</span><div class="srow"><div id="g_from" class="gfrom">Locating…</div><button class="ghost" id="g_loc" style="margin:0">Locate me</button></div></div>
-        <div class="fl"><span>To: places you will visit (add as many as you need)</span><div id="g_dests"></div></div>
-        <div class="two"><div class="fl"><span>Mode of transportation</span><select id="g_mode"><option value="bike">Bike</option><option value="car">Car</option><option value="bus">Bus</option></select></div><div class="fl" id="g_farebox" style="display:none"><span>Actual bus fare paid (Rs.)</span><input id="g_fare" type="number" min="0" step="1" placeholder="e.g. 60"></div></div>
-        <label class="sub" style="display:flex;align-items:center;gap:8px;margin:8px 0"><input type="checkbox" id="g_consent" style="width:auto;min-width:16px"> I consent to GPS tracking during my work trip.</label><div class="tbtns"><button id="g_start">▶ Start trip</button><button class="ghost" id="g_end">■ End trip</button></div>
-        <div id="g_msg" class="sub" style="font-weight:600;margin-top:8px"></div>
-        <div class="gst" id="g_stats"></div>
-        <h3 style="margin:16px 0 6px;font-size:14px;color:var(--mar)">Stops detected</h3><div id="g_stops"></div>
-        <details class="tset" id="g_set"><summary>Saved places (used to name your stops)</summary><div class="tsb">
-
-          <div class="fl"><span>Save the pin as</span><select id="g_pt"><option value="school">A school</option><option value="office" id="g_poff">A branch office (administrators)</option></select></div>
-          <div class="fl" id="g_psb"><span>School</span><select id="g_ps"></select></div>
-          <div class="fl" id="g_pob" style="display:none"><span>Branch</span><select id="g_po"><option>Kathmandu</option><option>Itahari</option></select></div>
-          <p class="sub" id="g_pcur" style="margin:0 0 8px"></p>
-          <button id="g_psave" style="margin:0">Save this pin</button>
-        </div></details>
-
-      </div>
-      <div class="trr">
-        <div class="msearch"><div class="srow"><input id="g_q" placeholder="Search a place to visit…"><button class="ghost" id="g_qb" style="margin:0">Search</button></div><div id="g_r" class="msr"></div></div>
-        <div id="gmap"></div>
-        <div id="g_replay" style="display:none;margin-top:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="font-size:12px">Route replay</b><span id="g_replay_time" class="sub">Choose a time</span></div>
-          <input id="g_replay_slider" type="range" min="0" max="0" value="0" step="1" style="width:100%;margin:8px 0">
-          <div style="display:flex;gap:6px"><button class="ghost sm" id="g_play" type="button">Play</button><button class="ghost sm" id="g_pause" type="button">Pause</button><button class="ghost sm" id="g_replay_again" type="button">Replay</button></div>
-        </div>
-        <div class="legend"><span><i style="background:#5da2ea;border-radius:50%"></i>You</span><span><i style="background:#ee8f6e;border-radius:50%"></i>Places to visit</span><span><i style="background:#9a79df;border-radius:50%"></i>Your route</span><span><i style="background:#d9534f;border-radius:50%"></i>Detected stops</span><span><i style="background:#26215c;border-radius:50%"></i>Pin to save</span></div>
-        <div class="legend" id="g_leg"></div>
-      </div>
-    </div>
-    <h3 style="margin:22px 0 8px;color:var(--mar)">School visit verification</h3><div id="g_visit_review" class="scroll"></div>
-    <h3 style="margin:22px 0 8px;color:var(--mar)">Tracked trips</h3>
-    <div class="flt2" id="g_flt"><select id="g_fb" aria-label="Branch"><option value="">All branches</option><option>Kathmandu</option><option>Itahari</option></select><select id="g_fu" aria-label="User"></select></div>
-    <div class="flt2"><label class="sub" style="display:flex;align-items:center;gap:6px">From <input type="date" id="g_d1" style="min-width:0;width:auto"></label><label class="sub" style="display:flex;align-items:center;gap:6px">To <input type="date" id="g_d2" style="min-width:0;width:auto"></label><button id="g_sp" style="margin:0">Show all places on the map</button><button class="ghost" id="g_sr" style="margin:0">Show all routes on the map</button></div>
-    <p class="sub" id="g_sum" style="margin:0 0 8px"></p>
-    <div id="g_log" class="scroll"></div>
-    <h3 style="margin:22px 0 8px;color:var(--mar)">Places visited</h3>
-    <div id="g_pl" class="scroll"></div></section>
+<section id="gps">
+<h2>Travel &amp; Distance Claims</h2><p class="sub">Record work trips manually. No GPS, map or device location is used.</p>
+<div class="trl" style="max-width:100%">
+<div class="two"><div class="fl"><span>Trip type</span><select id="mt_pattern"><option value="office-office">1. Office → Client → Office</option><option value="office-clients-office">2. Office → Client → Client → Office</option><option value="home-clients-office">3. Home → Client → Client → Office</option></select></div><div class="fl"><span>Trip date</span><input id="mt_date" type="date"></div></div>
+<div class="two"><div class="fl"><span>Started from</span><select id="mt_from" disabled><option>Office</option><option>Home</option></select></div><div class="fl"><span>Trip ended at</span><select id="mt_to"><option>Office</option><option>Home</option></select></div></div>
+<div class="fl"><span>Client(s) visited (one per line)</span><textarea id="mt_clients" rows="3" placeholder="Enter client / school names"></textarea></div>
+<h3 style="margin:14px 0 6px;color:var(--mar)">Distance details (KM)</h3><p class="sub">Until the Client Distance column is added to Google Sheets, enter office/client distances manually. Distances marked “from report” must be entered from travel reports.</p>
+<div class="two"><div class="fl" id="mt_office_box"><span>Office → first client distance</span><input id="mt_office_km" type="number" min="0" step="0.01" placeholder="Distance in km"></div><div class="fl" id="mt_home_box"><span>Home → first client distance (from report)</span><input id="mt_home_km" type="number" min="0" step="0.01" placeholder="Enter report distance"></div></div>
+<div class="two"><div class="fl" id="mt_between_box"><span>Client → client distance (from report)</span><input id="mt_between_km" type="number" min="0" step="0.01" placeholder="Enter report distance"></div><div class="fl" id="mt_last_office_box"><span>Last client → Office distance</span><input id="mt_last_office_km" type="number" min="0" step="0.01" placeholder="Distance in km"></div></div>
+<div class="two"><div class="fl"><span>Mode of transport</span><select id="mt_mode"><option value="bike">Bike</option><option value="car">Car</option><option value="bus">Bus</option><option value="other">Other</option></select></div><div class="fl" id="mt_fare_box" style="display:none"><span>Bus fare (Rs.)</span><input id="mt_fare" type="number" min="0" step="1" placeholder="Optional"></div></div>
+<div id="mt_calc" class="gst" aria-live="polite"></div><div class="tbtns"><button id="mt_save" type="button">Save trip</button><button class="ghost" id="mt_reset" type="button">Clear form</button></div><div id="mt_msg" class="sub" style="font-weight:600;margin-top:8px" aria-live="polite"></div></div>
+<h3 style="margin:22px 0 8px;color:var(--mar)">Travel history</h3><div class="flt2" id="g_flt"><select id="g_fb" aria-label="Branch"><option value="">All branches</option><option>Kathmandu</option><option>Itahari</option></select><select id="g_fu" aria-label="User"><option value="">All users</option></select></div>
+<div class="flt2"><label class="sub">From <input type="date" id="g_d1" style="min-width:0;width:auto"></label><label class="sub">To <input type="date" id="g_d2" style="min-width:0;width:auto"></label></div><p class="sub" id="g_sum" style="margin:0 0 8px"></p><div id="g_log" class="scroll"></div><div id="g_pl" style="display:none"></div><div id="g_visit_review" style="display:none"></div></section>
 
 <section id="tools" style="display:none">
   <div class="ph">Insights & tools</div>
@@ -2030,22 +2001,14 @@ function gShowRoutes(){
   window.scrollTo(0, 0);
 }
 function gHistory(){
-  if (!ME) return;
-  const all = (DATA.__tracks || []).slice(), isA = ME.role === "admin", isB = ME.role === "branch_admin";
-  $("g_flt").style.display = isA || isB ? "flex" : "none"; $("g_fb").style.display = isA ? "" : "none";
-  const bv = $("g_fb").value, users = [...new Set(all.filter(t => !bv || t.branch === bv).map(t => t.name))].sort(), uv = $("g_fu").value;
-  $("g_fu").innerHTML = '<option value="">All users</option>' + users.map(n => `<option>${esc(n)}</option>`).join(""); $("g_fu").value = users.includes(uv) ? uv : "";
-  const all2 = gFiltered(), rows = all2.slice(0, 40);
-  const fareSum = all2.filter(t => t.mode === "bus").reduce((a, t) => a + (+t.fare || 0), 0);
-  $("g_sum").textContent = all2.length ? all2.length + " trips · " + all2.reduce((a, t) => a + (+t.km || 0), 0).toFixed(1) + " km in total" + (fareSum ? " · bus fares Rs. " + fareSum.toFixed(0) : "") : "";
-  const nm = o => (o && o.name) || "–";
-  $("g_log").innerHTML = rows.length ? '<table><tr><th>Date</th><th>Name</th><th>Branch</th><th>Started at</th><th>From</th><th>Ended at</th><th>To</th><th>Time</th><th>Distance</th><th>Avg speed</th><th>Mode</th><th>Bus fare</th><th>Stops</th><th></th></tr>' + rows.map(t => `<tr><td>${esc(t.date)}</td><td>${esc(t.name)}</td><td>${esc(t.branch) || "–"}</td><td>${hhmmss(new Date(t.start))}</td><td style="white-space:normal;min-width:150px">${esc(nm(t.from))}</td><td>${hhmmss(new Date(t.end))}</td><td style="white-space:normal;min-width:150px">${esc(nm(t.endPt))}</td><td>${mins(t.durMin)}</td><td>${(+t.km).toFixed(1)} km</td><td>${t.avgKmh} km/h</td><td>${MODE_LBL[t.mode] || "–"}</td><td>${t.mode === "bus" && t.fare != null ? "Rs. " + (+t.fare).toFixed(0) + (t.km > 0 ? "<br><small>Rs. " + (t.fare / t.km).toFixed(1) + " per km</small>" : "") : "–"}</td><td style="white-space:normal;min-width:180px">${(t.stops || []).length ? (t.stops || []).map((x, i) => (i + 1) + ". " + esc(x.name || x.addr || "") + " (" + x.min + " min)").join("<br>") : "–"}</td><td><button class="ghost sm" data-gv="${esc(t.id)}">View route</button></td></tr>`).join("") + "</table>" : '<p class="sub" style="padding:12px">No tracked trips yet.</p>';
-  const groups = gPlaceGroups(all2).slice(0, 40);
-  $("g_pl").innerHTML = groups.length ? '<table><tr><th>Place</th><th>Times visited</th><th>Time spent</th><th>Consultants</th><th>Last visit</th><th></th></tr>' + groups.map((g, i) => `<tr><td style="white-space:normal;min-width:200px">${placeHtml(g.name, g.addr && g.addr !== g.name ? g.addr : "")}</td><td>${g.visits}</td><td>${mins(g.min)}</td><td style="white-space:normal">${esc(g.who.join(", "))}</td><td>${esc(g.last ? localStr(new Date(g.last).getTime()).slice(0, 16) : "")}</td><td><button class="ghost sm" data-gp="${i}">Show on map</button></td></tr>`).join("") + "</table>" : '<p class="sub" style="padding:12px">No places yet. They appear after trips are ended and saved.</p>';
-  const allowedTripIds=new Set(gFiltered().map(t=>t.id));
-  const visibleStops=((DATA.__travel||{}).stops||[]).filter(x=>allowedTripIds.has(x.sessionId));
-  $("g_visit_review").innerHTML=visibleStops.length ? '<table><tr><th>Consultant</th><th>School / location</th><th>Arrival</th><th>Departure</th><th>Time spent</th><th>Verification</th><th>Action</th></tr>'+visibleStops.map(x=>{const sess=((DATA.__travel||{}).sessions||[]).find(s=>s.id===x.sessionId)||{};return `<tr><td>${esc(sess.name||"–")}</td><td>${esc(x.schoolName||"Other location")}<br><small>${esc(x.address||"")}</small></td><td>${esc(new Date(x.arrival).toLocaleString())}</td><td>${x.departure?esc(new Date(x.departure).toLocaleString()):"–"}</td><td>${mins(x.durationMin||0)}</td><td>${esc(x.verification||"–")}</td><td>${x.verification==="PENDING"?`<button class="ghost sm" data-history-verify="${esc(x.id)}">Confirm</button>`:"–"}</td></tr>`;}).join('')+'</table>' : '<p class="sub" style="padding:10px">No stops or school visits for this selection.</p>';
-  window.__gGroups = groups;
+ if(!ME)return;const all=(DATA.__tracks||[]).slice(),isA=ME.role==="admin",isB=ME.role==="branch_admin";
+ $("g_flt").style.display=isA||isB?"flex":"none";$("g_fb").style.display=isA?"":"none";
+ const branch=$("g_fb").value,users=[...new Set(all.filter(t=>!branch||t.branch===branch).map(t=>t.name))].sort(),selected=$("g_fu").value;
+ $("g_fu").innerHTML='<option value="">All users</option>'+users.map(n=>'<option>'+esc(n)+'</option>').join("");$("g_fu").value=users.includes(selected)?selected:"";
+ let rows=all.filter(t=>(!branch||t.branch===branch)&&(!$("g_fu").value||t.name===$("g_fu").value));
+ const d1=$("g_d1").value,d2=$("g_d2").value;rows=rows.filter(t=>(!d1||String(t.date||"")>=d1)&&(!d2||String(t.date||"")<=d2)).sort((x,y)=>String(y.date||"").localeCompare(String(x.date||"")));
+ $("g_sum").textContent=rows.length?rows.length+" trips · "+rows.reduce((n,t)=>n+(Number(t.km)||0),0).toFixed(2)+" km total":"No trips recorded for this selection.";
+ $("g_log").innerHTML=rows.length?'<table><tr><th>Date</th><th>Staff</th><th>Branch</th><th>Trip</th><th>Clients</th><th>Distance</th><th>Mode</th><th>Bus fare</th></tr>'+rows.map(t=>{const meta=t.from||{},names=(t.dests||[]).map(x=>x.n||x.name||"").filter(Boolean);return '<tr><td>'+esc(t.date||"")+'</td><td>'+esc(t.name||"")+'</td><td>'+esc(t.branch||"")+'</td><td>'+esc(meta.name||t.startPlace||"–")+' → '+esc(t.endPt&&t.endPt.name||t.endPlace||"Office")+'</td><td style="white-space:normal;min-width:150px">'+esc(names.join(" → ")||"–")+'</td><td><b>'+(Number(t.km)||0).toFixed(2)+' km</b></td><td>'+esc(MODE_LBL[t.mode]||t.mode||"–")+'</td><td>'+(t.mode==="bus"&&t.fare!=null?"Rs. "+Number(t.fare).toFixed(0):"–")+'</td></tr>';}).join("")+'</table>':'<p class="sub" style="padding:12px">No travel records yet.</p>';
 }
 function gPick(ll){
   gpick = ll;
@@ -2059,43 +2022,12 @@ function gPlacesUi(){
   $("g_ps").innerHTML = '<option value="">Select school…</option>' + names.map(n => `<option>${esc(n)}</option>`).join(""); $("g_ps").value = cur;
 }
 
-$("g_stops").onclick = async e => { const b=e.target.closest("[data-gverify]"); if(!b) return; const x=[...(gs?.stops||[]),...(gs?.open?[gs.open]:[])].find(q=>q.id===b.dataset.gverify); if(!x) return; const school=prompt("Confirm the school name for this visit:",x.schoolName||x.name||""); if(!school) return; const j=await post({action:"verifyTravelVisit",stopId:x.id,schoolName:school,confirmed:true}); if(!j.ok) return gMsg(j.error||"Could not confirm visit."); x.verification="CONFIRMED"; x.schoolName=school; gSave(); gUi(); gMsg("School visit confirmed.",true); };
-
-$("g_mode").onchange = gModeUi; $("g_sp").onclick = gShowPlaces; $("g_sr").onclick = gShowRoutes; $("g_d1").onchange = $("g_d2").onchange = gHistory;
-$("g_pl").onclick = e => { const b = e.target.closest("[data-gp]"); if (!b) return; const g = (window.__gGroups || [])[+b.dataset.gp]; if (!g) return; initK(); if (!kmap) return; klay.clearLayers(); kline.setLatLngs([]); L.marker([g.lat, g.lng], {icon: pin(String(g.visits), ccol(g.who[0]))}).bindPopup("<b>" + esc(g.name) + "</b>").addTo(klay).openPopup(); kmap.setView([g.lat, g.lng], 17); window.scrollTo(0, 0); };
-$("g_pt").onchange = gPlacesUi;
-$("g_psave").onclick = async () => {
-  if (!gpick) return gMsg("Click the map to drop a pin first.");
-  const t = $("g_pt").value; let key;
-  if (t === "school") { const n = $("g_ps").value; if (!n) return gMsg("Choose the school first."); key = "loc:school:" + n; }
-  else { if (!ME || ME.role !== "admin") return gMsg("Only an administrator can save an office."); key = "loc:office:" + $("g_po").value; }
-  gMsg("Saving…", true);
-  const value = {lat: +gpick.lat.toFixed(6), lng: +gpick.lng.toFixed(6), addr: ""}, j = await post({action: "setKV", k: key, value});
-  if (!j.ok) return gMsg(j.error || "Could not save the place.");
-  (DATA.__kv = DATA.__kv || {})[key] = value; for (const k in placeCache) delete placeCache[k]; gMsg("Place saved ✓ Stops near it will now use this name.", true);
-};
-$("g_start").onclick = gStart; $("g_end").onclick = gEnd; $("g_loc").onclick = gLocate;
-$("g_qb").onclick = gSearch;
-$("g_q").onfocus = gShowSchoolSuggestions;
-$("g_q").oninput = gShowSchoolSuggestions;
-$("g_q").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); gSearch(); } if (e.key === "Escape") $("g_r").innerHTML = ""; };
-$("g_r").onclick = e => {
-  const school = e.target.closest("[data-gschool]");
-  if (school) { gChooseSchool(school.dataset.gschool); return; }
-  const b = e.target.closest("[data-gf]");
-  if (!b) return;
-  const x = gfound[+b.dataset.gf], lat=+x.lat, lng=+x.lon, name=x.display_name.split(",").slice(0,2).join(",").trim();
-  if (!gdest.some(d=>d.n.toLowerCase()===name.toLowerCase())) gdest.push({n:name,lat:+lat.toFixed(6),lng:+lng.toFixed(6)});
-  $("g_r").innerHTML = ""; initK(); gDestHtml(); gPick(L.latLng(lat,lng)); if(kmap) kmap.setView([lat,lng],15);
-};
-$("g_dests").onclick = e => { const b = e.target.closest("[data-gx]"); if (b) { gdest.splice(+b.dataset.gx, 1); gDestHtml(); } };
-$("g_log").onclick = e => { const b = e.target.closest("[data-gv]"); if (b) gView(b.dataset.gv); };
-$("g_visit_review").onclick=async e=>{const b=e.target.closest("[data-history-verify]");if(!b)return;const st=((DATA.__travel||{}).stops||[]).find(x=>x.id===b.dataset.historyVerify);if(!st)return;const nm=prompt("Confirm school name:",st.schoolName||"");if(!nm)return;const j=await post({action:"verifyTravelVisit",stopId:st.id,schoolName:nm,confirmed:true});if(!j.ok)return gMsg(j.error||"Could not confirm visit.");st.verification="CONFIRMED";gHistory();gMsg("School visit confirmed.",true);};
-$("g_fb").onchange = $("g_fu").onchange = gHistory;
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && gs) { gWake(); gFlushPoints(); } });
-window.addEventListener("online",()=>{ if(gs) gFlushPoints(); else { try{const q=JSON.parse(localStorage.getItem(G_PEND)||"null");if(q)gSend(q);}catch(e){} } });
-gDestHtml(); gUi();
-
+function mtMessage(message,ok){$("mt_msg").textContent=message||"";$("mt_msg").style.color=ok?"#23845b":"var(--mar)";}
+function mtPatternUi(){const p=$("mt_pattern").value;$("mt_from").value=p==="home-clients-office"?"Home":"Office";$("mt_to").value="Office";$("mt_office_box").style.display=p==="home-clients-office"?"none":"";$("mt_home_box").style.display=p==="home-clients-office"?"":"none";$("mt_between_box").style.display=p==="office-office"?"none":"";$("mt_last_office_box").style.display=p==="office-office"?"none":"";mtCalculate();}
+function mtCalculate(){const clients=$("mt_clients").value.split(/\n/).map(x=>x.trim()).filter(Boolean),p=$("mt_pattern").value,read=id=>{const v=$(id).value.trim();return v===""?null:Number(v);},first=read(p==="home-clients-office"?"mt_home_km":"mt_office_km"),between=p==="office-office"?0:read("mt_between_km"),last=p==="office-office"?first:read("mt_last_office_km"),valid=v=>v!==null&&Number.isFinite(v)&&v>=0;let total=null,formula="";if(!clients.length)formula="Add at least one client.";else if(p==="office-office"){if(valid(first)){total=first*2;formula=first.toFixed(2)+" × 2";}else formula="Enter office-to-client distance.";}else if(valid(first)&&valid(between)&&valid(last)){total=first+between+last;formula=first.toFixed(2)+" + "+between.toFixed(2)+" + "+last.toFixed(2);}else formula="Enter all required distance values."; $("mt_calc").innerHTML='<div><span>Calculated distance</span><b>'+(total===null?"Pending":total.toFixed(2)+" km")+'</b></div><div style="grid-column:1/-1"><span>Calculation</span><b>'+esc(formula)+'</b></div>';return{total,clients,first,between,last};}
+async function mtSave(){const c=mtCalculate();if(!c.clients.length)return mtMessage("Enter at least one client.");if(c.total===null)return mtMessage("Complete all required distance fields.");const date=$("mt_date").value;if(!date)return mtMessage("Select the trip date.");const p=$("mt_pattern").value,mode=$("mt_mode").value,fareText=$("mt_fare").value.trim();if(mode==="bus"&&fareText!==""&&(!Number.isFinite(Number(fareText))||Number(fareText)<0))return mtMessage("Enter a valid bus fare.");const now=new Date(),id="MT"+Date.now()+"_"+Math.random().toString(36).slice(2,7),to=$("mt_to").value,breakdown={officeToFirst:p==="home-clients-office"?null:c.first,homeToFirst:p==="home-clients-office"?c.first:null,clientToClient:c.between,lastClientToOffice:p==="office-office"?null:c.last,total:c.total};const row={id,date,start:now.toISOString(),end:now.toISOString(),durMin:0,km:Number(c.total.toFixed(2)),avgKmh:0,maxKmh:0,mode,fare:mode==="bus"&&fareText!==""?Number(fareText):null,from:{name:$("mt_from").value,manualTravel:true,pattern:p,distanceBreakdown:breakdown},dests:c.clients.map(n=>({n})),stops:[],route:"",startLocal:date,endLocal:date,startPlace:$("mt_from").value,endPlace:to,stopsText:c.clients.join("\n"),endPt:{name:to}};$("mt_save").disabled=true;mtMessage("Saving trip…");try{const r=await post({action:"saveTrack",row});if(!r||!r.ok)throw new Error(r&&r.error||"Could not save the trip.");DATA.__tracks=DATA.__tracks||[];DATA.__tracks.push({...row,email:ME.email,name:ME.name,branch:ME.branch||""});gHistory();mtMessage("Trip saved successfully · "+c.total.toFixed(2)+" km",true);$("mt_clients").value="";["mt_office_km","mt_home_km","mt_between_km","mt_last_office_km","mt_fare"].forEach(k=>$(k).value="");mtCalculate();}catch(e){mtMessage(e.message||"Could not save.");}finally{$("mt_save").disabled=false;}}
+$("mt_pattern").onchange=mtPatternUi;["mt_clients","mt_office_km","mt_home_km","mt_between_km","mt_last_office_km"].forEach(k=>$(k).addEventListener("input",mtCalculate));$("mt_save").onclick=mtSave;$("mt_mode").onchange=()=>{$("mt_fare_box").style.display=$("mt_mode").value==="bus"?"":"none";};$("mt_reset").onclick=()=>{["mt_clients","mt_office_km","mt_home_km","mt_between_km","mt_last_office_km","mt_fare"].forEach(k=>$(k).value="");mtMessage("");mtCalculate();};$("g_d1").onchange=$("g_d2").onchange=$("g_fb").onchange=$("g_fu").onchange=gHistory;
+$("mt_date").value=new Date().toLocaleDateString("en-CA");mtPatternUi();$("mt_fare_box").style.display="none";gHistory();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vr]');if(b){openVisitReport(b.dataset.vr);return;}const ed=e.target.closest('[data-vr-edit]');if(ed)openVisitReport(ed.dataset.vrEdit);});
 $('visitReportMonth')?.addEventListener('change',renderVisitReportFeed);
 $("rf").onclick = load;
