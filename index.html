@@ -2030,7 +2030,7 @@ function travelClaimData(){
 function renderTravelClaims(){
  const host=$("travelClaimCarousel");if(!host||!ME)return;
  const rows=travelClaimData(),admin=["admin","branch_admin"].includes(ME.role);
- if(!rows.length){host.innerHTML='<p class="sub">No trips recorded for your account yet.</p>';$("travelClaimCount").textContent="0 trips";return;}
+ if(!rows.length){host.innerHTML='<p class="sub">No trips recorded for your account yet.</p>';$("travelClaimCount").textContent="0 trips";if(admin){const q=(TOOL_CLAIMS||[]).filter(r=>["Submitted","Approved"].includes(String(r[9]||"")));host.innerHTML+='<h3 style="margin-top:20px">Claims for review</h3>'+(q.length?q.map(r=>'<div class="travel-claim-card" style="border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0"><b>'+esc(r[2])+'</b> · '+esc(r[4])+'<div class="sub">'+esc(r[7])+' km · Rs. '+esc(r[8])+' · '+esc(r[9])+'</div><button class="ghost sm" data-claim-review="'+esc(r[0])+'" data-claim-status="'+(r[9]==="Submitted"?"Approved":"Paid")+'">'+(r[9]==="Submitted"?"Approve":"Mark paid")+'</button></div>').join(""):'<p class="sub">No claims awaiting review.</p>');}return;}
  travelClaimIndex=Math.max(0,Math.min(travelClaimIndex,rows.length-1));
  const item=rows[travelClaimIndex],t=item.trip,places=travelClients(t),purpose=t.purpose||(t.from&&t.from.purpose)||"Client visit",status=item.status;
  const tone=status==="Paid"?"#23845b":status==="Approved"?"#2868a6":status==="Submitted"?"#9a6b16":status==="Rejected"?"#b64242":"#6d6b7e";
