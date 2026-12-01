@@ -347,3 +347,17 @@ input,select,textarea{font-size:16px;max-width:100%}
 .ops-row:last-child{border-bottom:0}
 .ops-row small{display:block;color:var(--mu,#6b7280);margin-top:3px}
 @media(max-width:700px){.ops-insights-grid{grid-template-columns:1fr}.ops-row{align-items:flex-start}.ops-insights-panel{padding:12px}}
+
+/* Travel: compact segmented tabs, swipeable claim cards and readable history */
+.travel-tab{flex:0 0 auto;border:1px solid var(--bd);border-radius:999px;background:#fff;color:var(--mar);padding:9px 16px;min-height:42px;margin:0;font-size:13px}
+.travel-tab.on{background:var(--mar,#26215c);border-color:var(--mar,#26215c);color:#fff}
+.travel-panel[hidden],[id$="Box"][hidden]{display:none!important}
+.travel-claim-carousel{max-width:100%;overflow:hidden;touch-action:pan-y}
+.travel-claim-card{box-shadow:0 5px 18px rgba(25,25,55,.06);background:var(--card,#fff)}
+.travel-claim-details small{display:block;color:var(--mu,#777);font-size:11px;margin-bottom:4px}
+.travel-claim-details b{display:block;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#travelHistorySummary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+#travelHistorySummary>div{min-width:0}
+#travelHistorySummary span{display:block;font-size:11px;color:var(--mu,#777)}
+#travelHistorySummary b{display:block;font-size:17px;margin-top:3px;color:var(--mar,#26215c)}
+@media(max-width:600px){#travelHistorySummary{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-claim-card{padding:14px!important}}
