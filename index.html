@@ -853,7 +853,8 @@ async function load(){
     if (DATA.__auth === false) { signOut("Your session has ended. Please sign in again."); splashDone(false); return; }
     ME = DATA.__user || ME; meUi(); // GPS banner removed with the old GPS travel interface.
     build(); render();
-    loadVisitReports();\n    loadTravelWorkflow().then(()=>{mtApplyOfficialDistance();renderTravelWorkflow();renderTravelHistory();}).catch(e=>{const h=$("travelApprovalQueue");if(h)h.textContent="Travel setup: "+(e.message||"Could not load travel records.");});
+    loadVisitReports();
+    loadTravelWorkflow().then(()=>{mtApplyOfficialDistance();renderTravelWorkflow();renderTravelHistory();}).catch(e=>{const h=$("travelApprovalQueue");if(h)h.textContent="Travel setup: "+(e.message||"Could not load travel records.");});
     pollNotifications();
     msg.style.display = "none";
     splashDone(true);
