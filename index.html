@@ -2064,9 +2064,9 @@ function renderTravelWorkflow(){
  const host=$("travelApprovalQueue");if(!host||!ME)return;
  const rows=DATA.__travelRequests||[],isReviewer=["admin","cro"].includes(ME.role);
  const mine=rows.filter(q=>String(q.email||"").toLowerCase()===String(ME.email||"").toLowerCase());
- const approved=mtApprovedRequest();mtActiveRequestId=approved?approved.id:"";
+ const approved=mtApprovedRequest(),pending=mine.some(q=>q.status==="Waiting for Approval"&&q.date===$("mt_date").value&&q.pattern===$("mt_pattern").value&&JSON.stringify(q.clients||[])===JSON.stringify($("mt_clients").value.split(/\n/).map(x=>x.trim()).filter(Boolean)));mtActiveRequestId=approved?approved.id:"";
  $("mt_save").disabled=!approved;
- $("mt_request").disabled=!!approved;
+ $("mt_request").disabled=!!approved||pending;
  if(approved)$("mt_request_status").textContent="Approved · enter actual return / between-client distances and transport details, then save your trip.";
  else if(mine.some(q=>q.date===$("mt_date").value&&q.status==="Waiting for Approval"))$("mt_request_status").textContent="Waiting for Admin/CRO approval.";
  const waiting=rows.filter(q=>q.status==="Waiting for Approval");
