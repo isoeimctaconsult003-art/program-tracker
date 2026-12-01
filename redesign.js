@@ -55,7 +55,7 @@
     cur = {tab, seg: S.k}; title();
     $("hubAcct").style.display = tab === "hub" && S.k === "account" ? "" : "none";
     $("fab").style.display = tab === "today" || tab === "plan" ? "" : "none";
-    const sb = $("segbar"), list = tb.segs.filter(s => s.l && (!s.only || s.only()));
+    const sb = $("segbar"), list = tab === "travel" ? [] : tb.segs.filter(s => s.l && (!s.only || s.only()));
     sb.style.display = list.length > 1 ? "" : "none";
     sb.innerHTML = list.map(s => `<button data-seg="${s.k}" class="${s.k === S.k ? "on" : ""}">${s.l}</button>`).join("");
     document.querySelectorAll("#bnav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
