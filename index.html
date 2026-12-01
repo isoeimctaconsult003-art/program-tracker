@@ -2038,10 +2038,10 @@ async function loadTravelWorkflow(){
  const [q,c]=await Promise.all([post({action:"getDataSection",section:"travelRequests"}),post({action:"getDataSection",section:"clientDistances"})]);
  if(!q||!q.ok)throw new Error(q&&q.error||"Could not load travel requests.");
  if(!c||!c.ok)throw new Error(c&&c.error||"Could not load Client Distance records.");
- const t=await post({action:"getDataSection",section:"travelSegmentDistances"});if(!t||!t.ok)throw new Error(t&&t.error||"Could not load maintained route distances.");DATA.__travelRequests=q.data||[];DATA.__clientDistances=c.data||{};DATA.__travelSegmentDistances=t.data||[];mtPopulateSchoolSelect();
+ const [t,schools]=await Promise.all([post({action:"getDataSection",section:"travelSegmentDistances"}),post({action:"getDataSection",section:"clientSchools"})]);if(!t||!t.ok)throw new Error(t&&t.error||"Could not load maintained route distances.");if(!schools||!schools.ok)throw new Error(schools&&schools.error||"Could not load the school list.");DATA.__travelRequests=q.data||[];DATA.__clientDistances=c.data||{};DATA.__travelSegmentDistances=t.data||[];DATA.__clientSchools=schools.data||[];mtPopulateSchoolSelect();
 }
 function mtGetClients(){return $("mt_pattern").value==="office-office"?[$("mt_client_select").value].filter(Boolean):$("mt_clients").value.split(/\n/).map(x=>x.trim()).filter(Boolean);}
-function mtPopulateSchoolSelect(){const sel=$("mt_client_select"),current=sel.value,names=Object.keys(DATA.__clientDistances||{}).sort((a,b)=>a.localeCompare(b));sel.innerHTML='<option value="">Select a school</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join("");if(names.includes(current))sel.value=current;}
+function mtPopulateSchoolSelect(){const sel=$("mt_client_select"),current=sel.value,names=[...new Set([...(DATA.__clientSchools||[]),...Object.keys(DATA.__clientDistances||{})])].sort((a,b)=>a.localeCompare(b));sel.innerHTML='<option value="">Select a school</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join("");if(names.includes(current))sel.value=current;}
 function mtRouteDistance(from,to){
  const norm=v=>String(v||"").trim().toLowerCase().replace(/\s+/g," ");
  const hit=(DATA.__travelSegmentDistances||[]).find(x=>norm(x.from)===norm(from)&&norm(x.to)===norm(to));
@@ -2099,7 +2099,7 @@ async function travelApprovalClick(e){
  try{const r=await post({action:"reviewTravelRequest",id:b.dataset.travelReview,status:b.dataset.status});if(!r||!r.ok)throw new Error(r&&r.error||"Could not review request.");await loadTravelWorkflow();renderTravelWorkflow();}
  catch(err){alert(err.message||"Could not review request.");b.disabled=false;}
 }
-async function saveTravelSegmentDistance(){const from=$("ts_from").value.trim(),to=$("ts_to").value.trim(),km=$("ts_km").value;try{const r=await post({action:"saveTravelSegmentDistance",from,to,km});if(!r||!r.ok)throw new Error(r&&r.error||"Could not save route distance.");$("ts_msg").textContent="Saved "+from+" → "+to+"."; $("ts_from").value="";$("ts_to").value="";$("ts_km").value="";await loadTravelWorkflow();renderTravelWorkflow();}catch(e){$("ts_msg").textContent=e.message||"Could not save route distance.";}}
+async function saveTravelSegmentDistance(){const from=$("ts_from").value.trim(),to=$("ts_to").value.trim(),km=$("ts_km").value;try{const r=await post({action:"saveTravelSegmentDistance",from,to,km});if(!r||!r.ok)throw new Error(r&&r.error||"Could not save route distance.");$("ts_msg").textContent="Saved "+from+" → "+to+"."; $("ts_from").value="";$("ts_to").value="";$("ts_km").value="";await loadTravelWorkflow();mtApplyOfficialDistance();renderTravelWorkflow();}catch(e){$("ts_msg").textContent=e.message||"Could not save route distance.";}}
 async function saveOfficialClientDistance(){
  const client=$("cd_client").value.trim(),km=$("cd_km").value;
  try{const r=await post({action:"saveClientDistance",client,km});if(!r||!r.ok)throw new Error(r&&r.error||"Could not save distance.");$("cd_msg").textContent="Saved official distance for "+client+".";await loadTravelWorkflow();mtApplyOfficialDistance();renderTravelWorkflow();}
