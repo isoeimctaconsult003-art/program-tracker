@@ -1,7 +1,7 @@
 {
   "id": "/program-tracker/",
-  "name": "Third Eye by EIMCTA",
-  "short_name": "Third Eye",
+  "name": "EIMCTA Operations Suite",
+  "short_name": "EIMCTA Suite",
   "description": "EIMCTA program tracking and field operations dashboard",
   "start_url": "./",
   "scope": "./",
