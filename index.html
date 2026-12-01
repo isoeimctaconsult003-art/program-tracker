@@ -832,7 +832,7 @@ async function load(){
     window.__teLoadedVersion = DATA.__dataVersion || 0;
     window.__teLoadedModified = DATA.__sheetModified || 0;
     if (DATA.__auth === false) { signOut("Your session has ended. Please sign in again."); splashDone(false); return; }
-    ME = DATA.__user || ME; meUi(); gBanner();
+    ME = DATA.__user || ME; meUi(); // GPS banner removed with the old GPS travel interface.
     build(); render();
     loadVisitReports();
     pollNotifications();
@@ -1707,7 +1707,7 @@ async function placeInfo(lat, lng){
 }
 const placeHtml = (n, a) => "<b>" + esc(n) + "</b>" + (a ? "<br><small>" + esc(a) + "</small>" : "");
 const getFix = () => new Promise(res => { if (typeof navigator !== "undefined" && navigator.geolocation) navigator.geolocation.getCurrentPosition(p => res({lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, ts: p.timestamp || Date.now()}), () => res(null), {enableHighAccuracy: true, timeout: 12000, maximumAge: 0}); else res(null); });
-const gMsg = (t, ok) => { const m = $("g_msg"); m.textContent = t || ""; m.style.color = ok ? "#2f9e77" : "#c8423f"; };
+const gMsg = (t, ok) => { const m = $("g_msg"); if (!m) return; m.textContent = t || ""; m.style.color = ok ? "#2f9e77" : "#c8423f"; };
 function initK(){
   if (kmap) return;
   if (!window.L) { gMsg("The map could not load. Check your internet connection and refresh."); return; }
@@ -1918,7 +1918,7 @@ async function gSend(row){
   gMsg((j.error || "Could not save the trip.") + " Your trip is kept on this device. Use “Send saved trip” to try again."); return false;
 }
 function gBanner(){
-  const b = $("g_banner"); if (!ME) { b.style.display = "none"; return; }
+  const b = $("g_banner"); if (!b) return; if (!ME) { b.style.display = "none"; return; }
   let live = null, pend = null;
   try { const v = JSON.parse(localStorage.getItem(G_KEY) || "null"); if (v && v.user === ME.email) live = v; pend = JSON.parse(localStorage.getItem(G_PEND) || "null"); } catch (e) {}
   if (gs) { b.style.display = "flex"; b.innerHTML = `<b>● Trip in progress</b><span>started ${hhmm(new Date(gs.start))} by ${(MODE_LBL[gs.mode] || "").toLowerCase()}. Keep this page open.</span>`; }
@@ -2064,7 +2064,7 @@ $("travelClaimCarousel").addEventListener("click",async e=>{
 $("travelWeekDate").value=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kathmandu"});
 $("travelMonth").value=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kathmandu"}).slice(0,7);
 $("travelToday").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"Asia/Kathmandu"});
-$("mt_pattern").onchange=mtPatternUi;["mt_clients","mt_office_km","mt_home_km","mt_between_km","mt_last_office_km"].forEach(k=>$(k).addEventListener("input",mtCalculate));$("mt_save").onclick=mtSave;$("mt_mode").onchange=()=>{$("mt_fare_box").style.display=$("mt_mode").value==="bus"?"":"none";};$("mt_reset").onclick=()=>{["mt_clients","mt_office_km","mt_home_km","mt_between_km","mt_last_office_km","mt_fare","mt_purpose"].forEach(k=>$(k).value="");mtMessage("");mtCalculate();};$("g_d1").onchange=$("g_d2").onchange=$("g_fb").onchange=$("g_fu").onchange=gHistory;
+$("mt_pattern").onchange=mtPatternUi;["mt_clients","mt_office_km","mt_home_km","mt_between_km","mt_last_office_km"].forEach(k=>$(k).addEventListener("input",mtCalculate));$("mt_save").onclick=mtSave;$("mt_mode").onchange=()=>{$("mt_fare_box").style.display=$("mt_mode").value==="bus"?"":"none";};$("mt_reset").onclick=()=>{["mt_clients","mt_office_km","mt_home_km","mt_between_km","mt_last_office_km","mt_fare","mt_purpose"].forEach(k=>$(k).value="");mtMessage("");mtCalculate();};// Legacy GPS history filter bindings removed; manual Travel history has its own week/month controls.
 $("mt_date").value=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kathmandu"});mtPatternUi();$("mt_fare_box").style.display="none";gHistory();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vr]');if(b){openVisitReport(b.dataset.vr);return;}const ed=e.target.closest('[data-vr-edit]');if(ed)openVisitReport(ed.dataset.vrEdit);});
 $('visitReportMonth')?.addEventListener('change',renderVisitReportFeed);
