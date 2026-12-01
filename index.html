@@ -821,11 +821,30 @@ function detail(){
   $("det").innerHTML = h;
 }
 
+const __sectionLoads = new Map();
+async function loadDataSectionIntoDATA(section, force=false){
+  if (!TOK) return false;
+  if (!force && __sectionLoads.has(section)) return __sectionLoads.get(section);
+  const task = (async()=>{
+    const r = await post({action:"getDataSection", section});
+    if (!r || !r.ok) throw new Error(r && r.error || "Could not load " + section);
+    const key = {programs:null,targets:"__targets",schedules:"__schedules",users:"__assignableUsers",settings:"__kv",tracks:"__tracks",travel:"__travel",proofs:"__proofs",momProofs:"__targetMomProofs",visitReports:"__visitReports",notifications:"__notifications",costClaims:"__costClaims",meta:null}[section];
+    if (section === "programs") Object.assign(DATA, r.data || {});
+    else if (section === "meta") { DATA.__dataVersion=r.data?.version||DATA.__dataVersion; DATA.__kv=r.data?.settings||DATA.__kv||{}; }
+    else if (key) DATA[key] = r.data || (section==="settings"?{}:[]);
+    return true;
+  })();
+  __sectionLoads.set(section,task);
+  try{return await task;}catch(e){__sectionLoads.delete(section);throw e;}
+}
+async function ensureSections(sections){
+  await Promise.all(sections.map(section=>loadDataSectionIntoDATA(section)));
+}
 async function load(){
   const msg = $("msg");
   if (!TOK) return;
   try {
-    const DATA_RESPONSE = await apiPost({action: "getData", tok: TOK, t: Date.now()});
+    const DATA_RESPONSE = await apiPost({action: "getDashboardData", tok: TOK, t: Date.now()});
     if (DATA_RESPONSE && DATA_RESPONSE.error === "auth") { signOut("Your session has ended. Please sign in again."); splashDone(false); return; }
     if (!DATA_RESPONSE || DATA_RESPONSE.error) throw new Error(DATA_RESPONSE && DATA_RESPONSE.error || "Could not load data");
     DATA = DATA_RESPONSE;
@@ -1023,9 +1042,10 @@ function show(id){
   try { history.replaceState(null, "", "#" + id); } catch (e) {}
   window.scrollTo(0, 0);
   if (id === "usr") loadUsers();
-  if (id === "tools") { loadToolsData(); }
+  if (id === "tools") { ensureSections(["tracks","visitReports","travel"]).then(()=>loadToolsData()).catch(e=>console.warn("Insights data load:",e)); }
+  if (id === "sl") ensureSections(["proofs","momProofs"]).catch(e=>console.warn("School lookup data load:",e));
   if (id === "mysch") renderMySchedulePage();
-  if (id === "gps") setTimeout(() => { mtPatternUi(); renderTravelHistory(); travelSetTab("trip"); }, 80);
+  if (id === "gps") ensureSections(["tracks","settings","travel"]).then(()=>{ mtPatternUi(); renderTravelHistory(); travelSetTab("trip"); }).catch(e=>console.warn("Travel data load:",e));
   setTimeout(() => { [...ovCharts, ...pies].forEach(c => c && c.resize()); }, 60);
 }
 document.querySelectorAll("nav a").forEach(a => a.onclick = e => { e.preventDefault(); show(a.getAttribute("href").slice(1)); });
