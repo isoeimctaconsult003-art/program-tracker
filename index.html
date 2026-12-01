@@ -1926,11 +1926,7 @@ function gBanner(){
   else if (pend) { b.style.display = "flex"; b.innerHTML = `<b>A finished trip has not been saved yet</b><span>${pend.km} km</span><button id="g_resend" style="margin:0">Send saved trip</button>`; }
   else b.style.display = "none";
 }
-$("g_banner").onclick = async e => {
-  if (e.target.closest("#g_resume")) { try { gs = JSON.parse(localStorage.getItem(G_KEY)); } catch (x) { gs = null; } if (gs) { gs.prev = gs.cur || gs.last || null; gs.anchor = null; gs.dests = gs.dests || []; $("g_mode").value = gs.mode || "bike"; gModeUi(); gCloseStop(gs.lastIn); gFlushPoints(); gWatch(); gBanner(); gUi(); gMsg("Tracking resumed.", true); } }
-  else if (e.target.closest("#g_discard")) { if (confirm("Discard this unfinished trip? Its data will be deleted from this device.")) { try { localStorage.removeItem(G_KEY); } catch (x) {} gBanner(); } }
-  else if (e.target.closest("#g_resend")) { let r = null; try { r = JSON.parse(localStorage.getItem(G_PEND)); } catch (x) {} if (r) { gMsg("Sending…", true); await gSend(r); gBanner(); gHistory(); } }
-};
+// Legacy GPS banner interaction removed with the GPS interface.
 async function gView(id){
   const t=(DATA.__tracks||[]).find(x=>x.id===id); if(!t) return; initK(); if(!kmap) return;
   const j=await post({action:"getTravelRoute",id});
@@ -1946,10 +1942,7 @@ function gReplayRender(selectedTime,t){
   $("g_replay_time").textContent=new Date(p.ts).toLocaleString()+" · ±"+Math.round(p.acc||0)+" m"; kmap.setView([p.lat,p.lng],Math.max(kmap.getZoom(),15));
 }
 function gReplayPause(){ if(gReplayTimer) clearInterval(gReplayTimer); gReplayTimer=null; }
-$("g_replay_slider").oninput=()=>gReplayRender(+$ ("g_replay_slider").value,window.__replayTrip);
-$("g_play").onclick=()=>{ gReplayPause(); gReplayTimer=setInterval(()=>{const s=$("g_replay_slider"); if(+s.value>=+s.max){gReplayPause();return;} s.value=String(Math.min(+s.max,+s.value+1000));gReplayRender(+s.value,window.__replayTrip);},500); };
-$("g_pause").onclick=gReplayPause;
-$("g_replay_again").onclick=()=>{gReplayPause();const s=$("g_replay_slider");s.value=s.min;gReplayRender(+s.value,window.__replayTrip);};
+// Legacy GPS replay control handlers removed with the GPS interface.
 
 function gFiltered(){
   const bv = $("g_fb").value, uv = $("g_fu").value, d1 = $("g_d1").value, d2 = $("g_d2").value;
