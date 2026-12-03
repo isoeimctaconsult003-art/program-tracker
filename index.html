@@ -87,6 +87,36 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:8px 0 28px}
 @media print{aside,button{display:none}body{background:#fff}.card,section{box-shadow:none;break-inside:avoid}}
 nav a.on{background:rgba(255,255,255,.14);border-left-color:var(--pa);color:#fff}
 @media(max-width:900px){nav{display:flex!important;flex-direction:row;overflow-x:auto;width:100%;margin:6px 0 0;gap:6px}nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent}nav a.on{border-bottom-color:var(--pa)}}
+/* Program progress dashboard cards — UI only */
+.program-dashboard{display:grid;gap:14px;margin-top:8px}
+.program-card{border:1px solid #e3def1;border-radius:17px;background:rgba(255,255,255,.92);box-shadow:0 5px 18px rgba(45,35,95,.06);overflow:visible}
+.program-card[open]{box-shadow:0 8px 24px rgba(45,35,95,.09)}
+.program-card-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;list-style:none;cursor:pointer;padding:16px 18px 20px;min-height:76px}
+.program-card-head::-webkit-details-marker{display:none}
+.program-card-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;flex:1}
+.program-card-main strong{font-size:15px;color:#29215f;font-weight:700;white-space:normal}
+.program-card-main .program-group-owner{margin-left:0;padding-left:10px;border-left:1px solid #ddd6ed}
+.program-card-stats{display:flex;align-items:center;gap:12px;flex:none}
+.program-card-stats>b{font-size:13px;color:#30265f;min-width:42px;text-align:right}
+.program-card-chevron{font-size:20px;color:#766b9b;transition:transform .2s}
+.program-card[open] .program-card-chevron{transform:rotate(180deg)}
+.program-card-track{position:absolute;left:18px;right:18px;bottom:9px;height:4px;background:#eeeaf6;border-radius:8px;overflow:hidden}
+.program-card-track i{display:block;height:100%;background:linear-gradient(90deg,#9a79df,#ee8f6e);border-radius:8px}
+.program-card-body{display:grid;gap:9px;padding:0 12px 13px;border-top:1px solid #f0edf6}
+.subprogram-card{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(100px,.65fr) minmax(180px,1fr);align-items:center;gap:12px;padding:12px 13px;border:1px solid #ebe7f3;border-radius:12px;background:#fff}
+.subprogram-info{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+.subprogram-info>strong{font-size:13px;font-weight:600;color:#332d52;white-space:normal}
+.subprogram-progress{display:flex;align-items:center;gap:8px;min-width:0}
+.subprogram-progress>span{height:6px;flex:1;background:#eeeaf6;border-radius:8px;overflow:hidden}
+.subprogram-progress>span>i{display:block;height:100%;background:#9a79df;border-radius:8px}
+.subprogram-progress small{font-size:11px;font-weight:700;color:#6f668b;min-width:34px;text-align:right}
+.subprogram-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;min-width:0}
+.subprogram-actions .cro-progress-wrap{margin:0}
+.subprogram-actions .proof-view-icon{margin:0!important;width:34px;height:34px;border-radius:9px}
+.subprogram-actions .proof-admin-menu{margin:0}
+.subprogram-no-proof{font-size:11px;color:#918ba3}
+@media(max-width:760px){.program-card-head{padding:14px 13px 19px;align-items:flex-start}.program-card-main{flex-direction:column;align-items:flex-start;gap:5px}.program-card-main .program-group-owner{padding:0;border:0}.program-card-stats{gap:7px}.program-card-track{left:13px;right:13px}.program-card-body{padding:0 8px 9px}.subprogram-card{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:11px}.subprogram-info{grid-column:1/-1;justify-content:space-between}.subprogram-progress{grid-column:1;max-width:220px}.subprogram-actions{grid-column:2;grid-row:2;justify-content:flex-end}.subprogram-actions .cro-progress-wrap{justify-content:flex-end}.subprogram-actions .cro-progress-panel{position:relative;z-index:4}}
+
 .sd td:first-child{white-space:normal;min-width:260px}
 
 .school-lookup-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
@@ -764,13 +794,14 @@ function schoolView0(){
     out.innerHTML = `<h3 style="margin:0 0 10px;color:var(--mar)">${esc(hit)}</h3><p class="sub">No programs match “${esc($("spsearch").value.trim())}”. Clear the program search to see all programs.</p>`;
     return;
   }
-  h += '<div class="scroll"><table class="sd"><tr><th>Program / step</th><th>Status</th><th>Progress</th></tr>';
+  h += '<div class="program-dashboard">';
   rows.forEach(r => {
     const k = r.s.sc === 1 ? ["Completed", "ok"] : r.s.sc > 0 ? ["In progress", "pa"] : ["Not started", ""];
-    h += `<tr class="gr"><td colspan="3"><div class="program-group-header">
-      <div class="program-group-title"><span class="program-group-label">PROGRAM</span><strong>${esc(r.p.name)}</strong>${r.s.consultant ? `<span class="program-group-owner">· ${esc(r.s.consultant)}</span>` : ""}</div>
-      <div class="program-group-meta"><span><small>STATUS</small><span class="chip ${k[1]}">${k[0]}</span></span><span><small>PROGRESS</small><b>${pct(r.s.sc)}</b></span></div>
-    </div></td></tr>`;
+    h += `<details class="program-card" open><summary class="program-card-head">
+      <span class="program-card-main"><span class="program-group-label">PROGRAM</span><strong>${esc(r.p.name)}</strong>${r.s.consultant ? `<span class="program-group-owner">${esc(r.s.consultant)}</span>` : ""}</span>
+      <span class="program-card-stats"><span class="chip ${k[1]}">${k[0]}</span><b>${pct(r.s.sc)}</b><span class="program-card-chevron" aria-hidden="true">⌄</span></span>
+      <span class="program-card-track"><i style="width:${Math.max(0,Math.min(100,Math.round(Number(r.s.sc||0)*100)))}%"></i></span>
+    </summary><div class="program-card-body">`;
     r.p.steps.forEach((t, i) => {
       const v = String(r.s.vals[i] || "").trim(), x = score(v);
       const proof = (DATA.__proofs || []).find(p => p.school.toLowerCase() === hit.toLowerCase() && p.program === r.p.name && p.step === t);
@@ -799,10 +830,15 @@ function schoolView0(){
       if (proof && proof.id) {
         action += ` <button type="button" class="ghost proof-view-icon" data-proof="${esc(proof.id)}" title="View job-card photo" aria-label="View job-card photo">◉</button>`;
       }
-      h += `<tr><td style="padding-left:30px">${esc(t)}</td><td><span class="chip ${x === 1 ? "ok" : x ? "pa" : ""}">${esc(v || "–")}</span>${action}</td><td></td></tr>`;
+      h += `<article class="subprogram-card">
+        <div class="subprogram-info"><strong>${esc(t)}</strong><span class="chip ${x === 1 ? "ok" : x ? "pa" : ""}">${esc(v || "Not started")}</span></div>
+        <div class="subprogram-progress"><span><i style="width:${Math.max(0,Math.min(100,Math.round(Number(x||0)*100)))}%"></i></span><small>${pct(x)}</small></div>
+        <div class="subprogram-actions">${action || '<span class="subprogram-no-proof">No proof action available</span>'}</div>
+      </article>`;
     });
+    h += '</div></details>';
   });
-  h += "</table></div>";
+  h += "</div>";
   out.innerHTML = h;
 }
 
