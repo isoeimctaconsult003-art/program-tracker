@@ -797,7 +797,7 @@ function schoolView0(){
   h += '<div class="program-dashboard">';
   rows.forEach(r => {
     const k = r.s.sc === 1 ? ["Completed", "ok"] : r.s.sc > 0 ? ["In progress", "pa"] : ["Not started", ""];
-    h += `<details class="program-card" open><summary class="program-card-head">
+    h += `<details class="program-card"><summary class="program-card-head">
       <span class="program-card-main"><span class="program-group-label">PROGRAM</span><strong>${esc(r.p.name)}</strong>${r.s.consultant ? `<span class="program-group-owner">${esc(r.s.consultant)}</span>` : ""}</span>
       <span class="program-card-stats"><span class="chip ${k[1]}">${k[0]}</span><b>${pct(r.s.sc)}</b><span class="program-card-chevron" aria-hidden="true">⌄</span></span>
       <span class="program-card-track"><i style="width:${Math.max(0,Math.min(100,Math.round(Number(r.s.sc||0)*100)))}%"></i></span>
@@ -828,12 +828,12 @@ function schoolView0(){
       }
       // A compact view icon is shown only when a proof photo exists.
       if (proof && proof.id) {
-        action += ` <button type="button" class="ghost proof-view-icon" data-proof="${esc(proof.id)}" title="View job-card photo" aria-label="View job-card photo">◉</button>`;
+        action += ` <button type="button" class="ghost proof-view-icon" data-proof="${esc(proof.id)}" title="View job-card photo" aria-label="View job-card photo">🖼️</button>`;
       }
       h += `<article class="subprogram-card">
         <div class="subprogram-info"><strong>${esc(t)}</strong><span class="chip ${x === 1 ? "ok" : x ? "pa" : ""}">${esc(v || "Not started")}</span></div>
         <div class="subprogram-progress"><span><i style="width:${Math.max(0,Math.min(100,Math.round(Number(x||0)*100)))}%"></i></span><small>${pct(x)}</small></div>
-        <div class="subprogram-actions">${action || '<span class="subprogram-no-proof">No proof action available</span>'}</div>
+        <div class="subprogram-actions">${action}</div>
       </article>`;
     });
     h += '</div></details>';
