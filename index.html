@@ -915,6 +915,9 @@ async function load(){
     if (DATA_RESPONSE && DATA_RESPONSE.error === "auth") { signOut("Your session has ended. Please sign in again."); splashDone(false); return; }
     if (!DATA_RESPONSE || DATA_RESPONSE.error) throw new Error(DATA_RESPONSE && DATA_RESPONSE.error || "Could not load data");
     DATA = DATA_RESPONSE;
+    // A full DATA replacement invalidates previously cached section promises.
+    // Clear them so proof and other lazy-loaded sections are fetched for this DATA object.
+    __sectionLoads.clear();
     window.__teLoadedVersion = DATA.__dataVersion || 0;
     window.__teLoadedModified = DATA.__sheetModified || 0;
     if (DATA.__auth === false) { signOut("Your session has ended. Please sign in again."); splashDone(false); return; }
@@ -968,11 +971,20 @@ $("sres").onclick = async e => {
   }
   const deleteProofBtn = e.target.closest("[data-proof-delete]");
   if (deleteProofBtn) {
-    if (!confirm("Delete this job-card photo? The program progress status will remain unchanged.")) return;
+    const resetsStatus = ME && ME.role === "cro";
+    const confirmMessage = resetsStatus
+      ? "Delete this job-card photo? The photo will be removed and the program status will reset to Not Done."
+      : "Delete this job-card photo? The existing program status will remain unchanged.";
+    if (!confirm(confirmMessage)) return;
     deleteProofBtn.disabled = true;
     const result = await post({action:"deleteCompletionProof", id:deleteProofBtn.dataset.proof, program:deleteProofBtn.dataset.program, school:deleteProofBtn.dataset.school, step:deleteProofBtn.dataset.step});
     if (!result.ok) { alert(result.error || "Could not delete proof photo."); deleteProofBtn.disabled = false; return; }
-    await load(); schoolView();
+    // Refresh the dashboard data, then explicitly reload the proof section.
+    // This prevents a cached proof list from restoring the deleted View/Delete controls.
+    await load();
+    await loadDataSectionIntoDATA("proofs", true);
+    schoolView0();
+    targetView();
     return;
   }
   const openBtn = e.target.closest(".cro-progress-open");
