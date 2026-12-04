@@ -765,6 +765,7 @@ let curSchool = "", lastSchool = null, tab = "p";
 function schoolView(){ curSchool = ""; schoolView0(); targetView(); }
 function schoolView0(){
   const q = $("ss").value.trim().toLowerCase(), out = $("sres"), m = new Map();
+  (DATA.__branchSchools || []).forEach(name => { const k = String(name || "").trim().toLowerCase(); if (k && !m.has(k)) m.set(k, String(name).trim()); });
   programs.forEach(p => p.schools.forEach(s => { const k = s.name.toLowerCase(); if (!m.has(k)) m.set(k, s.name); }));
   const names = [...m.values()].sort((a, b) => a.localeCompare(b));
   const programNames = [...new Set(programs.map(p => p.name).filter(Boolean))].sort((a, b) => a.localeCompare(b));
@@ -864,7 +865,7 @@ async function loadDataSectionIntoDATA(section, force=false){
   const task = (async()=>{
     const r = await post({action:"getDataSection", section});
     if (!r || !r.ok) throw new Error(r && r.error || "Could not load " + section);
-    const key = {programs:null,targets:"__targets",schedules:"__schedules",users:"__assignableUsers",settings:"__kv",tracks:"__tracks",travel:"__travel",proofs:"__proofs",momProofs:"__targetMomProofs",visitReports:"__visitReports",notifications:"__notifications",costClaims:"__costClaims",meta:null}[section];
+    const key = {programs:null,branchSchools:"__branchSchools",targets:"__targets",schedules:"__schedules",users:"__assignableUsers",settings:"__kv",tracks:"__tracks",travel:"__travel",proofs:"__proofs",momProofs:"__targetMomProofs",visitReports:"__visitReports",notifications:"__notifications",costClaims:"__costClaims",meta:null}[section];
     if (section === "programs") Object.assign(DATA, r.data || {});
     else if (section === "meta") { DATA.__dataVersion=r.data?.version||DATA.__dataVersion; DATA.__kv=r.data?.settings||DATA.__kv||{}; }
     else if (key) DATA[key] = r.data || (section==="settings"?{}:[]);
@@ -888,6 +889,7 @@ async function load(){
     window.__teLoadedModified = DATA.__sheetModified || 0;
     if (DATA.__auth === false) { signOut("Your session has ended. Please sign in again."); splashDone(false); return; }
     ME = DATA.__user || ME; meUi(); // GPS banner removed with the old GPS travel interface.
+    try { await loadDataSectionIntoDATA("branchSchools", true); } catch (schoolListError) { console.error("Branch school directory unavailable:", schoolListError); }
     build(); render();
     loadVisitReports();
     loadTravelWorkflow().then(()=>{mtApplyOfficialDistance();renderTravelWorkflow();renderTravelHistory();}).catch(e=>{const h=$("travelApprovalQueue");if(h)h.textContent="Travel setup: "+(e.message||"Could not load travel records.");const st=$("mt_school_status");if(st)st.textContent="School list error: "+(e.message||"Could not load schools.");});
