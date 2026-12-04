@@ -120,6 +120,22 @@ nav a.on{background:rgba(255,255,255,.14);border-left-color:var(--pa);color:#fff
 .subprogram-actions .proof-admin-menu>summary::-webkit-details-marker{display:none}
 .subprogram-actions .proof-admin-menu[open] .proof-admin-pop{right:0;left:auto;z-index:20}
 .subprogram-actions .cro-progress-open{font-size:18px}
+.subprogram-actions .action-icon svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.subprogram-actions .action-icon.danger{color:#e04444;border-color:#f1d2d2}
+.subprogram-actions .cro-progress-panel{width:min(310px,84vw);padding:15px;background:#fff;border:1px solid #e4def1;border-radius:14px;box-shadow:0 12px 30px rgba(35,25,70,.16)}
+.proof-edit-title{font-size:13px;font-weight:700;color:#30265f;margin:0 0 12px}
+.proof-edit-field{display:grid;gap:6px;margin:0 0 12px}
+.proof-edit-field>span{font-size:11px;font-weight:600;color:#716887}
+.proof-edit-field select{width:100%;min-width:0;height:36px;padding:0 10px;border:1px solid #ded8ed;border-radius:9px;background:#fbfaff;color:#30265f;font:inherit;font-size:12px}
+.proof-file-picker{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:1px dashed #c9bee5;border-radius:10px;background:#faf8ff;cursor:pointer}
+.proof-file-picker>span{display:grid;gap:2px;min-width:0}
+.proof-file-picker b{font-size:11px;color:#514477;font-weight:600}
+.proof-file-picker small{font-size:10px;color:#89819d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proof-file-picker input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.proof-edit-hint{display:block;font-size:10px;line-height:1.45;color:#89819d;margin-top:6px}
+.subprogram-actions .cro-proof-upload>button[data-step-save]{width:100%;height:36px;margin-top:11px!important;border:0;background:#30265f;color:#fff;font-size:12px;font-weight:600}
+.subprogram-actions .cro-proof-upload>button[data-step-save]:hover{background:#46377e}
+
 .subprogram-actions .cro-progress-panel{position:absolute;z-index:20;right:0;top:40px;width:min(280px,80vw);background:#fff;border:1px solid #ded8ef;border-radius:12px;padding:12px;box-shadow:0 8px 24px rgba(35,25,70,.14)}
 .subprogram-actions .cro-progress-wrap{position:relative}
 .subprogram-no-proof{font-size:11px;color:#918ba3}
@@ -843,30 +859,36 @@ function schoolView0(){
       );
       let action = "";
       if (ME && ME.role === "admin") {
-        action = `<details class="proof-admin-menu"><summary title="Edit progress and proof" aria-label="Edit progress and proof">✎</summary><div class="proof-admin-pop"><label>Status</label><select class="step-status" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}"><option ${/done|completed/i.test(v) && !/partial/i.test(v) ? "selected" : ""} value="Done">Done</option><option ${/partial|progress/i.test(v) ? "selected" : ""} value="Partially Done">Partially Done</option><option ${!v || /not|pending/i.test(v) ? "selected" : ""} value="Not Done">Not Done</option></select><button data-step-save="1" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">Save status</button>${proof && proof.id ? `<div class="proof-admin-divider"></div><label class="proof-admin-file">Choose replacement photo<input type="file" accept="image/jpeg,image/png,image/webp" data-admin-proof-photo aria-label="Choose replacement job-card photo"></label><button type="button" class="ghost" data-proof-replace="${esc(proof.id)}" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">Replace photo</button><button type="button" class="ghost danger" data-proof-delete="${esc(proof.id)}" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">Delete photo</button>` : `<small class="sub">No proof photo submitted yet.</small>`}</div></details>`;
+        action = `<details class="proof-admin-menu"><summary class="action-icon" title="Edit progress and proof" aria-label="Edit progress and proof"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></summary><div class="proof-admin-pop"><label>Status</label><select class="step-status" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}"><option ${/done|completed/i.test(v) && !/partial/i.test(v) ? "selected" : ""} value="Done">Done</option><option ${/partial|progress/i.test(v) ? "selected" : ""} value="Partially Done">Partially Done</option><option ${!v || /not|pending/i.test(v) ? "selected" : ""} value="Not Done">Not Done</option></select><button data-step-save="1" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">Save status</button>${proof && proof.id ? `<div class="proof-admin-divider"></div><label class="proof-admin-file">Choose replacement photo<input type="file" accept="image/jpeg,image/png,image/webp" data-admin-proof-photo aria-label="Choose replacement job-card photo"></label><button type="button" class="ghost" data-proof-replace="${esc(proof.id)}" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">Replace photo</button><button type="button" class="ghost danger" data-proof-delete="${esc(proof.id)}" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">Delete photo</button>` : `<small class="sub">No proof photo submitted yet.</small>`}</div></details>`;
       } else if (ME && ME.role === "cro") {
         action = `<div class="cro-progress-wrap">
             ${proof ? `<span class="prooflocked">✓ Previously submitted: ${esc(proof.status)} · you may update it</span>` : ""}
             <button type="button" class="ghost cro-progress-open" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}" title="Update progress" aria-label="Update progress">✎</button>
             <div class="cro-progress-panel" hidden>
-              <label>Status</label>
-              <select class="step-status" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">
-                <option value="">Select…</option><option value="Done" ${proof && /^(done|completed)$/i.test(String(proof.status || "")) ? "selected" : ""}>Done</option><option value="Partially Done" ${proof && /partial/i.test(String(proof.status || "")) ? "selected" : ""}>Partially Done</option><option value="Not Done" ${proof && /not/i.test(String(proof.status || "")) ? "selected" : ""}>Not Done</option>
-              </select>
+              <div class="proof-edit-title">Update program progress</div>
+              <label class="proof-edit-field"><span>Status</span>
+                <select class="step-status" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">
+                  <option value="">Select status</option><option value="Done" ${proof && /^(done|completed)$/i.test(String(proof.status || "")) ? "selected" : ""}>Done</option><option value="Partially Done" ${proof && /partial/i.test(String(proof.status || "")) ? "selected" : ""}>Partially Done</option><option value="Not Done" ${proof && /not/i.test(String(proof.status || "")) ? "selected" : ""}>Not Done</option>
+                </select>
+              </label>
               <div class="cro-proof-upload" hidden>
-                <label>Job-card photo <span style="color:#c8423f">*</span></label>
-                <input type="file" accept="image/jpeg,image/png,image/webp" data-jobphoto="${esc(r.p.name)}|${esc(t)}">
-                <small>Required · Select a new photo when updating the job card.</small>
-                <button type="button" data-step-save="1" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">${proof ? "Update job card" : "Submit"}</button>
+                <label class="proof-edit-field"><span>Job-card photo <span style="color:#c8423f">*</span></span>
+                  <span class="proof-file-picker"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="stroke:#7965ad;fill:none;stroke-width:1.7"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3h16v-3"/></svg>
+                  <span><b>Choose a photo</b><small data-file-name>No file selected</small></span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-jobphoto="${esc(r.p.name)}|${esc(t)}">
+                  </span>
+                </label>
+                <small class="proof-edit-hint">A JPG, PNG, or WEBP photo is required. Select a new photo when updating an existing job card.</small>
+                <button type="button" data-step-save="1" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">${proof ? "Save changes" : "Submit progress"}</button>
               </div>
             </div>
           </div>`;
       }
       // A compact eye icon is shown only when a proof photo exists.
       if (proof && proof.id) {
-        action += ` <button type="button" class="ghost proof-view-icon" data-proof="${esc(proof.id)}" title="View job-card photo" aria-label="View job-card photo">👁️</button>`;
+        action += ` <button type="button" class="ghost proof-view-icon action-icon" data-proof="${esc(proof.id)}" title="View job-card photo" aria-label="View job-card photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>`;
         if (ME && ME.role === "cro") {
-          action += ` <button type="button" class="ghost danger" data-proof-delete="${esc(proof.id)}" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}" title="Delete proof photo" aria-label="Delete proof photo">🗑️</button>`;
+          action += ` <button type="button" class="ghost danger action-icon" data-proof-delete="${esc(proof.id)}" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}" title="Delete proof photo" aria-label="Delete proof photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></svg></button>`;
         }
       }
       h += `<article class="subprogram-card">
@@ -970,7 +992,14 @@ $("sres").onclick = async e => {
       const result = await post({action:"replaceCompletionProofPhoto", id:replaceProofBtn.dataset.proof, photo, fileName:file.name});
       if (!result.ok) { alert(result.error || "Could not replace proof photo."); replaceProofBtn.disabled = false; return; }
       alert("Job-card photo replaced successfully.");
-      await load(); schoolView();
+      // Refresh the program values and proof records together, without rebuilding
+    // the entire dashboard or clearing the current school lookup controls.
+    __sectionLoads.delete("programs");
+    __sectionLoads.delete("proofs");
+    await loadDataSectionIntoDATA("programs", true);
+    await loadDataSectionIntoDATA("proofs", true);
+    schoolView0();
+    targetView();
     } catch (err) {
       alert("Could not read or upload the selected photo.");
       replaceProofBtn.disabled = false;
@@ -1031,6 +1060,20 @@ $("sres").onchange = e => {
   const upload = panel && panel.querySelector(".cro-proof-upload");
   if (!upload) return;
   // A CRO must select Done or Partially Done and attach a job-card photo to submit/update.
+  upload.hidden = status.value !== "Done" && status.value !== "Partially Done";
+};
+$("sres").onchange = e => {
+  const fileInput = e.target.closest("[data-jobphoto]");
+  if (fileInput) {
+    const name = fileInput.closest(".proof-file-picker")?.querySelector("[data-file-name]");
+    if (name) name.textContent = fileInput.files?.[0]?.name || "No file selected";
+    return;
+  }
+  const status = e.target.closest(".step-status");
+  if (!status || !ME || ME.role !== "cro") return;
+  const panel = status.closest(".cro-progress-panel");
+  const upload = panel && panel.querySelector(".cro-proof-upload");
+  if (!upload) return;
   upload.hidden = status.value !== "Done" && status.value !== "Partially Done";
 };
 
