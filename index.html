@@ -823,18 +823,18 @@ function schoolView0(){
         action = `<details class="proof-admin-menu"><summary title="Edit progress and proof" aria-label="Edit progress and proof">✎</summary><div class="proof-admin-pop"><label>Status</label><select class="step-status" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}"><option ${/done|completed/i.test(v) && !/partial/i.test(v) ? "selected" : ""} value="Done">Done</option><option ${/partial|progress/i.test(v) ? "selected" : ""} value="Partially Done">Partially Done</option><option ${!v || /not|pending/i.test(v) ? "selected" : ""} value="Not Done">Not Done</option></select><button data-step-save="1" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">Save status</button>${proof && proof.id ? `<div class="proof-admin-divider"></div><label class="proof-admin-file">Choose replacement photo<input type="file" accept="image/jpeg,image/png,image/webp" data-admin-proof-photo aria-label="Choose replacement job-card photo"></label><button type="button" class="ghost" data-proof-replace="${esc(proof.id)}" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">Replace photo</button><button type="button" class="ghost danger" data-proof-delete="${esc(proof.id)}" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">Delete photo</button>` : `<small class="sub">No proof photo submitted yet.</small>`}</div></details>`;
       } else if (ME && ME.role === "cro") {
         action = `<div class="cro-progress-wrap">
-            ${proof ? `<span class="prooflocked">✓ ${esc(proof.status)} · status locked</span>` : ""}
-            <button type="button" class="ghost cro-progress-open" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}" title="${proof ? "Update job-card photo" : "Update progress"}" aria-label="${proof ? "Update job-card photo" : "Update progress"}">📷</button>
+            ${proof ? `<span class="prooflocked">✓ Previously submitted: ${esc(proof.status)} · you may update it</span>` : ""}
+            <button type="button" class="ghost cro-progress-open" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}" title="Submit or update job card" aria-label="Submit or update job card">📷</button>
             <div class="cro-progress-panel" hidden>
-              ${proof ? `<small>Status: ${esc(proof.status)} · You can only replace the photo.</small>` : `<label>Status</label>
+              <label>Status</label>
               <select class="step-status" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">
-                <option value="">Select…</option><option value="Done">Done</option><option value="Partially Done">Partially Done</option><option value="Not Done">Not Done</option>
-              </select>`}
-              <div class="cro-proof-upload" ${proof ? "" : "hidden"}>
-                <label>${proof ? "Replace job-card photo" : "Job-card photo"} <span style="color:#c8423f">*</span></label>
+                <option value="">Select…</option><option value="Done" ${proof && /^(done|completed)$/i.test(String(proof.status || "")) ? "selected" : ""}>Done</option><option value="Partially Done" ${proof && /partial/i.test(String(proof.status || "")) ? "selected" : ""}>Partially Done</option><option value="Not Done" ${proof && /not/i.test(String(proof.status || "")) ? "selected" : ""}>Not Done</option>
+              </select>
+              <div class="cro-proof-upload" hidden>
+                <label>Job-card photo <span style="color:#c8423f">*</span></label>
                 <input type="file" accept="image/jpeg,image/png,image/webp" data-jobphoto="${esc(r.p.name)}|${esc(t)}">
-                <small>Required</small>
-                <button type="button" data-step-save="1" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}" ${proof ? `data-status="${esc(proof.status)}"` : ""}>${proof ? "Update photo" : "Submit"}</button>
+                <small>Required · Select a new photo when updating the job card.</small>
+                <button type="button" data-step-save="1" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">${proof ? "Update job card" : "Submit"}</button>
               </div>
             </div>
           </div>`;
@@ -966,13 +966,13 @@ $("sres").onclick = async e => {
   const saveBtn = e.target.closest("[data-step-save]");
   if (saveBtn) {
     const d = saveBtn.dataset;
-    const row = saveBtn.closest("tr");
-    const statusEl = row && row.querySelector(".step-status");
+    const panel = saveBtn.closest(".cro-progress-panel");
+    const statusEl = panel && panel.querySelector(".step-status");
     const status = statusEl ? statusEl.value : (saveBtn.dataset.status || "");
     if (status === "Not Done" || !status) { return; } // CRO selecting Not Done intentionally makes no change.
     const payload = {action:"updateProgramStep", program:d.program, school:d.school, step:d.step, status};
     if (ME && ME.role === "cro") {
-      const photo = row && row.querySelector("[data-jobphoto]");
+      const photo = panel && panel.querySelector("[data-jobphoto]");
       if (!photo || !photo.files || !photo.files[0]) { alert("Please attach the job-card photo before submitting."); return; }
       try { payload.photo = await fileToDataUrl(photo.files[0]); payload.fileName = photo.files[0].name; }
       catch (err) { alert("Could not read the selected photo."); return; }
@@ -990,7 +990,7 @@ $("sres").onchange = e => {
   const panel = status.closest(".cro-progress-panel");
   const upload = panel && panel.querySelector(".cro-proof-upload");
   if (!upload) return;
-  // "Not Done" is deliberately a no-op: no proof request and no sheet update.
+  // A CRO must select Done or Partially Done and attach a job-card photo to submit/update.
   upload.hidden = status.value !== "Done" && status.value !== "Partially Done";
 };
 
