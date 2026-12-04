@@ -103,19 +103,27 @@ nav a.on{background:rgba(255,255,255,.14);border-left-color:var(--pa);color:#fff
 .program-card-track{position:absolute;left:18px;right:18px;bottom:9px;height:4px;background:#eeeaf6;border-radius:8px;overflow:hidden}
 .program-card-track i{display:block;height:100%;background:linear-gradient(90deg,#9a79df,#ee8f6e);border-radius:8px}
 .program-card-body{display:grid;gap:9px;padding:0 12px 13px;border-top:1px solid #f0edf6}
-.subprogram-card{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(100px,.65fr) minmax(180px,1fr);align-items:center;gap:12px;padding:12px 13px;border:1px solid #ebe7f3;border-radius:12px;background:#fff}
+.subprogram-card{display:grid;grid-template-columns:minmax(0,1fr) 112px auto;align-items:center;gap:12px;padding:12px 13px;border:1px solid #ebe7f3;border-radius:12px;background:#fff}
 .subprogram-info{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
 .subprogram-info>strong{font-size:13px;font-weight:600;color:#332d52;white-space:normal}
-.subprogram-progress{display:flex;align-items:center;gap:8px;min-width:0}
-.subprogram-progress>span{height:6px;flex:1;background:#eeeaf6;border-radius:8px;overflow:hidden}
+.subprogram-progress{display:flex;align-items:center;gap:6px;min-width:0}
+.subprogram-progress>span{height:5px;width:76px;flex:none;background:#eeeaf6;border-radius:8px;overflow:hidden}
 .subprogram-progress>span>i{display:block;height:100%;background:#9a79df;border-radius:8px}
-.subprogram-progress small{font-size:11px;font-weight:700;color:#6f668b;min-width:34px;text-align:right}
-.subprogram-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;min-width:0}
+.subprogram-progress small{font-size:10px;font-weight:700;color:#6f668b;min-width:30px;text-align:right}
+.subprogram-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:nowrap;min-width:0}
+.subprogram-actions button,.subprogram-actions summary{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0!important;margin:0!important;border:1px solid #ded8ef;border-radius:9px;background:#fff;color:#29215f;font-size:17px;line-height:1;cursor:pointer}
+.subprogram-actions button:hover,.subprogram-actions summary:hover{background:#f4f0fb;border-color:#b9a8e6}
 .subprogram-actions .cro-progress-wrap{margin:0}
-.subprogram-actions .proof-view-icon{margin:0!important;width:34px;height:34px;border-radius:9px}
-.subprogram-actions .proof-admin-menu{margin:0}
+.subprogram-actions .proof-view-icon{width:34px;height:34px}
+.subprogram-actions .proof-admin-menu{margin:0;position:relative}
+.subprogram-actions .proof-admin-menu>summary{list-style:none}
+.subprogram-actions .proof-admin-menu>summary::-webkit-details-marker{display:none}
+.subprogram-actions .proof-admin-menu[open] .proof-admin-pop{right:0;left:auto;z-index:20}
+.subprogram-actions .cro-progress-open{font-size:18px}
+.subprogram-actions .cro-progress-panel{position:absolute;z-index:20;right:0;top:40px;width:min(280px,80vw);background:#fff;border:1px solid #ded8ef;border-radius:12px;padding:12px;box-shadow:0 8px 24px rgba(35,25,70,.14)}
+.subprogram-actions .cro-progress-wrap{position:relative}
 .subprogram-no-proof{font-size:11px;color:#918ba3}
-@media(max-width:760px){.program-card-head{padding:14px 13px 19px;align-items:flex-start}.program-card-main{flex-direction:column;align-items:flex-start;gap:5px}.program-card-main .program-group-owner{padding:0;border:0}.program-card-stats{gap:7px}.program-card-track{left:13px;right:13px}.program-card-body{padding:0 8px 9px}.subprogram-card{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:11px}.subprogram-info{grid-column:1/-1;justify-content:space-between}.subprogram-progress{grid-column:1;max-width:220px}.subprogram-actions{grid-column:2;grid-row:2;justify-content:flex-end}.subprogram-actions .cro-progress-wrap{justify-content:flex-end}.subprogram-actions .cro-progress-panel{position:relative;z-index:4}}
+@media(max-width:760px){.program-card-head{padding:14px 13px 19px;align-items:flex-start}.program-card-main{flex-direction:column;align-items:flex-start;gap:5px}.program-card-main .program-group-owner{padding:0;border:0}.program-card-stats{gap:7px}.program-card-track{left:13px;right:13px}.program-card-body{padding:0 8px 9px}.subprogram-card{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:11px}.subprogram-info{grid-column:1/-1;justify-content:space-between}.subprogram-progress{grid-column:1;max-width:112px}.subprogram-actions{grid-column:2;grid-row:2;justify-content:flex-end}.subprogram-actions .cro-progress-wrap{justify-content:flex-end}.subprogram-actions .cro-progress-panel{position:absolute;z-index:20}}
 
 .sd td:first-child{white-space:normal;min-width:260px}
 
@@ -839,7 +847,7 @@ function schoolView0(){
       } else if (ME && ME.role === "cro") {
         action = `<div class="cro-progress-wrap">
             ${proof ? `<span class="prooflocked">✓ Previously submitted: ${esc(proof.status)} · you may update it</span>` : ""}
-            <button type="button" class="ghost cro-progress-open" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}" title="Submit or update job card" aria-label="Submit or update job card">📷</button>
+            <button type="button" class="ghost cro-progress-open" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}" title="Update progress" aria-label="Update progress">✎</button>
             <div class="cro-progress-panel" hidden>
               <label>Status</label>
               <select class="step-status" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}">
@@ -979,9 +987,11 @@ $("sres").onclick = async e => {
     deleteProofBtn.disabled = true;
     const result = await post({action:"deleteCompletionProof", id:deleteProofBtn.dataset.proof, program:deleteProofBtn.dataset.program, school:deleteProofBtn.dataset.school, step:deleteProofBtn.dataset.step});
     if (!result.ok) { alert(result.error || "Could not delete proof photo."); deleteProofBtn.disabled = false; return; }
-    // Refresh the dashboard data, then explicitly reload the proof section.
-    // This prevents a cached proof list from restoring the deleted View/Delete controls.
-    await load();
+    // Refresh only the linked program values and proof list. A full dashboard
+    // reload can replace DATA while the school lookup is still rendering.
+    __sectionLoads.delete("programs");
+    __sectionLoads.delete("proofs");
+    await loadDataSectionIntoDATA("programs", true);
     await loadDataSectionIntoDATA("proofs", true);
     schoolView0();
     targetView();
