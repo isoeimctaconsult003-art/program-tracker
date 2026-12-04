@@ -1050,7 +1050,20 @@ $("sres").onclick = async e => {
     saveBtn.disabled = true; saveBtn.textContent = "Saving…";
     const result = await post(payload);
     if (!result.ok) { alert(result.error || "Could not update progress."); saveBtn.disabled = false; saveBtn.textContent = originalButtonText; return; }
-    await load(); schoolView();
+
+    // Refresh the changed program and proof sections only. A full load() here
+    // replaces the dashboard data while the school lookup is rendering, which
+    // can leave all proof action buttons missing until another navigation.
+    __sectionLoads.delete("programs");
+    __sectionLoads.delete("proofs");
+    try {
+      await loadDataSectionIntoDATA("programs", true);
+      await loadDataSectionIntoDATA("proofs", true);
+      schoolView0();
+      targetView();
+    } catch (err) {
+      alert("Saved, but the updated proof list could not be refreshed. Please refresh the page.");
+    }
   }
 };
 $("sres").onchange = e => {
