@@ -854,9 +854,12 @@ function schoolView0(){
             </div>
           </div>`;
       }
-      // A compact view icon is shown only when a proof photo exists.
+      // A compact eye icon is shown only when a proof photo exists.
       if (proof && proof.id) {
-        action += ` <button type="button" class="ghost proof-view-icon" data-proof="${esc(proof.id)}" title="View job-card photo" aria-label="View job-card photo">🖼️</button>`;
+        action += ` <button type="button" class="ghost proof-view-icon" data-proof="${esc(proof.id)}" title="View job-card photo" aria-label="View job-card photo">👁️</button>`;
+        if (ME && ME.role === "cro") {
+          action += ` <button type="button" class="ghost danger" data-proof-delete="${esc(proof.id)}" data-program="${esc(r.p.name)}" data-school="${esc(hit)}" data-step="${esc(t)}" title="Delete proof photo" aria-label="Delete proof photo">🗑️</button>`;
+        }
       }
       h += `<article class="subprogram-card">
         <div class="subprogram-info"><strong>${esc(t)}</strong><span class="chip ${x === 1 ? "ok" : x ? "pa" : ""}">${esc(v || "Not started")}</span></div>
@@ -965,7 +968,7 @@ $("sres").onclick = async e => {
   }
   const deleteProofBtn = e.target.closest("[data-proof-delete]");
   if (deleteProofBtn) {
-    if (!confirm("Delete this job-card photo? The progress status will be reset to Not Done.")) return;
+    if (!confirm("Delete this job-card photo? The program progress status will remain unchanged.")) return;
     deleteProofBtn.disabled = true;
     const result = await post({action:"deleteCompletionProof", id:deleteProofBtn.dataset.proof, program:deleteProofBtn.dataset.program, school:deleteProofBtn.dataset.school, step:deleteProofBtn.dataset.step});
     if (!result.ok) { alert(result.error || "Could not delete proof photo."); deleteProofBtn.disabled = false; return; }
