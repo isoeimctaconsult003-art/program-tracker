@@ -1067,15 +1067,6 @@ $("sres").onclick = async e => {
   }
 };
 $("sres").onchange = e => {
-  const status = e.target.closest(".step-status");
-  if (!status || !ME || ME.role !== "cro") return;
-  const panel = status.closest(".cro-progress-panel");
-  const upload = panel && panel.querySelector(".cro-proof-upload");
-  if (!upload) return;
-  // A CRO must select Done or Partially Done and attach a job-card photo to submit/update.
-  upload.hidden = status.value !== "Done" && status.value !== "Partially Done";
-};
-$("sres").onchange = e => {
   const fileInput = e.target.closest("[data-jobphoto]");
   if (fileInput) {
     const name = fileInput.closest(".proof-file-picker")?.querySelector("[data-file-name]");
@@ -1119,7 +1110,7 @@ function renderTools(){
  $('toolAnnouncementComposer').style.display=ME?.role==='admin'?'':'none';
  $('toolNotifications').innerHTML=TOOL_NOTIFICATIONS.length?TOOL_NOTIFICATIONS.slice(0,60).map(n=>`<div class="tool-alert"><b>${esc(n.title)}</b><div>${esc(n.body)}</div><small class="tool-muted">${toolDate(n.createdAt)} · ${n.readAt?'Read':'Unread'}</small>${!n.readAt?` <button class="ghost sm" data-notify-read="${esc(n.id)}">Mark read</button>`:''}</div>`).join(''):'<p>No notifications.</p>';
  const admin=['admin','branch_admin'].includes(ME?.role);
- const tripIds=new Set(TOOL_CLAIMS.filter(r=>['Pending','Approved','Paid'].includes(r[9])).flatMap(r=>String(r[5]||'').split(',')));
+ const tripIds=new Set(TOOL_CLAIMS.filter(r=>['Submitted','Approved','Paid'].includes(r[9])).flatMap(r=>String(r[5]||'').split(',')));
  const myTrips=tracks.filter(t=>t.email===ME?.email && !tripIds.has(t.id));
  const claimTable=myTrips.length?'<table><tr><th></th><th>Date</th><th>Distance</th><th>Mode</th><th>Fare</th></tr>'+myTrips.map(t=>`<tr><td><input type="checkbox" data-claim-trip="${esc(t.id)}"></td><td>${esc(t.date)}</td><td>${(+t.km||0).toFixed(1)} km</td><td>${esc(t.mode||'–')}</td><td>${t.fare==null?'–':'Rs. '+t.fare}</td></tr>`).join('')+'</table><button id="toolSubmitClaim">Submit selected trips</button>':'<p class="sub">No unclaimed trips found for your account.</p>';
  const claimRows=TOOL_CLAIMS.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[2])}</td><td>${esc(r[4])}</td><td>${esc(r[7])} km</td><td>Rs. ${esc(r[8])}</td><td>${esc(r[9])}</td><td>${admin&&r[9]==='Submitted'?`<button class="ghost sm" data-claim-review="${esc(r[0])}" data-claim-status="Approved">Approve</button><button class="ghost sm" data-claim-review="${esc(r[0])}" data-claim-status="Rejected">Reject</button>`:''}${admin&&r[9]==='Approved'?`<button class="ghost sm" data-claim-review="${esc(r[0])}" data-claim-status="Paid">Mark paid</button>`:''}</td></tr>`).join('');
@@ -2294,7 +2285,7 @@ $("travelClaimCarousel").addEventListener("touchstart",e=>{travelClaimStartX=e.c
 $("travelClaimCarousel").addEventListener("touchend",e=>{if(travelClaimStartX===null)return;const dx=e.changedTouches[0].clientX-travelClaimStartX;travelClaimStartX=null;if(Math.abs(dx)<45)return;travelClaimIndex=Math.max(0,Math.min(travelClaimData().length-1,travelClaimIndex+(dx<0?1:-1)));renderTravelClaims();},{passive:true});
 $("travelClaimCarousel").addEventListener("click",async e=>{
  const submit=e.target.closest("#travelClaimSubmit");
- if(submit){submit.disabled=true;try{const tripId=submit.dataset.tripId,trip=(DATA.__tracks||[]).find(t=>String(t.id)===tripId),rawMonth=String(trip?.startLocal||trip?.date||"").trim(),isoDate=rawMonth.match(/^(\\d{4})-(\\d{2})/),parsedDate=isoDate?null:new Date(rawMonth),claimMonth=isoDate?isoDate[1]+"-"+isoDate[2]:(parsedDate&&!isNaN(parsedDate.getTime())?parsedDate.getFullYear()+"-"+String(parsedDate.getMonth()+1).padStart(2,"0"):""),j=await post({action:"submitCostClaim",tripIds:[tripId],month:claimMonth});if(!j.ok)throw new Error(j.error||"Could not submit claim.");await loadToolsData();renderTravelClaims();}catch(err){alert(err.message||"Could not submit claim.");submit.disabled=false;}return;}
+ if(submit){submit.disabled=true;try{const tripId=submit.dataset.tripId,trip=(DATA.__tracks||[]).find(t=>String(t.id)===tripId),rawMonth=String(trip?.startLocal||trip?.date||"").trim(),isoDate=rawMonth.match(/^(\d{4})-(\d{2})/),parsedDate=isoDate?null:new Date(rawMonth),claimMonth=isoDate?isoDate[1]+"-"+isoDate[2]:(parsedDate&&!isNaN(parsedDate.getTime())?parsedDate.getFullYear()+"-"+String(parsedDate.getMonth()+1).padStart(2,"0"):""),j=await post({action:"submitCostClaim",tripIds:[tripId],month:claimMonth});if(!j.ok)throw new Error(j.error||"Could not submit claim.");await loadToolsData();renderTravelClaims();}catch(err){alert(err.message||"Could not submit claim.");submit.disabled=false;}return;}
  const review=e.target.closest("[data-claim-review]");
  if(review){const reason=review.dataset.claimStatus==="Rejected"?(prompt("Reason for rejection (optional):")||""):"";const j=await post({action:"reviewCostClaim",id:review.dataset.claimReview,status:review.dataset.claimStatus,reason});if(!j.ok)return alert(j.error||"Could not update claim.");await loadToolsData();renderTravelClaims();}
 });
