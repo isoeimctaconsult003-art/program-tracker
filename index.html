@@ -508,7 +508,7 @@ body.locked .app{display:none}
   #fcards .schedule-hero-field b{color:#30294f!important}
 }
 </style>
-<link rel="stylesheet" href="./redesign.css?v=9">
+<link rel="stylesheet" href="./redesign.css?v=10">
 <meta name="theme-color" content="#26215c">
 
 </head>
@@ -677,6 +677,15 @@ let TOK = "", ME = null;
 // Restore the remembered login in an installed PWA as well as a browser tab.
 try { TOK = sessionStorage.getItem("te_tok") || ""; } catch (e) {}
 if (!TOK) { try { TOK = localStorage.getItem("te_tok") || ""; } catch (e) {} }
+// Clear remembered credentials after the seven-day server session window.
+try {
+  const tokenExpiry = Number(localStorage.getItem("te_tok_exp") || sessionStorage.getItem("te_tok_exp") || 0);
+  if (!tokenExpiry || tokenExpiry <= Date.now()) {
+    localStorage.removeItem("te_tok"); sessionStorage.removeItem("te_tok");
+    localStorage.removeItem("te_tok_exp"); sessionStorage.removeItem("te_tok_exp");
+    TOK = "";
+  }
+} catch (e) { TOK = ""; }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 // 1 = done, 0.5 = partly, 0 = not started
@@ -1067,15 +1076,6 @@ $("sres").onclick = async e => {
   }
 };
 $("sres").onchange = e => {
-  const status = e.target.closest(".step-status");
-  if (!status || !ME || ME.role !== "cro") return;
-  const panel = status.closest(".cro-progress-panel");
-  const upload = panel && panel.querySelector(".cro-proof-upload");
-  if (!upload) return;
-  // A CRO must select Done or Partially Done and attach a job-card photo to submit/update.
-  upload.hidden = status.value !== "Done" && status.value !== "Partially Done";
-};
-$("sres").onchange = e => {
   const fileInput = e.target.closest("[data-jobphoto]");
   if (fileInput) {
     const name = fileInput.closest(".proof-file-picker")?.querySelector("[data-file-name]");
@@ -1119,7 +1119,7 @@ function renderTools(){
  $('toolAnnouncementComposer').style.display=ME?.role==='admin'?'':'none';
  $('toolNotifications').innerHTML=TOOL_NOTIFICATIONS.length?TOOL_NOTIFICATIONS.slice(0,60).map(n=>`<div class="tool-alert"><b>${esc(n.title)}</b><div>${esc(n.body)}</div><small class="tool-muted">${toolDate(n.createdAt)} · ${n.readAt?'Read':'Unread'}</small>${!n.readAt?` <button class="ghost sm" data-notify-read="${esc(n.id)}">Mark read</button>`:''}</div>`).join(''):'<p>No notifications.</p>';
  const admin=['admin','branch_admin'].includes(ME?.role);
- const tripIds=new Set(TOOL_CLAIMS.filter(r=>['Pending','Approved','Paid'].includes(r[9])).flatMap(r=>String(r[5]||'').split(',')));
+ const tripIds=new Set(TOOL_CLAIMS.filter(r=>['Submitted','Approved','Paid'].includes(r[9])).flatMap(r=>String(r[5]||'').split(',')));
  const myTrips=tracks.filter(t=>t.email===ME?.email && !tripIds.has(t.id));
  const claimTable=myTrips.length?'<table><tr><th></th><th>Date</th><th>Distance</th><th>Mode</th><th>Fare</th></tr>'+myTrips.map(t=>`<tr><td><input type="checkbox" data-claim-trip="${esc(t.id)}"></td><td>${esc(t.date)}</td><td>${(+t.km||0).toFixed(1)} km</td><td>${esc(t.mode||'–')}</td><td>${t.fare==null?'–':'Rs. '+t.fare}</td></tr>`).join('')+'</table><button id="toolSubmitClaim">Submit selected trips</button>':'<p class="sub">No unclaimed trips found for your account.</p>';
  const claimRows=TOOL_CLAIMS.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[2])}</td><td>${esc(r[4])}</td><td>${esc(r[7])} km</td><td>Rs. ${esc(r[8])}</td><td>${esc(r[9])}</td><td>${admin&&r[9]==='Submitted'?`<button class="ghost sm" data-claim-review="${esc(r[0])}" data-claim-status="Approved">Approve</button><button class="ghost sm" data-claim-review="${esc(r[0])}" data-claim-status="Rejected">Reject</button>`:''}${admin&&r[9]==='Approved'?`<button class="ghost sm" data-claim-review="${esc(r[0])}" data-claim-status="Paid">Mark paid</button>`:''}</td></tr>`).join('');
@@ -1213,8 +1213,42 @@ function dueChip(c){
 }
 function fileToDataUrl(file){ return new Promise((resolve,reject) => { const r = new FileReader(); r.onload = () => resolve(String(r.result || "")); r.onerror = reject; r.readAsDataURL(file); }); }
 function downloadDataUrl(dataUrl, fileName){ const a=document.createElement("a"); a.href=dataUrl; a.download=fileName || "proof-photo"; document.body.appendChild(a); a.click(); a.remove(); }
-async function downloadCompletionProof(id){ const w=window.open("about:blank","_blank"); const j=await post({action:"getCompletionProof",id}); if(!j.ok) { if(w) w.close(); return alert(j.error || "Could not load proof photo."); } if(w){ w.document.write(`<title>${esc(j.fileName)}</title><img src="${j.dataUrl}" style="max-width:100%;height:auto"><p><a download="${esc(j.fileName)}" href="${j.dataUrl}">Download proof photo</a></p>`); w.document.close(); } else downloadDataUrl(j.dataUrl,j.fileName); }
-async function downloadTargetMom(id){ const w=window.open("about:blank","_blank"); const j=await post({action:"getTargetMomProof",id}); if(!j.ok) { if(w) w.close(); return alert(j.error || "Could not load MOM photos."); } if(w){ w.document.write(`<title>MOM photos - ${esc(j.school)}</title><h3>${esc(j.school)} - MOM front and back</h3><h4>Front</h4><img src="${j.frontDataUrl}" style="max-width:100%;height:auto"><p><a download="${esc(j.frontFileName)}" href="${j.frontDataUrl}">Download front</a></p><h4>Back</h4><img src="${j.backDataUrl}" style="max-width:100%;height:auto"><p><a download="${esc(j.backFileName)}" href="${j.backDataUrl}">Download back</a></p>`); w.document.close(); } else { downloadDataUrl(j.frontDataUrl,j.frontFileName); downloadDataUrl(j.backDataUrl,j.backFileName); } }
+function showImageViewer(title, items){
+  let dlg = $("proofViewer");
+  if (!dlg) {
+    dlg = document.createElement("dialog"); dlg.id = "proofViewer";
+    dlg.style.cssText = "width:min(900px,94vw);max-height:90vh;border:0;border-radius:16px;padding:18px;box-shadow:0 20px 70px rgba(0,0,0,.3)";
+    document.body.appendChild(dlg);
+  }
+  dlg.replaceChildren();
+  const head = document.createElement("div"); head.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px";
+  const heading = document.createElement("h3"); heading.textContent = title; heading.style.margin = "0";
+  const close = document.createElement("button"); close.type = "button"; close.textContent = "Close"; close.onclick = () => dlg.close();
+  head.append(heading,close); dlg.appendChild(head);
+  items.forEach(item => {
+    const section = document.createElement("section"); section.style.marginBottom = "18px";
+    if (item.label) { const label = document.createElement("h4"); label.textContent = item.label; section.appendChild(label); }
+    const img = document.createElement("img"); img.src = item.dataUrl; img.alt = item.fileName || title;
+    img.style.cssText = "display:block;max-width:100%;max-height:65vh;height:auto;object-fit:contain;margin:auto";
+    const link = document.createElement("a"); link.href = item.dataUrl; link.download = item.fileName || "proof-photo"; link.textContent = "Download photo";
+    link.style.display = "inline-block"; link.style.marginTop = "8px";
+    section.append(img,link); dlg.appendChild(section);
+  });
+  if (!dlg.open) dlg.showModal();
+}
+async function downloadCompletionProof(id){
+  const j=await post({action:"getCompletionProof",id});
+  if(!j.ok) return alert(j.error || "Could not load proof photo.");
+  showImageViewer(j.fileName || "Completion proof",[{dataUrl:j.dataUrl,fileName:j.fileName}]);
+}
+async function downloadTargetMom(id){
+  const j=await post({action:"getTargetMomProof",id});
+  if(!j.ok) return alert(j.error || "Could not load MOM photos.");
+  showImageViewer((j.school || "School")+" - MOM photos",[
+    {label:"Front",dataUrl:j.frontDataUrl,fileName:j.frontFileName},
+    {label:"Back",dataUrl:j.backDataUrl,fileName:j.backFileName}
+  ]);
+}
 
 function rowHtml(t, dirty, isNew){
   const admin = ME && ME.role === "admin", cro = ME && ME.role === "cro", editable = admin || (cro && isNew);
@@ -1747,7 +1781,7 @@ const ROLE_LBL = {admin: "Super admin", branch_admin: "Branch admin", cro: "CRO"
 function meUi(){ const on = !!ME; $("me").style.display = on ? "flex" : "none"; $("who").textContent = on ? (ROLE_LBL[ME.role] || ME.role) : ""; $("meName").textContent = on ? (ME.name || ME.email) + " · " + (ROLE_LBL[ME.role] || ME.role) + (ME.branch ? " · " + ME.branch : "") : ""; $("navUsr").style.display = on && (ME.role === "admin" || ME.role === "branch_admin") ? "" : "none"; }
 function signOut(msg){
   TOK = ""; ME = null; DATA = {};
-  try { localStorage.removeItem("te_tok"); sessionStorage.removeItem("te_tok"); } catch (e) {}
+  try { localStorage.removeItem("te_tok"); sessionStorage.removeItem("te_tok"); localStorage.removeItem("te_tok_exp"); sessionStorage.removeItem("te_tok_exp"); } catch (e) {}
   meUi(); showLogin(typeof msg === "string" ? msg : "");
 }
 $("lgf").onsubmit = async e => {
@@ -1756,7 +1790,12 @@ $("lgf").onsubmit = async e => {
   $("lg_go").disabled = false;
   if (!j.ok) return lgMsg(j.error || "Could not sign in.");
   TOK = j.token; ME = j.user;
-  try { sessionStorage.removeItem("te_tok"); localStorage.removeItem("te_tok"); ($("lg_r").checked ? localStorage : sessionStorage).setItem("te_tok", TOK); } catch (x) {}
+  try {
+    sessionStorage.removeItem("te_tok"); localStorage.removeItem("te_tok");
+    sessionStorage.removeItem("te_tok_exp"); localStorage.removeItem("te_tok_exp");
+    const store = $("lg_r").checked ? localStorage : sessionStorage;
+    store.setItem("te_tok", TOK); store.setItem("te_tok_exp", String(Date.now() + 7 * 864e5));
+  } catch (x) {}
   $("lg_p").value = ""; $("login").classList.add("hide"); document.body.classList.remove("locked"); lgMsg(""); meUi(); show("ov"); load();
 };
 $("lg_fg").onclick = e => { e.preventDefault(); $("lg_fe").value = $("lg_e").value; lgView("f1"); };
@@ -2294,7 +2333,7 @@ $("travelClaimCarousel").addEventListener("touchstart",e=>{travelClaimStartX=e.c
 $("travelClaimCarousel").addEventListener("touchend",e=>{if(travelClaimStartX===null)return;const dx=e.changedTouches[0].clientX-travelClaimStartX;travelClaimStartX=null;if(Math.abs(dx)<45)return;travelClaimIndex=Math.max(0,Math.min(travelClaimData().length-1,travelClaimIndex+(dx<0?1:-1)));renderTravelClaims();},{passive:true});
 $("travelClaimCarousel").addEventListener("click",async e=>{
  const submit=e.target.closest("#travelClaimSubmit");
- if(submit){submit.disabled=true;try{const tripId=submit.dataset.tripId,trip=(DATA.__tracks||[]).find(t=>String(t.id)===tripId),rawMonth=String(trip?.startLocal||trip?.date||"").trim(),isoDate=rawMonth.match(/^(\\d{4})-(\\d{2})/),parsedDate=isoDate?null:new Date(rawMonth),claimMonth=isoDate?isoDate[1]+"-"+isoDate[2]:(parsedDate&&!isNaN(parsedDate.getTime())?parsedDate.getFullYear()+"-"+String(parsedDate.getMonth()+1).padStart(2,"0"):""),j=await post({action:"submitCostClaim",tripIds:[tripId],month:claimMonth});if(!j.ok)throw new Error(j.error||"Could not submit claim.");await loadToolsData();renderTravelClaims();}catch(err){alert(err.message||"Could not submit claim.");submit.disabled=false;}return;}
+ if(submit){submit.disabled=true;try{const tripId=submit.dataset.tripId,trip=(DATA.__tracks||[]).find(t=>String(t.id)===tripId),rawMonth=String(trip?.startLocal||trip?.date||"").trim(),isoDate=rawMonth.match(/^(\d{4})-(\d{2})/),parsedDate=isoDate?null:new Date(rawMonth),claimMonth=isoDate?isoDate[1]+"-"+isoDate[2]:(parsedDate&&!isNaN(parsedDate.getTime())?parsedDate.getFullYear()+"-"+String(parsedDate.getMonth()+1).padStart(2,"0"):""),j=await post({action:"submitCostClaim",tripIds:[tripId],month:claimMonth});if(!j.ok)throw new Error(j.error||"Could not submit claim.");await loadToolsData();renderTravelClaims();}catch(err){alert(err.message||"Could not submit claim.");submit.disabled=false;}return;}
  const review=e.target.closest("[data-claim-review]");
  if(review){const reason=review.dataset.claimStatus==="Rejected"?(prompt("Reason for rejection (optional):")||""):"";const j=await post({action:"reviewCostClaim",id:review.dataset.claimReview,status:review.dataset.claimStatus,reason});if(!j.ok)return alert(j.error||"Could not update claim.");await loadToolsData();renderTravelClaims();}
 });
