@@ -921,3 +921,84 @@ body button{border-radius:9px}
  #ov .stats .glance-tile:last-child{grid-column:1/-1}
  #ov .progress-summary{grid-template-columns:1fr!important}
 }
+
+
+/* DESKTOP SIDEBAR FIX — render the existing role-aware drawer as a real
+   persistent left navigation rail. Mobile keeps the existing slide-out menu. */
+@media (min-width: 768px) {
+  #featureShade { display: none !important; }
+  #featureMenuBtn { display: none !important; }
+  #featureDrawer {
+    position: fixed !important;
+    left: 0 !important;
+    right: auto !important;
+    top: 72px !important;
+    bottom: 0 !important;
+    width: 224px !important;
+    max-width: 224px !important;
+    height: auto !important;
+    transform: none !important;
+    transition: none !important;
+    border: 0 !important;
+    border-right: 1px solid #e6e8f7 !important;
+    border-radius: 0 !important;
+    box-shadow: 2px 0 14px rgba(31,34,83,.04) !important;
+    padding: 14px 12px 16px !important;
+    z-index: 80 !important;
+    visibility: visible !important;
+    overflow: hidden !important;
+  }
+  #featureDrawer #drawerClose { display: none !important; }
+  #featureDrawer .drawerHead { padding: 4px 2px 13px !important; }
+  #featureDrawer .drawerBrand img { width: 34px !important; height: 34px !important; }
+  #featureDrawer .drawerHead b { font-size: 13px !important; }
+  #featureDrawer .drawerUser { margin: 10px 0 7px !important; padding: 9px 10px !important; }
+  #featureDrawer #drawerLinks {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  #featureDrawer #drawerLinks > .drawerGroup { display: block !important; flex: 0 0 auto !important; }
+  #featureDrawer #drawerLinks > .drawerLink {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+  body .app {
+    width: calc(100% - 224px) !important;
+    max-width: none !important;
+    margin: 0 0 0 224px !important;
+    padding: 0 24px 44px !important;
+    box-sizing: border-box !important;
+  }
+  body .topbar {
+    margin-left: 224px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (max-width: 767px) {
+  #featureDrawer {
+    left: auto !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: min(340px, 88vw) !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    transform: translateX(105%) !important;
+  }
+  #featureDrawer.open { transform: translateX(0) !important; }
+  #featureMenuBtn { display: grid !important; }
+}
