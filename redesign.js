@@ -94,7 +94,7 @@
   card();
   setInterval(() => {
     const n = (typeof TOOL_NOTIFICATIONS !== "undefined" ? TOOL_NOTIFICATIONS : []).filter(x => !x.readAt).length, b = $("bellN");
-    b.textContent = n > 9 ? "9+" : n; b.style.display = n ? "" : "none"; title();
+    b.textContent = n > 9 ? "9+" : n; b.style.display = n ? "" : "none"; syncDrawer(); title();
   }, 3000);
   // Right-side feature drawer (ChatGPT-style navigation).
   const drawerItems = [
@@ -128,7 +128,20 @@
     const me = typeof ME !== "undefined" && ME ? (ME.name || ME.email || "Signed in") : "Your workspace";
     panel.querySelector("#drawerUser").textContent = me;
   }
-  function drawerOpen(){renderDrawer();shade.classList.add("open");panel.classList.add("open");document.body.classList.add("drawer-open");}
+  // The desktop sidebar is visible by default, so populate it immediately.
+  // Refresh only when the signed-in identity or role changes after login.
+  let renderedDrawerIdentity = null;
+  function syncDrawer(){
+    const user = typeof ME !== "undefined" && ME ? (ME.name || ME.email || "Signed in") : "Your workspace";
+    const role = typeof ME !== "undefined" && ME ? ME.role || "" : "";
+    const identity = user + "|" + role;
+    if (identity !== renderedDrawerIdentity) {
+      renderedDrawerIdentity = identity;
+      renderDrawer();
+    }
+  }
+  syncDrawer();
+  function drawerOpen(){syncDrawer();shade.classList.add("open");panel.classList.add("open");document.body.classList.add("drawer-open");}
   function drawerClose(){shade.classList.remove("open");panel.classList.remove("open");document.body.classList.remove("drawer-open");}
   document.body.append(shade,panel);
   const menuBtn = document.createElement("button"); menuBtn.type="button"; menuBtn.id="featureMenuBtn"; menuBtn.className="iconbtn"; menuBtn.setAttribute("aria-label","Open dashboard features"); menuBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
