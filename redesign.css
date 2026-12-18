@@ -663,3 +663,116 @@ html body #splash { display: none !important; }
     font-size: 21px !important;
   }
 }
+
+
+/* SCHOOL PROGRESS — compact tablet layout.
+   The previous compact rules only applied below 760px; this also covers
+   tablet-sized and narrow desktop viewports such as 1024–1280px. */
+@media (min-width: 761px) and (max-width: 1280px) {
+  html body #sl { padding: 10px 10px 14px !important; }
+  html body #sl #sres > h3 {
+    margin: 0 0 8px !important;
+    font-size: 16px !important;
+    line-height: 1.25 !important;
+  }
+  html body #sl .sk {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 8px !important;
+    margin: 0 0 10px !important;
+  }
+  html body #sl .sk > div {
+    min-width: 0 !important;
+    min-height: 58px !important;
+    padding: 8px 11px !important;
+    gap: 3px !important;
+    border-radius: 11px !important;
+  }
+  html body #sl .sk span {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+  html body #sl .sk b {
+    font-size: 21px !important;
+    line-height: 1.05 !important;
+  }
+  html body #sl .program-dashboard {
+    gap: 7px !important;
+  }
+  html body #sl .program-card {
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(38,33,92,.045) !important;
+  }
+  html body #sl .program-card-head {
+    min-height: 52px !important;
+    padding: 9px 12px 13px !important;
+    gap: 6px 9px !important;
+  }
+  html body #sl .program-card-main {
+    gap: 2px !important;
+  }
+  html body #sl .program-card-main .program-group-label {
+    font-size: 8px !important;
+    line-height: 1.1 !important;
+  }
+  html body #sl .program-card-main strong {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  html body #sl .program-card-main .program-group-owner {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+  html body #sl .program-card-stats {
+    gap: 6px !important;
+  }
+  html body #sl .program-card-stats .chip {
+    padding: 3px 7px !important;
+    font-size: 9px !important;
+  }
+  html body #sl .program-card-stats > b {
+    font-size: 11px !important;
+  }
+  html body #sl .program-card-track {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 6px !important;
+    height: 3px !important;
+  }
+  html body #sl .program-card-body {
+    gap: 6px !important;
+    padding: 7px !important;
+  }
+  html body #sl .subprogram-card {
+    min-height: 42px !important;
+    padding: 7px 9px !important;
+    gap: 7px 9px !important;
+    border-radius: 9px !important;
+  }
+  html body #sl .subprogram-info {
+    gap: 6px !important;
+  }
+  html body #sl .subprogram-info > strong {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+  html body #sl .subprogram-info .chip {
+    padding: 2px 7px !important;
+    font-size: 9px !important;
+  }
+  html body #sl .subprogram-progress > span {
+    height: 4px !important;
+  }
+  html body #sl .subprogram-progress small {
+    font-size: 9px !important;
+  }
+  html body #sl .subprogram-actions button,
+  html body #sl .subprogram-actions summary,
+  html body #sl .subprogram-actions .proof-view-icon {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    border-radius: 8px !important;
+  }
+}
