@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
 <title>EIMCTA Operations Suite</title>
 <style>
-:root{--bg:#e4e8f4;--card:rgba(255,255,255,.7);--tx:#1B2A3D;--mu:#667184;--bd:#E1E7F0;--ok:#1F3B5C;--pa:#6f93bd;--no:#E1E7F0;--mar:#0B1F3A;--sh:0 10px 30px rgba(11,31,58,.10)}
+:root{--bg:#e4e8f4;--card:rgba(255,255,255,.7);--tx:#1B2A3D;--mu:#667184;--bd:#E1E7F0;--ok:#1FA971;--pa:#F5A524;--no:#E1E7F0;--mar:#0B1F3A;--sh:0 10px 30px rgba(11,31,58,.10)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.55 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .app{display:flex;min-height:100vh}
@@ -101,14 +101,14 @@ nav a.on{background:rgba(255,255,255,.14);border-left-color:var(--pa);color:#fff
 .program-card-chevron{font-size:20px;color:#6B819B;transition:transform .2s}
 .program-card[open] .program-card-chevron{transform:rotate(180deg)}
 .program-card-track{position:absolute;left:18px;right:18px;bottom:9px;height:4px;background:#E1E7F0;border-radius:8px;overflow:hidden}
-.program-card-track i{display:block;height:100%;background:linear-gradient(90deg,#1F3B5C,#6f93bd);border-radius:8px}
+.program-card-track i{display:block;height:100%;background:linear-gradient(90deg,#2563EB,#38BDF8);border-radius:8px}
 .program-card-body{display:grid;gap:9px;padding:0 12px 13px;border-top:1px solid #EEF1F5}
 .subprogram-card{display:grid;grid-template-columns:minmax(0,1fr) 112px auto;align-items:center;gap:12px;padding:12px 13px;border:1px solid #E8ECF2;border-radius:12px;background:#fff}
 .subprogram-info{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
 .subprogram-info>strong{font-size:13px;font-weight:600;color:#2D3E52;white-space:normal}
 .subprogram-progress{display:flex;align-items:center;gap:6px;min-width:0}
 .subprogram-progress>span{height:5px;width:76px;flex:none;background:#E1E7F0;border-radius:8px;overflow:hidden}
-.subprogram-progress>span>i{display:block;height:100%;background:#1F3B5C;border-radius:8px}
+.subprogram-progress>span>i{display:block;height:100%;background:#2563EB;border-radius:8px}
 .subprogram-progress small{font-size:10px;font-weight:700;color:#66778B;min-width:30px;text-align:right}
 .subprogram-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:nowrap;min-width:0}
 .subprogram-actions button,.subprogram-actions summary{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0!important;margin:0!important;border:1px solid #E1E7F0;border-radius:9px;background:#fff;color:#0B1F3A;font-size:17px;line-height:1;cursor:pointer}
@@ -287,7 +287,7 @@ th{background:rgba(238,242,246,.7)}
 tr:nth-child(even) td:not(.c){background:rgba(246,248,250,.7)}
 dialog{border-radius:26px}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.pill{background:rgba(255,255,255,.8);border:1px solid #fff;border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--mu)}.pill b{color:var(--mar);font-size:14px;font-weight:600}.pill.soft{background:rgba(31,59,92,.14);color:#1F3B5C}
+.pill{background:rgba(255,255,255,.8);border:1px solid #fff;border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--mu)}.pill b{color:var(--mar);font-size:14px;font-weight:600}.pill.soft{background:rgba(37,99,235,.12);color:#2563EB}
 .ovrow1{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-bottom:18px}
 .ovrow2{display:grid;grid-template-columns:1.1fr 1.1fr .9fr;gap:18px}
 .ovrow1 section,.ovrow2 section{margin:0}
@@ -315,7 +315,7 @@ dialog{border-radius:26px}
 .rcv{position:relative;width:210px;height:210px;flex:none}
 .rk2{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #E1E7F0}.rk2:last-child{border:0}.rk2 .av{width:40px;height:40px;font-size:13px}.rk2 div{flex:1;min-width:0}.rk2 b{display:block;font-size:13.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk2 small{color:var(--mu);font-size:12px}.pts{font-weight:600;color:var(--mar);font-size:13px}
 .trk{position:relative;height:215px}
-.sn{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #E1E7F0}.sn:last-child{border:0}.sn div{flex:1;min-width:0}.sn b{display:block;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sn small{color:var(--mu);font-size:11.5px}.snic{width:30px;height:30px;border-radius:50%;background:#E1E7F0;color:#1F3B5C;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.sn{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #E1E7F0}.sn:last-child{border:0}.sn div{flex:1;min-width:0}.sn b{display:block;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sn small{color:var(--mu);font-size:11.5px}.snic{width:30px;height:30px;border-radius:50%;background:#E1E7F0;color:#2563EB;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
 @media(max-width:1100px){.ovrow1,.ovrow2{grid-template-columns:1fr}}
 @media(max-width:900px){.app{margin:10px;padding:12px;border-radius:26px}.topbar{flex-wrap:wrap;border-radius:26px;padding:10px 14px}.topbar nav{order:3;width:100%;overflow-x:auto;margin:0;gap:6px}.topbar nav a{white-space:nowrap;background:rgba(255,255,255,.7);padding:8px 14px}.topbar nav a.on{background:var(--mar)}.topbar .live{margin-left:auto}.acts2{width:100%}.acts2 button{flex:1}}
 @media(max-width:700px){.fcards{grid-template-columns:1fr}.fc{min-height:0}.ringwrap{flex-direction:column}}
@@ -356,7 +356,7 @@ button.sm{padding:2px 9px;font-size:12px;margin:0}
 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none!important;border:0!important;color:#667184!important;padding:6px!important;margin:0!important;border-radius:50%;display:grid;place-items:center}
 .eye svg{width:20px;height:20px}.eye .off{display:none}.eye.on .off{display:block}.eye.on .onn{display:none}
 .lg-card form button[type=submit],.lg-card .wide{width:100%;margin:6px 0 0;padding:11px}
-.lg-link{display:inline-block;margin-top:14px;font-size:12.5px;color:#1F3B5C;text-decoration:none;cursor:pointer}
+.lg-link{display:inline-block;margin-top:14px;font-size:12.5px;color:#2563EB;text-decoration:none;cursor:pointer}
 .lg-rem{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mu);margin:4px 0 8px;text-align:left}.lg-rem input{width:auto!important;min-width:0!important}
 #lg_msg{min-height:20px;font-size:12.5px;font-weight:500;margin:12px 0 0}
 body.locked .app{display:none}
@@ -368,7 +368,7 @@ body.locked .app{display:none}
 .flt2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.flt2 select{min-width:170px}
 @media(max-width:900px){#gmap{height:380px}}
 .ttlrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.who{background:rgba(31,59,92,.14);color:#1F3B5C;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:500}.who:empty{display:none}
+.who{background:rgba(37,99,235,.12);color:#2563EB;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:500}.who:empty{display:none}
 
 .proof-view-icon{display:inline-grid;place-items:center;width:27px;height:27px;min-width:27px;padding:0!important;margin:0 0 0 5px!important;border-radius:7px;font-size:15px;line-height:1;vertical-align:middle}
 .proofbox{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 0;background:transparent;border-radius:0;margin:4px 0}.proofbox input[type=file]{min-width:150px;width:auto;padding:4px;font-size:11px}.proofbox button{margin:0}
@@ -435,7 +435,7 @@ body.locked .app{display:none}
   #fcards .schedule-hero-field{background:rgba(255,255,255,.72);border:1px solid rgba(216,224,233,.75)}
   #fcards .schedule-hero-field small{color:#708196}
   #fcards .schedule-hero-field b{color:#32465F}
-  #fcards .schedule-hero-actions button{background:#1F3B5C;color:#fff;border:1px solid #1F3B5C}
+  #fcards .schedule-hero-actions button{background:#2563EB;color:#fff;border:1px solid #2563EB}
   #fcards .schedule-hero-actions button.secondary{background:#fff;color:#496F9D;border:1px solid #DAE1EA}
 }
 
@@ -476,7 +476,7 @@ body.locked .app{display:none}
 .progress-main span{font-size:12px;color:var(--mu)}
 .progress-stack{height:13px;border-radius:999px;overflow:hidden;display:flex;background:#EEF1F5}
 .progress-stack i{height:100%;display:block}
-.progress-stack i:nth-child(1){background:#1F3B5C}.progress-stack i:nth-child(2){background:#6f93bd}.progress-stack i:nth-child(3){background:#A7B1BE}
+.progress-stack i:nth-child(1){background:#1FA971}.progress-stack i:nth-child(2){background:#F5A524}.progress-stack i:nth-child(3){background:#B4BECB}
 .progress-legend{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:11px}
 .progress-legend span{display:inline-flex;align-items:center;gap:5px}
 .progress-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
@@ -508,7 +508,7 @@ body.locked .app{display:none}
   #fcards .schedule-hero-field b{color:#293A4F!important}
 }
 </style>
-<link rel="stylesheet" href="./ui.css?v=4">
+<link rel="stylesheet" href="./ui.css?v=8">
 <meta name="theme-color" content="#0B1F3A">
 
 </head>
@@ -607,14 +607,20 @@ body.locked .app{display:none}
   </div>
   <div class="g2" id="pr">
     <section><h2>Completion by program</h2><div class="list" id="plist"></div>
-      <div class="legend"><span><i style="background:#1F3B5C"></i>70%+</span><span><i style="background:#6f93bd"></i>35–69%</span><span><i style="background:#A7B1BE"></i>under 35%</span></div></section>
+      <div class="legend"><span><i style="background:#1FA971"></i>70%+</span><span><i style="background:#F5A524"></i>35–69%</span><span><i style="background:#EF6B5F"></i>under 35%</span></div></section>
     <section><h2>School leaderboard</h2><div class="list" id="sclist"></div></section>
   </div>
   <section id="pi"><h2>Status breakdown by school</h2>
-    <div class="stkpi" id="sbkpi"></div>
-    <div class="sbtop"><p class="sub" id="sbsum"></p><div class="sbctl"><div class="chips" id="sbchips" role="group" aria-label="Filter status"><button type="button" data-v="all" class="on">All</button><button type="button" data-v="done">Done</button><button type="button" data-v="partial">Partly done</button><button type="button" data-v="not">Not started</button></div><div class="chips" id="sbmchips" role="group" aria-label="Chart view"><button type="button" data-m="n" class="on">Steps</button><button type="button" data-m="p">Percent</button></div></div>
-    <select id="sbstatus" style="display:none"><option value="all">All statuses</option><option value="done">Done only</option><option value="partial">Partially done only</option><option value="not">Not started only</option></select><select id="sbmode" style="display:none"><option value="n">Show number of steps</option><option value="p">Show percent</option></select></div>
-    <div class="chartwrap" id="sbwrap"><canvas id="sbar"></canvas></div></section>
+    <div class="stOverview" id="sbkpi"></div>
+    <div class="stBar">
+      <label class="stSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sbsearch" type="search" placeholder="Search school..." autocomplete="off" aria-label="Search school"></label>
+      <div class="chips" id="sbchips" role="group" aria-label="Filter schools"><button type="button" data-v="all" class="on">All</button><button type="button" data-v="done">Completed</button><button type="button" data-v="partial">In progress</button><button type="button" data-v="not">Not started</button></div>
+      <div class="chips" id="sbsort" role="group" aria-label="Sort"><button type="button" data-s="top" class="on">Top first</button><button type="button" data-s="low">Needs attention</button><button type="button" data-s="az">A–Z</button></div>
+      <div class="chips" id="sbmchips" role="group" aria-label="Number format"><button type="button" data-m="n" class="on">Steps</button><button type="button" data-m="p">%</button></div>
+    </div>
+    <p class="sub" id="sbsum"></p>
+    <select id="sbstatus" style="display:none"><option value="all">All</option><option value="done">Completed</option><option value="partial">In progress</option><option value="not">Not started</option></select><select id="sbmode" style="display:none"><option value="n">Steps</option><option value="p">Percent</option></select>
+    <div class="stGrid" id="sbwrap"></div></section>
   <section id="dt"><h2>Program detail</h2>
     <p style="margin-top:0"><select id="sel" aria-label="Choose a program"></select></p>
     <div class="scroll"><table id="det"></table></div></section>
@@ -634,7 +640,7 @@ body.locked .app{display:none}
 
     <div class="calbar"><select id="cb" aria-label="Branch"><option value="">All branches</option><option value="Kathmandu">Kathmandu branch</option><option value="Itahari">Itahari branch</option></select><select id="cc" aria-label="Consultant"></select><button class="ghost" id="cprev" aria-label="Previous month">‹</button><b id="cmon"></b><button class="ghost" id="cnext" aria-label="Next month">›</button><button class="ghost" id="ctod">Today</button></div>
     <div class="cal" id="cgrid"></div>
-    <div class="legend"><span><i style="background:#ffe69a;border:1px solid #e0b100"></i>Booked</span><span><i style="background:#bfe8cf;border:1px solid #2f9e77"></i>Done</span><span><i style="background:rgba(31,59,92,.25)"></i>Target date only</span><span><i style="background:#c8423f;border-radius:50%"></i>Closing date</span><span><i style="background:#1F3B5C;border-radius:50%"></i>Opening date</span><span><i style="background:#fff;border:1px solid var(--bd)"></i>Free</span></div>
+    <div class="legend"><span><i style="background:#ffe69a;border:1px solid #e0b100"></i>Booked</span><span><i style="background:#bfe8cf;border:1px solid #2f9e77"></i>Done</span><span><i style="background:rgba(31,59,92,.25)"></i>Target date only</span><span><i style="background:#c8423f;border-radius:50%"></i>Closing date</span><span><i style="background:#2563EB;border-radius:50%"></i>Opening date</span><span><i style="background:#fff;border:1px solid var(--bd)"></i>Free</span></div>
     <div id="cday"></div></section>
 
 <section id="usr"><h2>Users &amp; access</h2>
@@ -750,7 +756,7 @@ function build(){
 }
 
 let gauge;
-const rag = v => v >= .7 ? "#1F3B5C" : v >= .35 ? "#6f93bd" : "#A7B1BE";
+const rag = v => v >= .7 ? "#1FA971" : v >= .35 ? "#F5A524" : "#EF6B5F";
 function render(){
   Chart.defaults.font.family = 'Inter,"Segoe UI",sans-serif'; Chart.defaults.color = "#6b7280";
   const active = programs.filter(p => p.pct != null);
@@ -796,9 +802,9 @@ function render(){
 }
 
 let pies = [], sbActive = [];
+let sbSort = "top";
 function renderPies(active){
   sbActive = active;
-  pies.forEach(c => c.destroy()); pies = [];
   const all = [0, 0, 0];
   active.forEach(p => p.counts.forEach((v, i) => all[i] += v));
   const m = new Map();
@@ -807,30 +813,29 @@ function renderPies(active){
     if (!e) { e = {n: s.name, c: [0, 0, 0]}; m.set(k, e); }
     s.vals.forEach(v => { const x = score(v); e.c[x === 1 ? 0 : x ? 1 : 2]++; });
   }));
-  const rows = [...m.values()].sort((a, b) => b.c[0] - a.c[0] || a.n.localeCompare(b.n));
-  const pctMode = $("sbmode").value === "p", filter = $("sbstatus") ? $("sbstatus").value : "all";
-  const tot = r => r.c[0] + r.c[1] + r.c[2] || 1;
-  const totalText = filter === "done" ? all[0] + " steps done" : filter === "partial" ? all[1] + " steps partly done" : filter === "not" ? all[2] + " steps not started" : all[0] + " steps done, " + all[1] + " partly done, " + all[2] + " not started";
-  $("sbsum").textContent = rows.length + " schools · " + totalText;
-  Chart.defaults.font.family = "Inter, system-ui, sans-serif"; Chart.defaults.color = "#667184";
-  const gt = all[0] + all[1] + all[2] || 1;
-  $("sbkpi").innerHTML = [["Schools", rows.length, "#0B1F3A"], ["Done", all[0], "#1F3B5C", Math.round(all[0] / gt * 100)], ["Partly done", all[1], "#6f93bd", Math.round(all[1] / gt * 100)], ["Not started", all[2], "#A7B1BE", Math.round(all[2] / gt * 100)]].map(k => '<div class="stk"><i style="background:' + k[2] + '"></i><span>' + k[0] + '</span><b>' + k[1] + '</b>' + (k[3] != null ? '<small>' + k[3] + '% of steps</small>' : '<small>with programs</small>') + '</div>').join("");
+  const tot = r => r.c[0] + r.c[1] + r.c[2] || 1, dp = r => r.c[0] / tot(r);
+  const pctMode = $("sbmode").value === "p", filter = $("sbstatus").value || "all", q = ($("sbsearch").value || "").trim().toLowerCase();
+  const every = [...m.values()];
+  const kind = r => r.c[0] === tot(r) && r.c[0] > 0 ? "done" : (r.c[0] + r.c[1]) === 0 ? "not" : "partial";
+  let rows = every.filter(r => (filter === "all" || kind(r) === filter) && (!q || r.n.toLowerCase().includes(q)));
+  rows.sort(sbSort === "az" ? (a, b) => a.n.localeCompare(b.n) : sbSort === "low" ? (a, b) => dp(a) - dp(b) || a.n.localeCompare(b.n) : (a, b) => dp(b) - dp(a) || b.c[0] - a.c[0] || a.n.localeCompare(b.n));
+  const gt = all[0] + all[1] + all[2] || 1, P = n => Math.round(n / gt * 100);
+  const dn = P(all[0]), pt = P(all[1]);
+  const ring = 'conic-gradient(#1FA971 0 ' + (all[0] / gt * 360) + 'deg,#F5A524 0 ' + ((all[0] + all[1]) / gt * 360) + 'deg,#DDE3EC 0)';
+  const kp = [["Schools", every.length, "#2563EB", "with programs"], ["Done", all[0], "#1FA971", P(all[0]) + "% of steps"], ["Partly done", all[1], "#F5A524", P(all[1]) + "% of steps"], ["Not started", all[2], "#B4BECB", P(all[2]) + "% of steps"]];
+  $("sbkpi").innerHTML = '<div class="stRing"><div class="ring" style="background:' + ring + '"><div><b>' + dn + '%</b><small>complete</small></div></div><div class="ringTxt"><strong>Overall progress</strong><span>' + gt + ' steps across ' + every.length + ' schools</span></div></div><div class="stkpi">' + kp.map(k => '<div class="stk"><i style="background:' + k[2] + '"></i><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[3] + '</small></div>').join("") + '</div>';
   document.querySelectorAll("#sbchips button").forEach(b => b.classList.toggle("on", b.dataset.v === filter));
   document.querySelectorAll("#sbmchips button").forEach(b => b.classList.toggle("on", b.dataset.m === (pctMode ? "p" : "n")));
-  $("sbwrap").style.height = Math.max(280, rows.length * 30 + 80) + "px";
-  const defs = [{key:"done",label:"Done",i:0,color:"#1F3B5C"},{key:"partial",label:"Partly done",i:1,color:"#6f93bd"},{key:"not",label:"Not started",i:2,color:"#A7B1BE"}];
-  const chosen = filter === "all" ? defs : defs.filter(d => d.key === filter);
-  const ds = d => ({label:d.label, backgroundColor:d.color, borderRadius:5, maxBarThickness:20, data:rows.map(r => pctMode ? Math.round(r.c[d.i] / tot(r) * 1000) / 10 : r.c[d.i])});
-  pies.push(new Chart($("sbar"), {
-    type:"bar", data:{labels:rows.map(r=>r.n),datasets:chosen.map(ds)},
-    options:{indexAxis:"y",maintainAspectRatio:false,
-      plugins:{legend:{display:false},
-        tooltip:{callbacks:{label:c=>{const d=chosen[c.datasetIndex],r=rows[c.dataIndex],n=r.c[d.i];return d.label+": "+n+" steps ("+Math.round(n/tot(r)*100)+"%)";}}}},
-      scales:{x:{stacked:filter==="all",max:pctMode?100:undefined,grid:{color:"#E1E7F0"},title:{display:true,text:pctMode?"Percent of steps":"Number of steps"},ticks:{callback:v=>pctMode?v+"%":v}},
-        y:{stacked:filter==="all",grid:{display:false},ticks:{autoSkip:false,font:{size:11}}}}
-    }
-  }));
+  document.querySelectorAll("#sbsort button").forEach(b => b.classList.toggle("on", b.dataset.s === sbSort));
+  $("sbsum").textContent = "Showing " + rows.length + " of " + every.length + " schools";
+  const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+  $("sbwrap").innerHTML = rows.length ? rows.map((r, i) => {
+    const t = tot(r), d = dp(r), col = d >= .7 ? "#1FA971" : d >= .35 ? "#F5A524" : "#EF6B5F", av = AVC[(r.n.charCodeAt(0) + r.n.length) % AVC.length];
+    const v = k => pctMode ? Math.round(r.c[k] / t * 100) + "%" : r.c[k];
+    return '<article class="stCard" style="--c:' + col + '"><div class="stHead"><span class="stAv" style="background:' + av + '">' + esc(initials(r.n)) + '</span><div class="stName"><b title="' + esc(r.n) + '">' + esc(r.n) + '</b><small>' + t + ' steps · ' + (kind(r) === "done" ? "Completed" : kind(r) === "not" ? "Not started" : "In progress") + '</small></div><div class="stPct">' + Math.round(d * 100) + '<small>%</small></div></div><div class="stStack" role="img" aria-label="' + r.c[0] + ' done, ' + r.c[1] + ' partly done, ' + r.c[2] + ' not started"><i style="width:' + r.c[0] / t * 100 + '%;background:#1FA971"></i><i style="width:' + r.c[1] / t * 100 + '%;background:#F5A524"></i><i style="width:' + r.c[2] / t * 100 + '%;background:#DDE3EC"></i></div><div class="stLeg"><span><i style="background:#1FA971"></i>' + v(0) + ' done</span><span><i style="background:#F5A524"></i>' + v(1) + ' partly</span><span><i style="background:#B4BECB"></i>' + v(2) + ' not started</span></div></article>';
+  }).join("") : '<div class="stEmpty">No schools match your search or filter.</div>';
 }
+
 
 let base;
 let curSchool = "", lastSchool = null, tab = "p";
@@ -1386,7 +1391,7 @@ const fmt = d => NepaliPatro.formatBSDate(isoToBs(d), "dddd, D MMMM YYYY", {lang
 function dayPanel(items){
   const canDone = !!ME && (ME.role === "admin" || ME.role === "branch_admin" || ME.role === "cro");
   const ev = evOn(items, calSel), bk = bookingsOn(calSel), c = $("cc").value, br = $("cb").value, n = ev.length + bk.length;
-  const kl = {close: ["Closes", "background:#c8423f;color:#fff"], open: ["Opens", "background:#1F3B5C;color:#fff"], run: ["In progress", "background:#d5e0ee;color:#6b3a14"]};
+  const kl = {close: ["Closes", "background:#c8423f;color:#fff"], open: ["Opens", "background:#2563EB;color:#fff"], run: ["In progress", "background:#d5e0ee;color:#6b3a14"]};
   const sh = t => `<h3 style="margin:16px 0 8px;font-size:14px">${t}</h3>`;
   const short = arr => esc((arr || []).map(v => v.split(" › ").pop()).join(", ")) || "–";
   let h = `<h3 style="margin:18px 0 8px;color:var(--mar)">${esc(fmt(calSel))} · ${n ? '<span style="color:#c8423f">Busy (' + n + ')</span>' : '<span style="color:#2f9e77">Free</span>'}${c ? " · " + esc(c) : br ? " · " + esc(br) + " branch" : ""}</h3>`;
@@ -1417,7 +1422,7 @@ function calendarView(){
   for (let d = 1; d <= days; d++) {
     const iso = bsToIso(calY,calM,d), ev = evOn(items, iso), bk = bookingsOn(iso), n = ev.length + bk.length;
     const cl = ev.some(e => e.k === "close"), op = ev.some(e => e.k === "open");
-    h += `<div class="cd${iso === today ? " today" : ""}${iso === calSel ? " sel" : ""}" data-d="${iso}"${cellStyle(ev, bk)}><span class="dn">${d}</span>${n ? `<span class="cn">${n}</span>` : ""}<span class="dots">${cl ? '<i style="background:#c8423f"></i>' : ""}${op ? '<i style="background:#1F3B5C"></i>' : ""}${bk.length ? `<i style="background:${bk.every(b => b.status === "Done") ? "#2f9e77" : "#e0b100"}"></i>` : ""}</span></div>`;
+    h += `<div class="cd${iso === today ? " today" : ""}${iso === calSel ? " sel" : ""}" data-d="${iso}"${cellStyle(ev, bk)}><span class="dn">${d}</span>${n ? `<span class="cn">${n}</span>` : ""}<span class="dots">${cl ? '<i style="background:#c8423f"></i>' : ""}${op ? '<i style="background:#2563EB"></i>' : ""}${bk.length ? `<i style="background:${bk.every(b => b.status === "Done") ? "#2f9e77" : "#e0b100"}"></i>` : ""}</span></div>`;
   }
   $("cgrid").innerHTML = h;
   dayPanel(items);
@@ -1585,13 +1590,15 @@ setTimeout(() => splashDone(false), 25000);
 
 $("sbmode").onchange = () => renderPies(sbActive);
 document.querySelectorAll("#sbchips button").forEach(b => b.onclick = () => { $("sbstatus").value = b.dataset.v; renderPies(sbActive); });
+document.querySelectorAll("#sbsort button").forEach(b => b.onclick = () => { sbSort = b.dataset.s; renderPies(sbActive); });
+$("sbsearch").oninput = () => renderPies(sbActive);
 document.querySelectorAll("#sbmchips button").forEach(b => b.onclick = () => { $("sbmode").value = b.dataset.m; renderPies(sbActive); });
 $("sbstatus").onchange = () => renderPies(sbActive);
 $("myScheduleBranch").onchange = renderMySchedulePage;
 
 // ===== Dashboard home (glass layout) =====
 let ovCharts = [], ovState = null;
-const DONEC = "#1F3B5C", PARTC = "#6f93bd", NOTC = "#A7B1BE", AVC = ["#1F3B5C", "#2d5688", "#4a6f9c", "#5b6b82", "#0B1F3A"];
+const DONEC = "#1FA971", PARTC = "#F5A524", NOTC = "#B4BECB", AVC = ["#2563EB", "#0EA5A4", "#F5A524", "#EF6B5F", "#1FA971", "#0B1F3A"];
 const ini = n => String(n || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const av = (n, i) => `<span class="av" style="background:${AVC[(i || 0) % AVC.length]}" title="${esc(n)}">${esc(ini(n))}</span>`;
 function schoolSteps(school, progNames){
@@ -1945,12 +1952,12 @@ function initK(){
   if (!window.L) { gMsg("The map could not load. Check your internet connection and refresh."); return; }
   kmap = L.map("gmap").setView([27.7, 85.32], 12);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap contributors"}).addTo(kmap);
-  klay = L.layerGroup().addTo(kmap); kline = L.polyline([], {color: "#1F3B5C", weight: 5, opacity: .9}).addTo(kmap);
+  klay = L.layerGroup().addTo(kmap); kline = L.polyline([], {color: "#2563EB", weight: 5, opacity: .9}).addTo(kmap);
   kmap.on("click", e => gPick(e.latlng));
 }
 function gDestHtml(){
-  $("g_dests").innerHTML = gdest.length ? gdest.map((x, i) => `<div class="stp"><i class="dot" style="background:#6f93bd;cursor:default"></i><span>${i + 1}. ${esc(x.n)}</span><b><button class="ghost sm" data-gx="${i}">×</button></b></div>`).join("") : '<p class="sub" style="margin:0 0 8px">No places added yet.</p>';
-  if (kmap) { klay.clearLayers(); gdest.forEach((x, i) => L.marker([x.lat, x.lng], {icon: pin(String(i + 1), "#6f93bd")}).bindTooltip(x.n).addTo(klay)); }
+  $("g_dests").innerHTML = gdest.length ? gdest.map((x, i) => `<div class="stp"><i class="dot" style="background:#2563EB;cursor:default"></i><span>${i + 1}. ${esc(x.n)}</span><b><button class="ghost sm" data-gx="${i}">×</button></b></div>`).join("") : '<p class="sub" style="margin:0 0 8px">No places added yet.</p>';
+  if (kmap) { klay.clearLayers(); gdest.forEach((x, i) => L.marker([x.lat, x.lng], {icon: pin(String(i + 1), "#2563EB")}).bindTooltip(x.n).addTo(klay)); }
 }
 async function gLocate(){
   if (gs) return;
@@ -2331,11 +2338,11 @@ function renderTravelClaims(){
  if(!rows.length){host.innerHTML='<p class="sub">No trips recorded for your account yet.</p>';$("travelClaimCount").textContent="0 trips";if(admin){const q=(TOOL_CLAIMS||[]).filter(r=>["Submitted","Approved"].includes(String(r[9]||"")));host.innerHTML+='<h3 style="margin-top:20px">Claims for review</h3>'+(q.length?q.map(r=>'<div class="travel-claim-card" style="border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0"><b>'+esc(r[2])+'</b> · '+esc(r[4])+'<div class="sub">'+esc(r[7])+' km · Rs. '+esc(r[8])+' · '+esc(r[9])+'</div><button class="ghost sm" data-claim-review="'+esc(r[0])+'" data-claim-status="'+(r[9]==="Submitted"?"Approved":"Paid")+'">'+(r[9]==="Submitted"?"Approve":"Mark paid")+'</button></div>').join(""):'<p class="sub">No claims awaiting review.</p>');}return;}
  travelClaimIndex=Math.max(0,Math.min(travelClaimIndex,rows.length-1));
  const item=rows[travelClaimIndex],t=item.trip,places=travelClients(t),purpose=t.purpose||(t.from&&t.from.purpose)||"Client visit",status=item.status;
- const tone=status==="Paid"?"#23845b":status==="Approved"?"#1F3B5C":status==="Submitted"?"#9a6b16":status==="Rejected"?"#b64242":"#6B747E";
+ const tone=status==="Paid"?"#23845b":status==="Approved"?"#2563EB":status==="Submitted"?"#9a6b16":status==="Rejected"?"#b64242":"#6B747E";
  let html='<article class="travel-claim-card" style="border:1px solid var(--bd);border-radius:18px;padding:18px;background:var(--card,#fff);touch-action:pan-y"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span class="sub">TRAVEL CLAIM · '+(travelClaimIndex+1)+' / '+rows.length+'</span><b style="color:'+tone+'">'+esc(status)+'</b></div><h3 style="margin:12px 0 4px">'+esc(places.join(" → ")||"Client visit")+'</h3><p class="sub">'+esc(t.date||"")+' · '+esc(ME.name||t.name||"")+'</p><div class="travel-claim-details" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px"><div><small>When</small><b>'+esc(t.date||"–")+'</b></div><div><small>Where</small><b>'+esc(places.join(" → ")||"–")+'</b></div><div style="grid-column:1/-1"><small>For what</small><b>'+esc(purpose)+'</b></div><div><small>Distance</small><b>'+(Number(t.km)||0).toFixed(2)+' km</b></div><div><small>Transport</small><b>'+esc(MODE_LBL[t.mode]||t.mode||"–")+'</b></div><div><small>Return</small><b>'+esc(t.endPlace||((t.endPt||{}).name)||"Office")+'</b></div><div><small>Bus fare</small><b>'+(t.fare==null?"–":"Rs. "+Number(t.fare).toFixed(0))+'</b></div></div>';
  if(status==="Not claimed"||status==="Rejected")html+='<button type="button" id="travelClaimSubmit" data-trip-id="'+esc(t.id)+'" style="width:100%;margin-top:16px">Submit travel claim</button>';
  else if(status==="Submitted")html+='<p class="sub" style="margin-top:16px">Submitted · awaiting review</p>';
- else if(status==="Approved")html+='<p class="sub" style="margin-top:16px;color:#1F3B5C;font-weight:700">Approved · awaiting payment</p>';
+ else if(status==="Approved")html+='<p class="sub" style="margin-top:16px;color:#2563EB;font-weight:700">Approved · awaiting payment</p>';
  else if(status==="Paid")html+='<p class="sub" style="margin-top:16px;color:#23845b;font-weight:700">Paid</p>';
  html+='</article>';
  if(admin){const queue=(TOOL_CLAIMS||[]).filter(r=>["Submitted","Approved"].includes(String(r[9]||"")));html+='<h3 style="margin-top:20px">Claims for review</h3>'+(queue.length?queue.map(r=>'<div class="travel-claim-card" style="border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0"><b>'+esc(r[2])+'</b> · '+esc(r[4])+'<div class="sub">'+esc(r[7])+' km · Rs. '+esc(r[8])+' · '+esc(r[9])+'</div>'+(r[9]==="Submitted"?'<button class="ghost sm" data-claim-review="'+esc(r[0])+'" data-claim-status="Approved">Approve</button><button class="ghost sm" data-claim-review="'+esc(r[0])+'" data-claim-status="Rejected">Reject</button>':'<button class="ghost sm" data-claim-review="'+esc(r[0])+'" data-claim-status="Paid">Mark paid</button>')+'</div>').join(""):'<p class="sub">No claims awaiting review.</p>');}
@@ -2386,7 +2393,7 @@ setInterval(checkForDashboardChanges, REFRESH_MS);
 window.addEventListener("error", function(){ const m=$("msg"); if(m && TOK){m.style.display="block";m.textContent="A page error occurred. Your saved data is safe; refresh the page or sign in again if the problem continues.";} });
 window.addEventListener("unhandledrejection", function(){ const m=$("msg"); if(m && TOK){m.style.display="block";m.textContent="A request could not be completed. Check your connection and try again.";} });
 </script>
-<script src="./redesign.js?v=4"></script>
+<script src="./redesign.js?v=5"></script>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA service worker registration failed', err))); }
 </script>
