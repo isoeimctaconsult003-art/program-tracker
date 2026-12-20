@@ -1792,7 +1792,7 @@ function renderOverview(st, board){
   ovCharts.push(new Chart($("trk"),{type:"bar",data:{labels:tp.map(p=>p.name.length>9?p.name.slice(0,8)+"…":p.name),datasets:[
     {label:"Remaining",data:tp.map(()=>100),backgroundColor:pat,borderRadius:20,borderSkipped:false,grouped:false,order:2,barPercentage:.62},
     {label:"Progress",data:vals,backgroundColor:vals.map((_,i)=>i%2?"#c9d3ea":PARTC),borderColor:"#fff",borderWidth:3,borderRadius:20,borderSkipped:false,grouped:false,order:1,barPercentage:.62}]},
-    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{filter:i=>i.datasetIndex===1,callbacks:{title:i=>tp[i[0].dataIndex].name,label:c=>c.raw+"% complete"}}},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{filter:i=>i.datasetIndex===1,callbacks:{title:items=>{const index=items?.[0]?.dataIndex;return Number.isInteger(index)&&tp[index]?tp[index].name:"";},label:c=>c.raw+"% complete"}}},
     scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:10}}},y:{display:false,min:0,max:100}}}}));
   const soon = (DATA.__targets || []).filter(t => t.close && t.close >= today).sort((a,b)=>a.close.localeCompare(b.close)).slice(0,4);
   $("soon").innerHTML = soon.map((t,i)=>`<div class="sn"><span class="snic">${i+1}</span><div><b>${esc(t.school)}</b><small>${esc(t.program)} · ${esc(t.close)}</small></div>${dueChip(t.close)}</div>`).join("") || '<p class="sub">No closing dates coming up.</p>';
