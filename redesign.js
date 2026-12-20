@@ -104,7 +104,7 @@
     {label:"Schedule",tab:"plan",seg:"list",icon:"list"},
     {label:"Target dates",tab:"plan",seg:"targets",icon:"clock"},
     {head:"FIELD WORK"},
-    {label:"Trip & live tracking",tab:"travel",seg:"trip",icon:"pin"},
+    {label:"Trip",tab:"travel",seg:"trip",icon:"pin"},
     {label:"Travel history",tab:"travel",seg:"history",icon:"route"},
     {label:"Travel cost claims",tab:"travel",seg:"claims",icon:"coin"},
     {head:"PERFORMANCE"},
@@ -123,10 +123,17 @@
   const shade = document.createElement("div"); shade.id = "featureShade";
   const panel = document.createElement("aside"); panel.id = "featureDrawer"; panel.setAttribute("aria-label","Dashboard features");
   panel.innerHTML = '<div class="drawerHead"><div class="drawerBrand"><img src="./logo.jpg" alt="EIMCTA company logo"><div><b>EIMCTA Operations Suite</b><small>by EIMCTA</small></div></div><button type="button" id="drawerClose" aria-label="Close menu">×</button></div><div class="drawerUser" id="drawerUser"></div><nav id="drawerLinks"></nav><div class="drawerFoot">EIMCTA · Dashboard</div>';
-  function markDrawer(){ document.querySelectorAll("#drawerLinks .drawerLink").forEach(b => b.classList.toggle("on", b.dataset.dtab === cur.tab && b.dataset.dseg === cur.seg)); }
+  function markDrawer(){ document.querySelectorAll("#drawerLinks .drawerLink").forEach(b => { const on = b.dataset.dtab === cur.tab && b.dataset.dseg === cur.seg; b.classList.toggle("on", on); if (on) { const g = b.closest(".dgroup"); if (g && g.classList.contains("collapsed")) { g.classList.remove("collapsed"); g.querySelector(".dgHead").setAttribute("aria-expanded", "true"); } } }); }
   function renderDrawer(){
     const host = panel.querySelector("#drawerLinks");
-    host.innerHTML = drawerItems.filter(x => !x.admin || adm()).map(x => x.head ? '<div class="drawerGroup">'+x.head+'</div>' : '<button type="button" class="drawerLink" data-dtab="'+x.tab+'" data-dseg="'+x.seg+'" title="'+x.label+'"><span class="drawerIcon"><svg viewBox="0 0 24 24">'+DI[x.icon]+'</svg></span><span>'+x.label+'</span></button>').join("");
+    const items = drawerItems.filter(x => !x.admin || adm()), groups = [];
+    items.forEach(x => { if (x.head) groups.push({head: x.head, rows: []}); else (groups[groups.length - 1] || groups[groups.push({head: "", rows: []}) - 1]).rows.push(x); });
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem("eimcta_nav_closed") || "{}"); } catch(e) {}
+    const chev = '<svg class="dgChev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    host.innerHTML = groups.map(g => {
+      const closed = !!saved[g.head];
+      return '<div class="dgroup'+(closed?' collapsed':'')+'" data-g="'+g.head+'"><button type="button" class="dgHead" aria-expanded="'+(!closed)+'"><span>'+g.head+'</span>'+chev+'</button><div class="dgItems"><div class="dgIn">'+g.rows.map(x => '<button type="button" class="drawerLink" data-dtab="'+x.tab+'" data-dseg="'+x.seg+'" title="'+x.label+'"><span class="drawerIcon"><svg viewBox="0 0 24 24">'+DI[x.icon]+'</svg></span><span>'+x.label+'</span></button>').join("")+'</div></div></div>';
+    }).join("");
     const me = typeof ME !== "undefined" && ME ? (ME.name || ME.email || "Signed in") : "Your workspace";
     const ini = me.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(s => s[0].toUpperCase()).join("") || "E";
     const rl = typeof ME !== "undefined" && ME && ME.role ? String(ME.role).replace(/_/g, " ") : "Staff";
@@ -152,7 +159,8 @@
   const menuBtn = document.createElement("button"); menuBtn.type="button"; menuBtn.id="featureMenuBtn"; menuBtn.className="iconbtn"; menuBtn.setAttribute("aria-label","Open dashboard features"); menuBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
   q(".topbar").appendChild(menuBtn); menuBtn.addEventListener("click",drawerOpen);
   shade.addEventListener("click",drawerClose); panel.querySelector("#drawerClose").addEventListener("click",drawerClose);
-  panel.addEventListener("click",e=>{const b=e.target.closest("[data-dtab]");if(!b)return;go(b.dataset.dtab,b.dataset.dseg);drawerClose();});
+  panel.addEventListener("click",e=>{const h=e.target.closest(".dgHead");if(h){const g=h.parentNode,c=g.classList.toggle("collapsed");h.setAttribute("aria-expanded",!c);let s={};try{s=JSON.parse(localStorage.getItem("eimcta_nav_closed")||"{}");}catch(x){}s[g.dataset.g]=c;try{localStorage.setItem("eimcta_nav_closed",JSON.stringify(s));}catch(x){}return;}
+    const b=e.target.closest("[data-dtab]");if(!b)return;go(b.dataset.dtab,b.dataset.dseg);drawerClose();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")drawerClose();});
   bn.style.display="none";
   const h = location.hash.slice(1); go(T[h] ? h : "today");
