@@ -534,3 +534,15 @@ html body .stSearch input{min-width:0;box-sizing:border-box}
 html body .stBar .chips{flex:none}
 @media(max-width:767px){html body .stSearch{flex:1 1 100%;max-width:none}}
 @media(max-width:767px){html body #segbar button.on{color:#fff;background:linear-gradient(135deg,#2563EB,#1D4FD8);border-color:#2563EB;box-shadow:0 6px 14px -6px rgba(37,99,235,.7)}}
+
+/* Keep the progress status editor visible outside its card. */
+html body .program-card:has(.proof-admin-menu[open]),
+html body .subprogram-card:has(.proof-admin-menu[open]){
+  position:relative;
+  z-index:40;
+  overflow:visible;
+}
+html body .program-card:has(.proof-admin-menu[open]) .program-card-body,
+html body .subprogram-card:has(.proof-admin-menu[open]) .subprogram-actions{
+  overflow:visible;
+}
