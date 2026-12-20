@@ -60,7 +60,7 @@
     sb.innerHTML = list.map(s => `<button data-seg="${s.k}" class="${s.k === S.k ? "on" : ""}">${s.l}</button>`).join("");
     document.querySelectorAll("#bnav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
     try { history.replaceState(null, "", "#" + tab); } catch (e) {}
-    window.scrollTo(0, 0);
+    window.scrollTo(0, 0); markDrawer();
   }
   window.show = id => { const m = MAP[id] || ["today"]; go(m[0], m[1]); };
   // elements
@@ -99,34 +99,39 @@
   // Right-side feature drawer (ChatGPT-style navigation).
   const drawerItems = [
     {head:"WORKSPACE"},
-    {label:"Today",tab:"today",seg:"home",icon:"⌂"},
-    {label:"Calendar",tab:"plan",seg:"cal",icon:"▦"},
-    {label:"Schedule",tab:"plan",seg:"list",icon:"☷"},
-    {label:"Target dates",tab:"plan",seg:"targets",icon:"◷"},
+    {label:"Today",tab:"today",seg:"home",icon:"home"},
+    {label:"Calendar",tab:"plan",seg:"cal",icon:"cal"},
+    {label:"Schedule",tab:"plan",seg:"list",icon:"list"},
+    {label:"Target dates",tab:"plan",seg:"targets",icon:"clock"},
     {head:"FIELD WORK"},
-    {label:"Trip & live tracking",tab:"travel",seg:"trip",icon:"⌖"},
-    {label:"Travel history",tab:"travel",seg:"history",icon:"↗"},
-    {label:"Travel cost claims",tab:"travel",seg:"claims",icon:"₹"},
+    {label:"Trip & live tracking",tab:"travel",seg:"trip",icon:"pin"},
+    {label:"Travel history",tab:"travel",seg:"history",icon:"route"},
+    {label:"Travel cost claims",tab:"travel",seg:"claims",icon:"coin"},
     {head:"PERFORMANCE"},
-    {label:"Programs",tab:"progress",seg:"prog",icon:"▥"},
-    {label:"Status",tab:"progress",seg:"status",icon:"◉"},
-    {label:"Detail",tab:"progress",seg:"detail",icon:"≡"},
-    {label:"Schools",tab:"progress",seg:"schools",icon:"⌂"},
+    {label:"Programs",tab:"progress",seg:"prog",icon:"bars"},
+    {label:"Status",tab:"progress",seg:"status",icon:"pie"},
+    {label:"Detail",tab:"progress",seg:"detail",icon:"rows"},
+    {label:"Schools",tab:"progress",seg:"schools",icon:"school"},
     {head:"INSIGHTS & TOOLS"},
-    {label:"Account",tab:"hub",seg:"account",icon:"◎"},
-    {label:"Notifications inbox",tab:"hub",seg:"inbox",icon:"♧"},
-    {label:"Insights & analysis",tab:"hub",seg:"insights",icon:"⌁"},
-    {label:"Monthly reports",tab:"hub",seg:"reports",icon:"▤"},
-    {label:"Admin tools",tab:"hub",seg:"admin",icon:"⚙",admin:true}
+    {label:"Account",tab:"hub",seg:"account",icon:"user"},
+    {label:"Notifications inbox",tab:"hub",seg:"inbox",icon:"bell"},
+    {label:"Insights & analysis",tab:"hub",seg:"insights",icon:"pulse"},
+    {label:"Monthly reports",tab:"hub",seg:"reports",icon:"doc"},
+    {label:"Admin tools",tab:"hub",seg:"admin",icon:"gear",admin:true}
   ];
+  const DI = {home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pin:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M9 8c4 0 4 5 0 5l4 3"/>',bars:'<path d="M5 20V10M12 20V4M19 20v-7"/>',pie:'<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',rows:'<path d="M4 6h16M4 12h16M4 18h10"/>',school:'<path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12.5V17c0 1.2 2.2 2.5 5 2.5s5-1.300 5-2.500v-4.500"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',doc:'<path d="M7 3h8l4 4v14H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.100 2.100M17 17l2.100 2.100M19.100 4.900L17 7M7 17l-2.100 2.100"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
   const shade = document.createElement("div"); shade.id = "featureShade";
   const panel = document.createElement("aside"); panel.id = "featureDrawer"; panel.setAttribute("aria-label","Dashboard features");
   panel.innerHTML = '<div class="drawerHead"><div class="drawerBrand"><img src="./logo.jpg" alt="EIMCTA company logo"><div><b>EIMCTA Operations Suite</b><small>by EIMCTA</small></div></div><button type="button" id="drawerClose" aria-label="Close menu">×</button></div><div class="drawerUser" id="drawerUser"></div><nav id="drawerLinks"></nav><div class="drawerFoot">EIMCTA · Dashboard</div>';
+  function markDrawer(){ document.querySelectorAll("#drawerLinks .drawerLink").forEach(b => b.classList.toggle("on", b.dataset.dtab === cur.tab && b.dataset.dseg === cur.seg)); }
   function renderDrawer(){
     const host = panel.querySelector("#drawerLinks");
-    host.innerHTML = drawerItems.filter(x => !x.admin || adm()).map(x => x.head ? '<div class="drawerGroup">'+x.head+'</div>' : '<button type="button" class="drawerLink" data-dtab="'+x.tab+'" data-dseg="'+x.seg+'"><span class="drawerIcon">'+x.icon+'</span><span>'+x.label+'</span></button>').join("");
+    host.innerHTML = drawerItems.filter(x => !x.admin || adm()).map(x => x.head ? '<div class="drawerGroup">'+x.head+'</div>' : '<button type="button" class="drawerLink" data-dtab="'+x.tab+'" data-dseg="'+x.seg+'" title="'+x.label+'"><span class="drawerIcon"><svg viewBox="0 0 24 24">'+DI[x.icon]+'</svg></span><span>'+x.label+'</span></button>').join("");
     const me = typeof ME !== "undefined" && ME ? (ME.name || ME.email || "Signed in") : "Your workspace";
-    panel.querySelector("#drawerUser").textContent = me;
+    const ini = me.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(s => s[0].toUpperCase()).join("") || "E";
+    const rl = typeof ME !== "undefined" && ME && ME.role ? String(ME.role).replace(/_/g, " ") : "Staff";
+    panel.querySelector("#drawerUser").innerHTML = '<span class="av">'+ini+'</span><span class="un"><span>'+me.replace(/[<>&]/g,"")+'</span><small>'+rl+'</small></span>';
+    markDrawer();
   }
   // The desktop sidebar is visible by default, so populate it immediately.
   // Refresh only when the signed-in identity or role changes after login.

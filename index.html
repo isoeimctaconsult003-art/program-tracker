@@ -508,15 +508,28 @@ body.locked .app{display:none}
   #fcards .schedule-hero-field b{color:#30294f!important}
 }
 </style>
-<link rel="stylesheet" href="./redesign.css?v=13">
+<link rel="stylesheet" href="./ui.css?v=1">
 <meta name="theme-color" content="#26215c">
 
 </head>
 <body>
 <div id="login" class="hide">
+ <div class="lg-hero" aria-hidden="true">
+  <div class="lg-hero-brand"><img src="./logo.jpg" alt=""><span>EIMCTA</span></div>
+  <div class="lg-hero-copy">
+   <p class="lg-kicker">Operations Suite</p>
+   <h1>One workspace for every school, program and visit.</h1>
+   <ul>
+    <li><b>Track</b> program progress across every school</li>
+    <li><b>Plan</b> consultant schedules and target dates</li>
+    <li><b>Record</b> trips, visit reports and travel claims</li>
+   </ul>
+  </div>
+  <p class="lg-hero-foot">by EIMCTA &middot; for Sustainable Improvement</p>
+ </div>
  <div class="lg-card">
   <img id="lgLogo" alt="EIMCTA logo">
-  <h2>EIMCTA Operations Suite</h2><p class="lg-by">by EIMCTA &middot; for Sustainable Improvement</p>
+  <h2>Welcome back</h2><p class="lg-by">Sign in to the EIMCTA Operations Suite</p>
   <div id="lgv_in">
    <form id="lgf" autocomplete="on">
     <div class="fl"><span>Username or email</span><input id="lg_e" type="text" autocomplete="username" placeholder="Username or email" required></div>
@@ -2364,7 +2377,7 @@ setInterval(checkForDashboardChanges, REFRESH_MS);
 window.addEventListener("error", function(){ const m=$("msg"); if(m && TOK){m.style.display="block";m.textContent="A page error occurred. Your saved data is safe; refresh the page or sign in again if the problem continues.";} });
 window.addEventListener("unhandledrejection", function(){ const m=$("msg"); if(m && TOK){m.style.display="block";m.textContent="A request could not be completed. Check your connection and try again.";} });
 </script>
-<script src="./redesign.js?v=2"></script>
+<script src="./redesign.js?v=3"></script>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA service worker registration failed', err))); }
 </script>
