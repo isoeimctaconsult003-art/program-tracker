@@ -1,0 +1,103 @@
+/* EIMCTA reference-led visual system. No application logic or data workflows are changed. */
+:root{--rf-navy:#0d2345;--rf-blue:#2459d7;--rf-bg:#f2f5fc;--rf-line:#e3e9f3}
+html body{background:radial-gradient(850px 360px at 75% -140px,#e4edff 0%,transparent 72%),var(--rf-bg)!important;color:#17243a}
+html body #featureDrawer{width:252px!important;max-width:252px!important;padding:20px 14px!important;background:linear-gradient(180deg,#0c1c39,#102b52 58%,#0a1a34)!important;box-shadow:8px 0 28px rgba(9,27,56,.1)!important}
+html body #featureDrawer .drawerBrand img{width:42px!important;height:42px!important;border-radius:11px}
+html body #featureDrawer .drawerHead b{font-size:14px!important}
+html body #featureDrawer .drawerUser{background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.09)!important}
+html body #featureDrawer #drawerLinks .drawerGroup{color:#8ea4c5!important;letter-spacing:.13em}
+html body #featureDrawer #drawerLinks .drawerLink{min-height:40px!important;border-radius:10px!important;color:#d5dfef!important}
+html body #featureDrawer #drawerLinks .drawerLink.on{background:linear-gradient(100deg,#1f5ddc,#3285f5)!important;color:#fff!important;box-shadow:0 5px 14px rgba(27,94,220,.25)}
+html body #featureDrawer #drawerLinks .drawerLink.on:before{display:none}
+html body .topbar{background:rgba(255,255,255,.92)!important;border-bottom:1px solid var(--rf-line)!important;box-shadow:0 2px 14px rgba(17,40,76,.035)!important}
+html body .content{max-width:1500px;padding-top:18px}
+html body .top{margin-bottom:15px}
+html body .top h1{font-size:25px!important;color:#122747!important;letter-spacing:-.04em}
+html body .top .sub{font-size:12px!important;color:#6c7d96!important}
+html body .who{background:#e9f0ff!important;color:#2459c8!important}
+html body .acts2 button{border-radius:10px!important;min-height:38px!important;padding:8px 13px!important;font-size:11px!important}
+html body .acts2 button:not(.ghost){background:linear-gradient(110deg,#2459d7,#3479ed)!important;box-shadow:0 5px 13px rgba(36,89,215,.2)}
+html body #ov{gap:13px!important}
+html body #ov .schedule-hero-section,html body #ov .glance-section,html body #ov .progress-section,html body #ov .ovrow2>section,html body #ov .my-schedules-panel{border:1px solid var(--rf-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 5px 18px rgba(22,48,87,.055)!important;padding:16px!important}
+html body #fcards .schedule-hero{border-radius:13px!important;background:linear-gradient(135deg,#12366b,#2459d7)!important}
+html body #ov .hd h2{font-size:13px!important;color:#1b3152!important}
+html body #ov .progress-main b{color:#2459d7!important}
+html body #ov .progress-stack{border-radius:99px;overflow:hidden;background:#e7edf7}
+html body #ov .progress-stack i:nth-child(1){background:#0fa66a!important}
+html body #ov .progress-stack i:nth-child(2){background:#f2a51b!important}
+html body #ov .progress-stack i:nth-child(3){background:#b9c5d7!important}
+html body #sl{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+html body .school-lookup-tools{display:grid;grid-template-columns:minmax(260px,1.15fr) minmax(220px,.85fr);gap:12px;padding:12px!important;margin:0 0 14px!important;border:1px solid var(--rf-line)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 4px 15px rgba(22,48,87,.045)!important}
+html body .school-lookup-tools>*{min-width:0!important;width:100%!important;margin:0!important}
+html body .school-lookup-tools select,html body .school-lookup-tools input{height:42px!important;border-radius:9px!important;background:#fff!important}
+html body .tabs{display:inline-flex!important;gap:4px!important;padding:4px!important;margin:0 0 15px!important;border-radius:10px!important;background:#eaf0fa!important}
+html body button.tb{min-height:34px!important;padding:0 15px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#52627b!important}
+html body button.tb.on{background:#fff!important;color:#2459d7!important;box-shadow:0 2px 8px rgba(20,45,80,.1)!important}
+html body #sres>h3{font-size:20px!important;color:#172d4e!important;margin:0 0 12px!important}
+html body #sres .sk{gap:10px!important;margin:0 0 15px!important}
+html body #sres .sk>div{padding:12px 14px!important;border-radius:12px!important;border:1px solid var(--rf-line)!important;box-shadow:none!important}
+html body #sres .sk>div:nth-child(1){background:#eef9f4!important}
+html body #sres .sk>div:nth-child(2){background:#fff6e8!important}
+html body #sres .sk>div:nth-child(3){background:#f0f3f8!important}
+html body #sres .sk>div:nth-child(4){background:#eef4ff!important}
+html body #sres .sk span{font-size:10px!important;color:#687891!important}
+html body #sres .sk b{font-size:24px!important;color:#1b3152!important}
+html body .program-dashboard{gap:9px!important}
+html body .program-card{border:1px solid #e2e9f3!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 11px rgba(18,43,80,.045)!important}
+html body .program-card:hover{border-color:#c8d8ef!important;box-shadow:0 6px 16px rgba(18,43,80,.075)!important}
+html body .program-card[open]{border-color:#aec7f2!important}
+html body .program-card-head{min-height:62px!important;padding:11px 15px 17px!important}
+html body .program-card-main{gap:9px!important}
+html body .program-card-main strong{font-size:13px!important;color:#203756!important;font-weight:650!important}
+html body .program-card-main .program-group-owner{font-size:11px!important;color:#78869b!important}
+html body .program-card-stats{gap:8px!important}
+html body .program-card-stats>b{font-size:12px!important;color:#1e477f!important}
+html body .program-card-chevron{width:25px!important;height:25px!important;border-radius:7px!important;background:#edf3ff!important;color:#2b61bd!important}
+html body .program-card-track{left:15px!important;right:15px!important;bottom:7px!important;height:4px!important;background:#e8edf5!important}
+html body .program-card-track i{background:linear-gradient(90deg,#2459d7,#59a0ff)!important}
+html body .program-card-body{padding:8px!important;gap:6px!important;background:#f8faff!important;border-top:1px solid #edf1f7!important}
+html body .subprogram-card{min-height:42px!important;grid-template-columns:minmax(0,1fr) 116px auto!important;gap:9px!important;padding:7px 10px!important;border:1px solid #e8edf4!important;border-radius:9px!important;background:#fff!important}
+html body .subprogram-info>strong{font-size:11.5px!important;line-height:1.35!important;color:#34465f!important;font-weight:550!important}
+html body .subprogram-progress>span{width:84px!important;height:5px!important;background:#e8edf5!important;border-radius:99px!important}
+html body .subprogram-progress>span>i{background:linear-gradient(90deg,#2459d7,#5c9af0)!important;border-radius:99px!important}
+html body .subprogram-progress small{font-size:10px!important;color:#64748b!important}
+html body .subprogram-actions button,html body .subprogram-actions summary{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;border-radius:8px!important}
+html body .chip.ok{background:#e0f5e9!important;color:#128153!important}
+html body .chip.pa{background:#fff2d9!important;color:#a46608!important}
+html body .chip:not(.ok):not(.pa){background:#edf1f6!important;color:#637187!important}
+html body button,html body input,html body select,html body textarea{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+html body button:active{transform:translateY(1px)}
+@media(max-width:900px){html body #ov{grid-template-columns:1fr 1fr!important}html body #ov>.schedule-hero-section{grid-column:1/-1!important}html body #ov>.glance-section,html body #ov>.progress-section{grid-column:auto!important}html body #ov>.ovrow2{grid-template-columns:1fr 1fr!important}}
+@media(max-width:767px){html body .school-lookup-tools{grid-template-columns:1fr!important}html body #sres .sk{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body .program-card-head{padding:10px 11px 16px!important}html body .program-card-main{gap:4px!important}html body .program-card-main strong{font-size:12px!important}html body .subprogram-card{grid-template-columns:minmax(0,1fr) auto!important}html body .subprogram-info{grid-column:1/-1}html body .subprogram-progress{grid-column:1}html body .subprogram-actions{grid-column:2;grid-row:2}html body #ov{grid-template-columns:1fr!important}html body #ov>.schedule-hero-section,html body #ov>.glance-section,html body #ov>.progress-section,html body #ov>.ovrow2{grid-column:1!important}html body #ov>.ovrow2{grid-template-columns:1fr!important}}
+/* Split-screen login based on the supplied image */
+html body #login:not(.hide){display:grid!important;grid-template-columns:minmax(460px,46%) minmax(0,54%)!important;align-items:stretch!important;padding:0!important;background:#f8fafc!important;overflow:hidden!important}
+html body #login .lg-card{grid-column:1;grid-row:1;order:0!important;position:relative;z-index:2;align-self:center;justify-self:center;width:min(416px,calc(100% - 100px))!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important}
+html body #login .lg-brand-lockup{display:flex;align-items:center;gap:12px;margin:0 0 70px}
+html body #login #lgLogo{display:block;width:46px;height:46px;object-fit:contain;padding:4px;border:1px solid #e1e7ef;border-radius:12px;background:#fff}
+html body #login .lg-brand-lockup span{display:flex;flex-direction:column;gap:1px}
+html body #login .lg-brand-lockup b{font-size:14px;letter-spacing:.08em;color:#17243a}
+html body #login .lg-brand-lockup small{font-size:11px;color:#64748b}
+html body #login .lg-card h2{font-size:36px;line-height:1.12;letter-spacing:-.045em;color:#14233a;margin:0 0 8px}
+html body #login .lg-card .lg-by{font-size:14px;color:#64748b;margin:0 0 30px}
+html body #login .lg-card .fl{margin:0 0 17px}
+html body #login .lg-card .fl>span{display:block;margin:0 0 7px;font-size:13px;font-weight:650;color:#27374d}
+html body #login .lg-card input:not([type=checkbox]){height:53px!important;width:100%!important;min-width:0!important;border:1px solid #d4dce8!important;border-radius:11px!important;background:#fff!important;padding:0 15px!important;font-size:14px!important}
+html body #login .lg-card .pw{position:relative}
+html body #login .lg-card .lg-rem{display:flex;align-items:center;gap:8px;margin:2px 0 20px;color:#52627a;font-size:12px}
+html body #login .lg-card .lg-rem input{width:16px;height:16px;min-width:16px}
+html body #login .lg-card #lg_go{width:100%;height:54px;margin:0!important;border:0!important;border-radius:11px!important;background:linear-gradient(105deg,#2458d6,#2868e6)!important;color:#fff!important;font-size:14px;font-weight:700;box-shadow:0 8px 18px rgba(36,88,214,.18)}
+html body #login .lg-card .lg-link{float:right;margin:12px 0 0;font-size:12px;font-weight:650;color:#2458c8}
+html body #login .lg-hero{grid-column:2;grid-row:1;order:0!important;position:relative;display:flex!important;align-items:center;justify-content:center;width:100%;height:100%;min-height:100vh;padding:58px 5.2vw 48px 4.2vw!important;margin:0!important;border-radius:0!important;background:radial-gradient(70% 60% at 90% 95%,rgba(37,99,235,.28),transparent 60%),linear-gradient(145deg,#0a1b38,#102b52 60%,#15396d)!important}
+html body #login .lg-hero:before{content:"";position:absolute;left:-112px;top:-7%;height:114%;width:220px;border-radius:50%;background:#f8fafc;z-index:1}
+html body #login .lg-hero-copy{position:relative;z-index:2;width:min(640px,100%);max-width:640px;margin:auto 0}
+html body #login .lg-kicker{display:inline-flex;align-items:center;gap:9px;margin:0 0 24px;padding:8px 14px;border:1px solid rgba(164,194,243,.28);border-radius:99px;background:rgba(255,255,255,.08);color:#d9e7ff;font-size:10px;font-weight:700;letter-spacing:.14em}
+html body #login .lg-kicker span{width:7px;height:7px;border-radius:50%;background:#6ee7d2;box-shadow:0 0 12px #6ee7d2}
+html body #login .lg-hero h1{margin:0 0 30px;font-size:clamp(34px,3.2vw,48px);line-height:1.12;letter-spacing:-.045em;color:#f7faff}
+html body #login .lg-hero h1 em{font-style:normal;color:#9dbdff}
+html body #login .lg-campus-photo{display:block;width:100%;height:clamp(190px,22vw,285px);object-fit:cover;object-position:center 54%;border:1px solid rgba(207,224,255,.22);border-radius:18px;margin:0 0 34px;box-shadow:0 18px 45px rgba(0,0,0,.2)}
+html body #login .lg-hero ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+html body #login .lg-hero li{display:flex;flex-direction:column;gap:7px;align-items:flex-start;border-top:1px solid rgba(173,198,237,.4);padding-top:12px;color:#c2d0e8;font-size:12px;line-height:1.5}
+html body #login .lg-hero li b{font-size:14px;letter-spacing:.02em;color:#f5f8ff}
+@media(max-width:899px){html body #login:not(.hide){display:flex!important;flex-direction:column!important;gap:18px!important;padding:22px 16px!important;overflow:auto!important}html body #login .lg-hero{order:0!important;min-height:0!important;height:auto!important;padding:24px!important;border-radius:16px!important}html body #login .lg-hero:before{display:none}html body #login .lg-hero h1{font-size:27px;margin-bottom:0}html body #login .lg-campus-photo,html body #login .lg-hero ul{display:none}html body #login .lg-card{order:1!important;width:min(440px,100%)!important;padding:25px 22px!important;border:1px solid #e3eaf3!important;border-radius:16px!important;background:#fff!important;box-shadow:0 10px 28px rgba(16,43,82,.07)!important}html body #login .lg-brand-lockup{margin-bottom:24px}html body #login .lg-card h2{font-size:29px}}
+@media(max-width:480px){html body #login .lg-hero{padding:20px!important}html body #login .lg-card{padding:22px 18px!important}}
+@media(prefers-reduced-motion:reduce){html body *,html body *:before,html body *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
