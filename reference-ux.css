@@ -101,3 +101,42 @@ html body #login .lg-hero li b{font-size:14px;letter-spacing:.02em;color:#f5f8ff
 @media(max-width:899px){html body #login:not(.hide){display:flex!important;flex-direction:column!important;gap:18px!important;padding:22px 16px!important;overflow:auto!important}html body #login .lg-hero{order:0!important;min-height:0!important;height:auto!important;padding:24px!important;border-radius:16px!important}html body #login .lg-hero:before{display:none}html body #login .lg-hero h1{font-size:27px;margin-bottom:0}html body #login .lg-campus-photo,html body #login .lg-hero ul{display:none}html body #login .lg-card{order:1!important;width:min(440px,100%)!important;padding:25px 22px!important;border:1px solid #e3eaf3!important;border-radius:16px!important;background:#fff!important;box-shadow:0 10px 28px rgba(16,43,82,.07)!important}html body #login .lg-brand-lockup{margin-bottom:24px}html body #login .lg-card h2{font-size:29px}}
 @media(max-width:480px){html body #login .lg-hero{padding:20px!important}html body #login .lg-card{padding:22px 18px!important}}
 @media(prefers-reduced-motion:reduce){html body *,html body *:before,html body *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Shared visual language across the remaining workspace pages */
+html body{font-family:Inter,"Segoe UI",system-ui,sans-serif!important}
+html body main>section,html body .content section,html body .card,html body .panel{
+ border-color:var(--rf-line)!important;border-radius:14px!important;
+ box-shadow:0 4px 16px rgba(18,43,80,.045)!important
+}
+html body h1,html body h2,html body h3{letter-spacing:-.025em}
+html body h2{color:#1b3152}
+html body button:not(.eye):not(.drawerLink):not(.dgHead){
+ border-radius:9px;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s
+}
+html body button.ghost{background:#fff!important;border-color:#dce5f0!important;color:#36506f!important}
+html body button.ghost:hover{background:#f2f6fd!important;border-color:#b9cbe4!important}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+html body select,html body textarea{
+ border:1px solid #d7e0ec!important;border-radius:9px!important;background:#fff!important;
+ color:#26384f!important;transition:border-color .18s,box-shadow .18s
+}
+html body input:focus,html body select:focus,html body textarea:focus{
+ outline:0!important;border-color:#83a4e8!important;box-shadow:0 0 0 3px rgba(37,99,215,.12)!important
+}
+html body .scroll{border:1px solid var(--rf-line)!important;border-radius:12px!important;background:#fff}
+html body table{border-collapse:separate;border-spacing:0}
+html body table th{background:#f3f6fb!important;color:#52637a!important;font-size:11px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.045em}
+html body table td,html body table th{border-color:#edf1f6!important}
+html body table tr:hover td{background:#f8faff}
+html body .chip,html body .badge{border-radius:99px}
+html body .hd{align-items:center}
+html body .hd h2{font-weight:700}
+html body .modal,html body dialog{border:1px solid var(--rf-line);border-radius:16px;box-shadow:0 18px 55px rgba(14,35,67,.2)}
+html body .tabs button,html body .chips button{transition:all .16s ease}
+@media(max-width:767px){
+ html body .content{padding-top:10px}
+ html body .top h1{font-size:21px!important}
+ html body .acts2{flex-wrap:wrap}
+ html body main>section,html body .content section{border-radius:12px!important}
+}
