@@ -79,8 +79,15 @@
   const fab = document.createElement("button"); fab.id = "fab"; fab.textContent = "+"; fab.setAttribute("aria-label", "Book a schedule");
   fab.onclick = () => $("newbk").click(); document.body.appendChild(fab);
   const hdr = document.createElement("div"); hdr.className = "hdr";
-  hdr.innerHTML = '<button class="iconbtn" id="rfBtn" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button><button class="iconbtn" id="bellBtn" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><span id="bellN" style="display:none"></span></button>';
+  hdr.innerHTML = '<button class="iconbtn" id="rfBtn" aria-label="Refresh" title="Refresh dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 1-2.35-5.66L20 9"/></svg></button><button class="iconbtn" id="bellBtn" aria-label="Notifications" title="Open notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="bellN" style="display:none"></span></button>';
   q(".top .acts2").appendChild(hdr);
+
+  // Give the dashboard action row consistent, legible icon-led controls.
+  const printAction = q(".top .acts2 button[onclick*='print']");
+  if (printAction) printAction.innerHTML = '<svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/><path d="M17 11h.01"/></svg><span>Print / PDF</span>';
+  $("rf").innerHTML = '<svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 1-2.35-5.66L20 9"/></svg><span>Refresh</span>';
+  $("newbk").innerHTML = '<svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Book a schedule</span>';
+
   $("rfBtn").onclick = () => $("rf").click(); $("bellBtn").onclick = () => go("hub", "inbox");
   const acct = document.createElement("section"); acct.id = "hubAcct"; acct.style.display = "none";
   acct.innerHTML = "<h2>Account</h2>"; const accountControls = $("me"); acct.appendChild(accountControls); q("main").appendChild(acct); document.querySelectorAll("button").forEach(b => { if (b !== $("signout") && /^(sign out|log out|logout)$/i.test((b.textContent || "").trim())) b.remove(); });
