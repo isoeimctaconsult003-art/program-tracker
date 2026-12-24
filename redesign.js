@@ -80,7 +80,7 @@
   fab.onclick = () => $("newbk").click(); document.body.appendChild(fab);
   const hdr = document.createElement("div"); hdr.className = "hdr";
   hdr.innerHTML = '<button class="iconbtn" id="rfBtn" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button><button class="iconbtn" id="bellBtn" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><span id="bellN" style="display:none"></span></button>';
-  q(".topbar").appendChild(hdr);
+  q(".top .acts2").appendChild(hdr);
   $("rfBtn").onclick = () => $("rf").click(); $("bellBtn").onclick = () => go("hub", "inbox");
   const acct = document.createElement("section"); acct.id = "hubAcct"; acct.style.display = "none";
   acct.innerHTML = "<h2>Account</h2>"; const accountControls = $("me"); acct.appendChild(accountControls); q("main").appendChild(acct); document.querySelectorAll("button").forEach(b => { if (b !== $("signout") && /^(sign out|log out|logout)$/i.test((b.textContent || "").trim())) b.remove(); });
