@@ -636,3 +636,78 @@ html body .proof-admin-pop{border-color:#dfe7f2;box-shadow:0 16px 38px rgba(16,4
  html body .lg-hero-foot{display:none}
 }
 @media(max-width:899px){html body #login:not(.hide){display:flex;flex-direction:column;justify-content:flex-start;gap:22px;padding:28px 18px;background:#f8fafc}html body .lg-hero{display:block;order:0;width:100%;padding:24px 22px;border-radius:18px}html body .lg-hero-brand{display:none}html body .lg-hero-copy{max-width:100%}html body .lg-hero h1{font-size:26px;margin:10px 0 0}html body .lg-campus-art{display:none}html body .lg-hero ul{display:none}html body .lg-card{order:1;width:min(440px,100%);padding:26px 22px;margin:0 auto;text-align:left;border:1px solid #e4eaf2;border-radius:18px;box-shadow:0 10px 30px rgba(16,43,82,.08)}html body .lg-card #lgLogo{display:block;width:46px;height:46px;object-fit:contain;margin:0 0 18px}html body .lg-card h2{font-size:28px}}
+
+/* Mobile proof editor: expand beneath the selected program step instead of overflowing to the right. */
+@media (max-width: 767px) {
+  html body .program-card,
+  html body .program-card-body,
+  html body .subprogram-card,
+  html body .subprogram-actions {
+    min-width: 0!important;
+    max-width: 100%!important;
+    box-sizing: border-box!important;
+  }
+  html body .subprogram-card:has(.cro-progress-panel:not([hidden])) {
+    grid-template-columns: minmax(0,1fr)!important;
+    width: 100%!important;
+  }
+  html body .subprogram-card:has(.cro-progress-panel:not([hidden])) .subprogram-info,
+  html body .subprogram-card:has(.cro-progress-panel:not([hidden])) .subprogram-progress,
+  html body .subprogram-card:has(.cro-progress-panel:not([hidden])) .subprogram-actions {
+    grid-column: 1/-1!important;
+    grid-row: auto!important;
+    width: 100%!important;
+    min-width: 0!important;
+    justify-content: flex-start!important;
+  }
+  html body .subprogram-actions .cro-progress-wrap {
+    position: static!important;
+    display: flex!important;
+    flex-direction: column!important;
+    align-items: stretch!important;
+    width: 100%!important;
+    min-width: 0!important;
+  }
+  html body .subprogram-actions .cro-progress-panel,
+  html body .cro-progress-panel {
+    position: static!important;
+    inset: auto!important;
+    display: flex!important;
+    flex-direction: column!important;
+    align-items: stretch!important;
+    gap: 10px!important;
+    width: 100%!important;
+    max-width: 100%!important;
+    min-width: 0!important;
+    margin: 8px 0 0!important;
+    padding: 12px!important;
+    box-sizing: border-box!important;
+    overflow: visible!important;
+  }
+  html body .cro-progress-panel > *,
+  html body .cro-proof-upload,
+  html body .cro-proof-upload > *,
+  html body .cro-proof-upload input[type="file"],
+  html body .cro-progress-panel select,
+  html body .cro-progress-panel button {
+    width: 100%!important;
+    max-width: 100%!important;
+    min-width: 0!important;
+    box-sizing: border-box!important;
+  }
+  html body .cro-proof-upload {
+    display: flex!important;
+    flex-direction: column!important;
+    align-items: stretch!important;
+    gap: 8px!important;
+  }
+  html body .cro-proof-upload input[type="file"] {
+    white-space: normal!important;
+    overflow: hidden!important;
+    font-size: 12px!important;
+  }
+  html body .program-card:has(.cro-progress-panel:not([hidden])),
+  html body .program-card:has(.cro-progress-panel:not([hidden])) .program-card-body {
+    overflow: visible!important;
+  }
+}
