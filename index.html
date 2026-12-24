@@ -508,7 +508,7 @@ body.locked .app{display:none}
   #fcards .schedule-hero-field b{color:#293A4F!important}
 }
 </style>
-<link rel="stylesheet" href="./ui.css?v=10">\n<link rel="stylesheet" href="./reference-ux.css?v=3">
+<link rel="stylesheet" href="./ui.css?v=10">\n<link rel="stylesheet" href="./reference-ux.css?v=4">
 <link rel="stylesheet" href="./login-theme.css?v=3">
 <meta name="theme-color" content="#0B1F3A">
 
@@ -2387,7 +2387,7 @@ setInterval(checkForDashboardChanges, REFRESH_MS);
 window.addEventListener("error", function(){ const m=$("msg"); if(m && TOK){m.style.display="block";m.textContent="A page error occurred. Your saved data is safe; refresh the page or sign in again if the problem continues.";} });
 window.addEventListener("unhandledrejection", function(){ const m=$("msg"); if(m && TOK){m.style.display="block";m.textContent="A request could not be completed. Check your connection and try again.";} });
 </script>
-<script src="./redesign.js?v=6"></script>
+<script src="./redesign.js?v=7"></script>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA service worker registration failed', err))); }
 </script>
