@@ -1,0 +1,191 @@
+/* Styles for the pages in suite.js and the shared pieces they brought: filters, number tiles, meters, date cells.
+   Loaded last. Colours and card shapes come from the variables in ui.css and reference-ux.css. */
+html body [hidden]{display:none!important}
+html body .suite{min-width:0}
+html body .suite>section,html body .suite>div>section{margin:0 0 16px}
+html body .suite h3,html body #sover h3,html body #toolClaims h3{margin:20px 0 10px;font-size:15px;color:var(--navy)}
+html body .suite section>h2{margin-top:0}
+html body .filters{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 14px;align-items:flex-end}
+html body .filters label{display:grid;gap:5px;min-width:0;font-size:12.5px;font-weight:600;color:var(--ink2)}
+html body .filters label[hidden]{display:none}
+html body .filters :is(select,input){box-sizing:border-box;width:190px;max-width:100%;min-width:0;min-height:40px;margin:0;font-weight:500}
+html body .btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+html body .btn-row button,html body .row-acts button{margin:0}
+html body .row-acts{white-space:nowrap}
+html body .pager{display:flex;align-items:center;gap:8px;margin:12px 0 0}
+html body .pager button{margin:0}
+html body .pager .sub{margin-right:auto}
+html body .wrap{white-space:normal;overflow-wrap:anywhere}
+html body td.wrap{min-width:130px}
+html body td>.wrap{display:inline-block;min-width:130px;max-width:340px}
+html body .clip{display:-webkit-box;max-width:320px;min-width:140px;overflow:hidden;white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html body .keep{white-space:pre-wrap;overflow-wrap:anywhere}
+html body .dcell{display:inline-grid;gap:1px;white-space:nowrap;text-align:inherit}
+html body .dcell b{font-weight:600}
+html body .dcell small{color:var(--ink2);font-size:12px}
+html body .nodata{color:var(--ink2);font-size:12.5px}
+html body .req{color:#b3322f;font-style:normal}
+html body .flab{display:block;margin:0 0 5px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+html body .chip.bad:not(.ok):not(.pa){background:#fde5e4!important;color:#9c2420!important}
+html body .chip.ok{color:#0c6a42!important}
+html body .chip.pa{color:#855000!important}
+html body button.link{display:inline;min-height:0;margin:0;padding:2px 0;border:0;border-radius:4px;background:none!important;box-shadow:none!important;color:var(--pri);font:inherit;font-weight:600;text-align:left;white-space:normal;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;cursor:pointer}
+html body button.link:hover{text-decoration-color:currentColor;transform:none;filter:none}
+html body .load-error{padding:12px 14px;border:1px solid #f0c9c7;border-radius:12px;background:#fff5f4;color:#7d1f1c}
+html body .load-error p{margin:0 0 8px}
+html body [aria-busy=true]{opacity:.6;transition:opacity .2s .15s}
+
+/* number tiles */
+html body .num-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 16px}
+html body .num-tiles .num-tile{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:start;gap:3px;align-content:start;min-width:0;min-height:0;margin:0;padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:#fff!important;box-shadow:none!important;color:var(--navy)!important;font:inherit;text-align:left;white-space:normal}
+html body .num-tiles .num-tile span{font-size:12.5px;font-weight:600;color:var(--ink2)}
+html body .num-tiles .num-tile b{font-size:23px;line-height:1.2;font-weight:700;color:var(--navy);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+html body .num-tiles .num-tile small{font-size:12px;font-weight:500;color:var(--soft-ink)}
+html body .num-tiles button.num-tile:hover{border-color:var(--pri);background:#f5f8ff!important;transform:none}
+html body :is(.num-tile,.link,.cd,.appr button):focus-visible{outline:3px solid #7aa5ff;outline-offset:2px}
+html body .meter{display:inline-block;width:64px;height:8px;margin-right:8px;border-radius:4px;background:#e2e8f5;overflow:hidden;vertical-align:middle}
+html body .meter i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--pri)}
+html body .mval{font-weight:600;font-variant-numeric:tabular-nums}
+
+/* how programs are split */
+html body .split{display:flex;gap:2px;height:14px;margin:4px 0 10px}
+html body .split i{min-width:4px;border-radius:3px}
+html body .s-completed{background:#0AA35B}html body .s-running{background:#0B5CFF}html body .s-waiting{background:#A9B6D3}html body .s-delayed{background:#D8413C}
+html body .split-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
+html body .split-key i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}
+html body .split-key b{color:var(--navy)}
+
+/* scorecard */
+html body .score-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;margin:12px 0}
+html body .score{display:grid;align-content:center;gap:4px;padding:18px;border:1px solid var(--edge);border-radius:14px;background:#f5f8ff;text-align:center}
+html body .score span{font-size:13px;font-weight:600;color:var(--ink2)}
+html body .score b{font-size:42px;line-height:1;color:var(--navy)}
+html body .score b i{font-size:15px;font-style:normal;font-weight:600;color:var(--soft-ink)}
+html body .score small{font-size:12px;color:var(--soft-ink)}
+html body .rates{display:grid;gap:0;margin:0;padding:0;list-style:none}
+html body .rates li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--edge)}
+html body .rates li:last-child{border:0}
+html body .rates li>div:first-child{display:grid;gap:2px;min-width:0}
+html body .rates small{font-size:12px;color:var(--soft-ink)}
+html body .rates .rate{flex:none;width:200px;text-align:right}
+html body .rates .rate .meter{width:100px}
+html body .rates .rate>small{display:block}
+
+/* approvals */
+html body .appr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
+html body .appr{display:flex;flex-direction:column;min-width:0;padding:14px 16px;border:1px solid var(--edge);border-radius:14px;background:#fff}
+html body .appr h3{margin:10px 0;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+html body .appr-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+html body .tag{font-size:12.5px;font-weight:650;color:var(--ink2)}
+html body .appr dl,html body .facts{display:grid;gap:7px;margin:0}
+html body :is(.appr dl,.facts)>div{display:grid;grid-template-columns:108px minmax(0,1fr);gap:10px}
+html body :is(.appr,.facts) dt{font-size:12.5px;color:var(--soft-ink)}
+html body :is(.appr,.facts) dd{margin:0;font-size:13.5px;overflow-wrap:anywhere}
+html body .steps{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink2)}
+html body .appr .btn-row{margin:auto 0 0;padding-top:12px}
+
+/* daily report, school profile, inbox */
+html body .daily-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border:1px solid var(--edge);border-radius:14px;background:#f5f8ff}
+html body .daily-top p{margin:4px 0 0}
+html body .daily-top>div{flex:1 1 280px}
+html body .daily-top button{margin:0}
+html body #schoolHead .hd{align-items:flex-start;flex-wrap:wrap;margin:6px 0 14px}
+html body #schoolHead h3{margin:0;font-size:20px;color:var(--navy)}
+html body #schoolHead p{margin:4px 0 0}
+html body #sl[data-mode=o] #sres>h3,html body #sl.listing #sres,html body #sl.listing .school-lookup-tools,html body #schoolTabs[hidden]{display:none!important}
+html body .two-col>div{min-width:0;padding:14px 16px;border:1px solid var(--edge);border-radius:14px;background:#fff}
+html body .two-col>div>h3:first-child{margin-top:0}
+html body .pending li{background:#fff}
+html body .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px}
+html body .two-col .hd h3{margin:0}
+html body .pending{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+html body .pending li{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);gap:12px;padding:9px 12px;border:1px solid var(--edge);border-radius:10px;font-size:13.5px}
+html body .notice{margin:0 0 10px;padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:#fff;color:var(--ink)}
+html body .notice.unread{border-left:4px solid var(--pri);background:#f5f8ff}
+html body .notice [data-lines]{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+html body .notice small{color:var(--soft-ink);font-size:12px}
+html body #noticeBar:not([hidden]){position:fixed;right:20px;bottom:20px;z-index:85;display:flex;align-items:center;gap:10px;max-width:min(460px,calc(100vw - 32px));box-sizing:border-box;padding:10px 12px 10px 16px;border-radius:14px;background:#0B1739;color:#fff;box-shadow:0 14px 34px rgba(11,23,57,.35);font-size:13.5px;font-weight:600}
+html body #noticeBar button{flex:none;margin:0}
+html body #noticeBar button.ghost{background:transparent!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important}
+html body :is(.schedule-hero-kicker,.schedule-hero-shift,.hero-step){white-space:nowrap}
+html body .hero-step{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+html body .hero-step button{width:36px;height:36px;min-height:0;margin:0;padding:0;border-radius:10px;font-size:18px;line-height:1}
+html body .hero-step button:disabled{opacity:.4}
+
+/* activity log */
+html body .diff summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:13px}
+html body .diff table{width:100%;min-width:0!important;margin:8px 0 0;font-size:12.5px;border-collapse:collapse}
+html body .diff :is(th,td){padding:6px 8px;border-bottom:1px solid var(--edge);text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;font-size:12.5px;text-transform:none;letter-spacing:0;background:none;position:static}
+html body .yes{font-weight:650;color:#0c6a42}html body .no{color:var(--soft-ink)}
+html body dialog.wide{width:min(720px,calc(100% - 24px))}
+html body .sec-tabs{max-width:100%;overflow-x:auto}
+html body #schoolTabs{max-width:100%;overflow-x:auto}
+html body #schoolTabs .tb,html body .sec-tabs .tb{flex:0 0 auto;white-space:nowrap}
+
+/* program detail: headings and school names stay in view */
+html body .det-wrap{max-height:72vh;overflow:auto}
+html body #det thead th{position:sticky;top:0;z-index:2;background:#eef3ff}
+html body #det tbody th{position:sticky;left:0;z-index:1;background:#fff;color:var(--navy);font-size:13px!important;font-weight:600;text-align:left;text-transform:none!important;letter-spacing:0!important;white-space:normal;min-width:170px}
+html body #det thead th:first-child{left:0;z-index:3}
+html body .det-cards{display:none}
+html body .det-cards details{margin:0 0 10px;border:1px solid var(--edge);border-radius:12px;background:#fff}
+html body .det-cards summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+html body .det-cards summary span{display:grid;gap:2px;min-width:0}
+html body .det-cards small{color:var(--soft-ink);font-size:12.5px}
+html body .det-cards ul{margin:0;padding:0 14px 10px;list-style:none}
+html body .det-cards li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--edge);font-size:13.5px}
+
+#printArea{display:none}
+@media(max-width:1099px){html body .two-col{grid-template-columns:minmax(0,1fr)}}
+/* Tablets: wide tables wrap inside the page instead of hiding their last column. */
+@media(min-width:768px) and (max-width:1099px){
+  html body :is(#security,#approvals,#manage) .scroll table{min-width:0!important;width:100%}
+  html body :is(#security,#approvals,#manage) .scroll :is(th,td){min-width:0!important;padding-inline:8px!important;white-space:normal!important}
+  html body :is(#security,#approvals,#manage) .scroll .meter{min-width:0}
+  html body :is(#security .log,#approvals table) td:first-child{min-width:86px!important}
+  html body :is(#security,#approvals,#manage) .scroll th{letter-spacing:.02em}
+}
+@media(max-width:1099px){html body button.link{padding:7px 0}html body summary{min-height:32px}}
+@media(min-width:768px) and (max-width:1099px){html body table.cardify:has(td button) td.none{display:none!important}}
+@media(max-width:767px){
+  html body .det-wrap{display:none}html body .det-cards{display:block}
+  html body .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .filters :is(select,input){width:100%}
+  html body .num-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  html body .score-row{grid-template-columns:minmax(0,1fr)}
+  html body .rates li{flex-wrap:wrap;gap:6px 12px}html body .rates .rate{width:100%;text-align:left}html body .rates .rate>small{display:inline;margin-left:8px}
+  html body .pending li{grid-template-columns:minmax(0,1fr);gap:4px}
+  html body td>.wrap,html body .clip,html body td.wrap{min-width:0;max-width:100%}
+  html body table.cardify td.none{display:none!important}
+  html body table.cardify td .meter{margin-left:auto}
+  html body .schedule-hero-top{flex-wrap:wrap;gap:6px 10px}
+  html body .dcell{justify-items:end}
+  html body #noticeBar:not([hidden]){left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom))}
+  html body #noticeBar span{flex:1;min-width:0}
+  /* the round + button books a visit on phones, so the header does not repeat it */
+  html body .top .acts2>#newbk{display:none!important}
+}
+@media(max-width:359px){html body .filters{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  body.print-doc>*:not(#printArea){display:none!important}
+  body.print-doc{background:#fff!important}
+  body.print-doc #printArea{display:block;color:#111;font:11pt/1.45 Inter,"Segoe UI",sans-serif}
+  #printArea header{margin:0 0 14pt;border-bottom:1.5pt solid #0B1739}#printArea h1{margin:4pt 0;font-size:19pt}#printArea h2{margin:14pt 0 6pt;font-size:13pt;break-after:avoid}#printArea h2::before{display:none!important}
+  #printArea section{margin:0 0 10pt!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;break-inside:auto!important}
+  #printArea table{display:table!important;width:100%!important;min-width:0!important;border-collapse:collapse;font-size:9.5pt}#printArea thead{display:table-header-group!important}#printArea tbody{display:table-row-group!important}
+  #printArea tr{display:table-row!important;break-inside:avoid;border:0!important}#printArea tr:has(th){display:table-row!important}#printArea :is(th,td){display:table-cell!important;padding:4pt 6pt!important;border-bottom:.5pt solid #bbb!important;text-align:left!important;white-space:normal!important;vertical-align:top}#printArea td::before{display:none!important}
+  #printArea .scroll{overflow:visible!important;border:0!important}#printArea td>.wrap,#printArea .clip{display:inline;max-width:none;min-width:0}
+  #printArea button,#printArea details{display:none!important}
+  #printArea .num-tiles{grid-template-columns:repeat(4,1fr);gap:6pt}#printArea .num-tile{padding:6pt 8pt!important;break-inside:avoid}#printArea .num-tiles .num-tile b{font-size:14pt}
+  #printArea :is(.meter,.split,.split-key i,.chip,.meter i,.split i){print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #printArea footer{margin-top:14pt;font-size:9pt;color:#444}
+}
+
+/* the menu has more lines now, so it keeps less empty space */
+@media(min-width:1100px){html body #featureDrawer #drawerLinks{margin:4px 0 0}html body #featureDrawer #drawerLinks .dgHead{min-height:27px}}
+html body #hubAcct .me{max-width:none;flex-wrap:wrap}html body #hubAcct #meName{max-width:none;overflow:visible;white-space:normal}html body #hubAcct #outAll{margin:0}
+html body dialog small{font-size:12px}
+/* Readable contrast: grey chips, initials and the percentage on school cards. */
+html body .chip:not(.ok):not(.pa):not(.bad):not(.no){color:#4b5a72}
+html body :is(.av,.stAv){box-shadow:inset 0 0 0 40px rgba(0,0,0,.2)}
+html body .stPct,html body .stPct small{color:var(--ink)!important}

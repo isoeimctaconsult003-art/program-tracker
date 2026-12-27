@@ -1,7 +1,7 @@
 /* EIMCTA Operations Suite — design system v2. Loaded LAST; overrides legacy layers. No IDs/JS hooks changed. */
 :root{
-  --bg:#E6E9EF;--surface:#fff;--line:#d3d9e2;--line2:#e8ebf1;--ink:#2B3036;--ink2:#454b5a;--mute:#667184;--steel:#A7B1BE;
-  --brand:#0B1F3A;--brand2:#2563EB;--brand-soft:#e3ecff;--accent:#38BDF8;--green:#1FA971;--amber:#F5A524;--red:#EF6B5F;--teal:#0EA5A4;
+  --bg:#EAEFFC;--surface:#fff;--line:#d3d9e2;--line2:#e8ebf1;--ink:#2B3036;--ink2:#454b5a;--mute:#667184;--steel:#A7B1BE;
+  --brand:#0B1F3A;--brand2:#0B5CFF;--brand-soft:#e3ecff;--accent:#38BDF8;--green:#1FA971;--amber:#F5A524;--red:#EF6B5F;--teal:#0EA5A4;
   --ok:#1FA971;--warn:#e9a23b;--bad:#d9455b;
   --r-lg:18px;--r:12px;--r-sm:9px;--sbw:272px;
   --sh1:0 1px 2px rgba(20,38,60,.05),0 1px 1px rgba(20,38,60,.03);
@@ -23,7 +23,7 @@ html body .hdr{display:flex;gap:8px;margin:0}
 html body .iconbtn{position:relative;width:40px;height:40px;min-height:0;margin:0;padding:0;display:grid;place-items:center;border-radius:11px;background:var(--surface);color:var(--ink2);border:1px solid var(--line);box-shadow:var(--sh1)}
 html body .iconbtn:hover{color:var(--brand2);border-color:#b9c4d4;background:#fff;filter:none}
 html body .iconbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-html body #bellN{top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--bad);border:2px solid var(--bg);font-size:10px}
+html body #bellN{top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--bad);border:2px solid var(--bg);font-size:11px}
 html body #featureMenuBtn{display:none!important}
 html body .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0 18px;max-width:1360px}
 html body .top h1{margin:0;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
@@ -35,7 +35,7 @@ html body .who:empty{display:none}
 
 /* ---------- sidebar (existing role-aware drawer) ---------- */
 html body #featureShade{display:none!important}
-html body #featureDrawer{position:fixed!important;z-index:70!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:var(--sbw)!important;max-width:var(--sbw)!important;height:auto!important;transform:none!important;visibility:visible!important;display:flex!important;flex-direction:column;overflow:hidden!important;padding:20px 14px 14px!important;border:0!important;border-radius:0!important;background:linear-gradient(185deg,#1F3B5C 0%,#0B1F3A 62%,#081628 100%)!important;box-shadow:none!important;color:#fff}
+html body #featureDrawer{position:fixed!important;z-index:70!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:var(--sbw)!important;max-width:var(--sbw)!important;height:auto!important;transform:none!important;visibility:visible!important;display:flex!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:0;overflow:hidden!important;padding:20px 14px 14px!important;border:0!important;border-radius:0!important;background:linear-gradient(185deg,#1F3B5C 0%,#0B1F3A 62%,#081628 100%)!important;box-shadow:none!important;color:#fff}
 html body #featureDrawer .drawerHead{display:flex;align-items:center;padding:2px 6px 18px!important;margin:0;border:0}
 html body #featureDrawer .drawerBrand{display:flex;align-items:center;gap:11px}
 html body #featureDrawer .drawerBrand img{width:40px!important;height:40px!important;border-radius:11px;background:#fff;padding:3px;object-fit:contain}
@@ -47,8 +47,8 @@ html body .drawerUser .av{flex:none;width:32px;height:32px;border-radius:50%;dis
 html body .drawerUser .un{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 html body .drawerUser .un span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body .drawerUser .un small{color:rgba(255,255,255,.55);font-weight:500;font-size:11px;text-transform:capitalize}
-html body #featureDrawer #drawerLinks{display:flex!important;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto!important;overflow-x:hidden!important;padding:0 0 10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
-html body #featureDrawer #drawerLinks .drawerGroup{display:block!important;flex:none;margin:16px 8px 6px;color:rgba(255,255,255,.42);font-size:10.5px;font-weight:700;letter-spacing:.1em}
+html body #featureDrawer #drawerLinks{order:0;width:auto;display:flex!important;flex-flow:column nowrap!important;flex:1 1 auto;min-height:0;overflow-y:auto!important;overflow-x:hidden!important;padding:0 0 10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+html body #featureDrawer #drawerLinks .drawerGroup{display:block!important;flex:none;margin:16px 8px 6px;color:rgba(255,255,255,.42);font-size:11px;font-weight:700;letter-spacing:.1em}
 html body #featureDrawer #drawerLinks .drawerLink{position:relative;display:flex!important;flex:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:40px!important;margin:1px 0;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.74);font-size:13.5px;font-weight:500;text-align:left;transition:background .15s,color .15s}
 html body #featureDrawer #drawerLinks .drawerLink:hover{background:rgba(255,255,255,.09);color:#fff}
 html body #featureDrawer .drawerLink:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -69,8 +69,12 @@ html body h3{color:var(--ink);letter-spacing:-.01em}
 html body .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
 html body .hd h2{margin:0}
 html body .sub{color:var(--mute);font-size:13px}
-html body .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
-html body .g2>section{margin:0}
+html body .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:20px}
+html body .g2>section{margin:0;min-width:0}
+html body #tools{padding:0;border:0;background:none;box-shadow:none}
+html body #tools .g2{margin:0 0 14px;gap:14px}
+html body #tools .g2>section{margin:0}
+html body #tools .tool-alert{padding:9px 12px;margin:0 0 8px}
 html body .list{max-height:460px;padding-right:6px}
 
 /* dashboard grid */
@@ -111,7 +115,7 @@ html body .rp{font-weight:700;color:var(--ink)}
 
 /* ---------- controls ---------- */
 html body button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--brand2);background:var(--brand2);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:-.005em;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s}
-html body button:hover{background:#1D4FD8;border-color:#1D4FD8;filter:none;box-shadow:0 6px 16px -6px rgba(37,99,235,.5)}
+html body button:hover{background:#0B5CFF;border-color:#0B5CFF;filter:none;box-shadow:0 6px 16px -6px rgba(11,92,255,.5)}
 html body button:active{transform:translateY(1px)}
 html body button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
 html body button.ghost,html body .hd>button,html body button.secondary{background:var(--surface);color:var(--ink2);border-color:var(--line);box-shadow:var(--sh1)}
@@ -122,14 +126,14 @@ html body button:focus-visible,html body a:focus-visible{outline:3px solid rgba(
 html body input,html body select,html body textarea{min-height:42px;padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;transition:border-color .15s,box-shadow .15s}
 html body input[type=checkbox],html body input[type=radio]{min-height:0;accent-color:var(--brand2)}
 html body input:hover,html body select:hover{border-color:#b4bcc9}
-html body input:focus,html body select:focus,html body textarea:focus{outline:0;border-color:var(--brand2);box-shadow:0 0 0 4px rgba(37,99,235,.16)}
+html body input:focus,html body select:focus,html body textarea:focus{outline:0;border-color:var(--brand2);box-shadow:0 0 0 4px rgba(11,92,255,.16)}
 html body input::placeholder{color:#A5B1C0}
 html body .fl{display:block;margin-bottom:14px}
 html body .fl>span{display:block;margin-bottom:6px;font-size:12.5px;font-weight:600;color:var(--ink2)}
 html body .fl input{width:100%}
 
 /* tab/segment bar */
-html body #segbar{display:flex;gap:4px;margin:0 0 20px;padding:4px;width:max-content;max-width:100%;overflow-x:auto;background:#d6dce6;border-radius:12px;scrollbar-width:none}
+html body #segbar{display:flex;gap:4px;margin:0 0 20px;padding:4px;width:max-content;max-width:100%;overflow-x:auto;background:#DCE5FC;border-radius:12px;scrollbar-width:none}
 html body #segbar::-webkit-scrollbar{display:none}
 html body #segbar button{flex:none;min-height:36px;margin:0;padding:0 16px;border-radius:9px;border:0;background:transparent;color:var(--ink2);font-size:13px;font-weight:550;box-shadow:none}
 html body #segbar button:hover{background:rgba(255,255,255,.6);color:var(--ink)}
@@ -157,6 +161,11 @@ html body a{color:var(--brand2)}
 
 /* ---------- dialogs ---------- */
 html body dialog{border:0;border-radius:22px;padding:0;color:var(--ink);background:var(--surface);box-shadow:0 30px 80px -20px rgba(19,41,67,.5)}
+html body #rescheduleForm{padding:20px}html body #rescheduleDialog{width:min(440px,calc(100% - 24px))}
+html body dialog form>label:not(.fl):not(.sub){display:block;margin:12px 0 6px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+html body dialog textarea{width:100%;box-sizing:border-box}
+html body dialog .acts{margin-top:16px}
+html body dialog{max-height:calc(100dvh - 32px);overflow:auto}
 html body dialog::backdrop{background:rgba(8,22,40,.55);backdrop-filter:blur(4px)}
 html body dialog h2,html body dialog h3{color:var(--ink)}
 
@@ -184,18 +193,23 @@ html body #lg_msg{margin:14px 0 0;min-height:18px;font-size:13px;color:var(--bad
   :root{--sbw:80px}
   html body .app{padding:0 22px 56px}
   html body .topbar{margin:0 -22px;padding:0 22px}
-  html body #featureDrawer{padding:16px 12px!important}
-  html body #featureDrawer .drawerHead{justify-content:center;padding:2px 0 14px!important}
-  html body #featureDrawer .drawerBrand>div,html body #featureDrawer .drawerFoot,html body .drawerUser .un{display:none}
-  html body #featureDrawer .drawerUser{justify-content:center;padding:8px!important}
-  html body #featureDrawer #drawerLinks .drawerLink{justify-content:center;padding:10px}
-  html body #featureDrawer #drawerLinks .drawerLink>span:last-child{display:none}
-  html body #featureDrawer #drawerLinks .drawerGroup{height:1px;margin:10px 10px;font-size:0;background:rgba(255,255,255,.12)}
-  html body #featureDrawer .drawerLink.on::before{left:-12px}
+  html body #featureDrawer:not(.open){padding:64px 12px 16px!important}
+  html body #featureDrawer:not(.open) .drawerHead{justify-content:center;padding:2px 0 14px!important}
+  html body #featureDrawer:not(.open) .drawerBrand>div,html body #featureDrawer:not(.open) .drawerFoot,html body #featureDrawer:not(.open) .drawerUser .un{display:none}
+  html body #featureDrawer:not(.open) .drawerUser{justify-content:center;padding:8px!important}
+  html body #featureDrawer:not(.open) #drawerLinks .drawerLink{justify-content:center;padding:10px}
+  html body #featureDrawer:not(.open) #drawerLinks .drawerLink>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html body #featureDrawer:not(.open) #drawerLinks .drawerGroup{height:1px;margin:10px 10px;font-size:0;background:rgba(255,255,255,.12)}
+  html body #featureDrawer:not(.open) .drawerLink.on::before{left:-12px}
   html body #ov>.schedule-hero-section,html body #ov>.glance-section{grid-column:1/-1}
   html body #ov .ovrow2{grid-template-columns:1fr 1fr}
-  html body .g2{grid-template-columns:1fr}
+  html body .g2{grid-template-columns:minmax(0,1fr)}
   html body #fab{right:22px;bottom:22px}
+  html body #featureDrawer.open{width:264px!important;max-width:264px!important;z-index:95!important;box-shadow:24px 0 60px rgba(5,14,28,.35)!important}
+  html body #featureDrawer.open #drawerClose{display:grid!important;place-items:center;margin-left:auto;width:40px;height:40px;min-height:0;padding:0;border-radius:10px;background:rgba(255,255,255,.1);border:0;color:#fff;font-size:22px;box-shadow:none}
+  html body #featureShade.open{display:block!important;position:fixed;inset:0;z-index:90!important;background:rgba(8,22,40,.5)}
+  html body #featureMenuBtn{display:grid!important;position:fixed;left:18px;top:14px;width:44px;height:44px}
+  html body .topbar{z-index:75}
 }
 
 /* ---------- mobile ---------- */
@@ -217,10 +231,10 @@ html body #lg_msg{margin:14px 0 0;min-height:18px;font-size:13px;color:var(--bad
   html body #fcards .schedule-hero{padding:18px;border-radius:14px}
   html body #fcards .schedule-hero-time strong{font-size:28px}
   html body #ov .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  html body #ov .glance-tile{padding:11px 10px}
-  html body #ov .glance-tile b{font-size:20px}
-  html body #ov .glance-tile span{font-size:9.5px}
-  html body .g2{grid-template-columns:1fr;gap:14px}
+  
+  
+  
+  html body .g2{grid-template-columns:minmax(0,1fr);gap:14px}
   html body #segbar{margin:0 -16px 14px;padding:2px 16px 6px;width:auto;background:none;border-radius:0}
   html body #segbar button{border:1px solid var(--line);background:#fff;border-radius:99px}
   html body #segbar button.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -233,7 +247,7 @@ html body #lg_msg{margin:14px 0 0;min-height:18px;font-size:13px;color:var(--bad
   html body #featureDrawer .drawerLink.on::before{left:-14px}
   /* bottom tab bar */
   html body #bnav{display:flex!important;position:fixed;left:0;right:0;bottom:0;transform:none;width:auto;height:auto;z-index:80;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:2px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.5) blur(16px);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:0 -8px 24px -12px rgba(20,38,60,.15)}
-  html body #bnav button{flex:1;min-height:54px;margin:0;padding:6px 0 4px;flex-direction:column;gap:3px;border:0;border-radius:12px;background:transparent;color:var(--mute);font-size:10.5px;font-weight:600;box-shadow:none}
+  html body #bnav button{flex:1;min-height:54px;margin:0;padding:6px 0 4px;flex-direction:column;gap:3px;border:0;border-radius:12px;background:transparent;color:var(--mute);font-size:11px;font-weight:600;box-shadow:none}
   html body #bnav button:hover{background:transparent;box-shadow:none}
   html body #bnav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
   html body #bnav button.on{color:var(--brand2)}
@@ -242,7 +256,7 @@ html body #lg_msg{margin:14px 0 0;min-height:18px;font-size:13px;color:var(--bad
   html body #bnav button.mid.on{color:var(--brand2)}
   html body #fab{right:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:16px}
 }
-@media(max-width:380px){html body #ov .stats{grid-template-columns:1fr 1fr}}
+
 @media(prefers-reduced-motion:reduce){html body *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 @media print{html body #bnav,html body #fab,html body #featureDrawer,html body .topbar,html body #segbar{display:none!important}html body .app{margin:0;padding:0}html body section{box-shadow:none;break-inside:avoid}}
 
@@ -265,7 +279,7 @@ html body .schedule-focus-card{flex-basis:min(88%,390px);min-height:210px;paddin
 .splashMark{position:relative;width:104px;height:104px;border-radius:26px;background:#fff;display:grid;place-items:center;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:logoReveal .9s cubic-bezier(.2,.8,.2,1) both}
 .splashMark img{width:100%;height:100%;object-fit:contain}
 .splashName{position:relative;margin-top:26px;font-size:24px;font-weight:800;letter-spacing:.24em;padding-left:.24em}
-.splashProduct{position:relative;margin-top:8px;width:100%;text-align:center;color:rgba(255,255,255,.7);font-size:10px;font-weight:700;letter-spacing:.2em}
+.splashProduct{position:relative;margin-top:8px;width:100%;text-align:center;color:rgba(255,255,255,.7);font-size:11px;font-weight:700;letter-spacing:.2em}
 .splashProduct span{color:var(--accent);padding:0 5px}
 .splashLine{position:relative;width:120px;height:3px;margin-top:30px;background:rgba(255,255,255,.16);overflow:hidden;border-radius:4px}
 .splashLine i{display:block;width:42%;height:100%;background:var(--accent);border-radius:4px;animation:loadLine 1.25s ease-in-out infinite}
@@ -280,8 +294,37 @@ html body .schedule-focus-card{flex-basis:min(88%,390px);min-height:210px;paddin
   table.cardify td{display:flex;justify-content:space-between;align-items:center;gap:12px;white-space:normal!important;border:0!important;padding:5px 0!important;background:none!important;text-align:right;min-width:0!important}
   table.cardify td::before{content:attr(data-l);flex:none;max-width:42%;text-align:left;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
   table.cardify td:empty{display:none}
+  table.cardify td:has(button){flex-wrap:wrap;justify-content:flex-end;gap:8px}
+  table.cardify td:has(button)::before{margin-right:auto}
+  table.cardify td button{margin:0!important;white-space:nowrap}
+  table.cardify td[data-l='']::before{display:none}
   .scroll:has(table.cardify),.my-schedules-scroll{border:0;max-height:none;background:none;overflow:visible}
 }
+
+/* tablets: tables that carry buttons become two columns of cards, so no action sits off-screen */
+@media(min-width:768px) and (max-width:1099px){
+  .scroll:has(table.cardify td button),#cal .scroll,.my-schedules-scroll:has(table.cardify td button){border:0!important;background:none;max-height:none;overflow:visible}
+  :is(#cal table,table:has(td button)).cardify{display:block;min-width:0!important;width:100%}
+  :is(#cal table,table:has(td button)).cardify tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  :is(#cal table,table:has(td button)).cardify thead,:is(#cal table,table:has(td button)).cardify tr:has(th){display:none}
+  :is(#cal table,table:has(td button)).cardify tr{display:block;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+  :is(#cal table,table:has(td button)).cardify td{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 10px;min-width:0!important;padding:5px 0!important;border:0!important;background:none!important;white-space:normal!important;text-align:right}
+  :is(#cal table,table:has(td button)).cardify td::before{content:attr(data-l);margin-right:auto;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  :is(#cal table,table:has(td button)).cardify td:empty{display:none}
+  :is(#cal table,table:has(td button)).cardify td button{margin:0}
+  html body .calbar select{width:auto;flex:1 1 47%}
+}
+@media(min-width:1100px){
+  table.cardify td:has(button+button,.chip+button){white-space:normal!important;min-width:190px}
+  .my-schedules-scroll table.cardify,#cal table.cardify{min-width:0}
+  table.cardify td button{margin:2px 4px 2px 0}
+}
+@media(max-width:767px){
+  html body .calbar{gap:8px}
+  html body .calbar select{flex:1 1 calc(50% - 4px);width:auto;min-width:0}
+  html body .calbar b{flex:1;min-width:0}
+}
+@media(max-width:389px){html body .calbar select{flex-basis:100%}}
 
 /* ---------- split-screen login (desktop) ---------- */
 html body .lg-hero{display:none}
@@ -369,12 +412,12 @@ html body #sres>p.sub+button.ghost,html body #sres>button.ghost{margin:4px 8px 4
   html body #sres .sk{gap:8px;margin-bottom:14px}
   html body #sres .sk>div{padding:11px 12px;border-radius:12px}
   html body #sres .sk b{font-size:21px}
-  html body #sres .sk span{font-size:9.5px;letter-spacing:.05em}
+  html body #sres .sk span{font-size:11px;letter-spacing:.05em}
 }
 
 /* ---------- sidebar: calmer rhythm ---------- */
 html body #featureDrawer #drawerLinks{gap:0;padding-right:2px}
-html body #featureDrawer #drawerLinks .drawerGroup{margin:0!important;padding:18px 10px 8px;color:rgba(167,177,190,.75);font-size:10.5px;font-weight:700;letter-spacing:.12em;border-top:1px solid rgba(255,255,255,.08)}
+html body #featureDrawer #drawerLinks .drawerGroup{margin:0!important;padding:18px 10px 8px;color:rgba(167,177,190,.75);font-size:11px;font-weight:700;letter-spacing:.12em;border-top:1px solid rgba(255,255,255,.08)}
 html body #featureDrawer #drawerLinks .drawerGroup:first-child{border-top:0;padding-top:6px}
 html body #featureDrawer #drawerLinks .drawerLink{min-height:38px!important;margin:1px 0;padding:0 10px;gap:12px;font-size:13.5px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.72)}
 html body #featureDrawer #drawerLinks .drawerLink .drawerIcon{width:18px;height:18px;opacity:.85}
@@ -394,7 +437,7 @@ html body .stk small{font-size:12px;color:var(--mute)}
 html body .sbtop{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
 html body .sbtop .sub{margin:0;font-weight:500;color:var(--ink2)}
 html body .sbctl{display:flex;gap:10px;flex-wrap:wrap}
-html body .chips{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:#d6dce6}
+html body .chips{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:#DCE5FC}
 html body .chips button{min-height:32px;padding:0 14px;margin:0;border:0;border-radius:8px;background:transparent;color:var(--ink2);font-size:12.5px;font-weight:550;box-shadow:none}
 html body .chips button:hover{background:rgba(255,255,255,.6);box-shadow:none;color:var(--ink)}
 html body .chips button.on{background:#fff;color:var(--brand);font-weight:650;box-shadow:var(--sh1)}
@@ -405,7 +448,7 @@ html body #sbwrap{padding:4px 2px 0}
 /* ---------- collapsible sidebar groups ---------- */
 html body #featureDrawer #drawerLinks .dgroup{flex:none;border-top:1px solid rgba(255,255,255,.08);padding:4px 0 2px}
 html body #featureDrawer #drawerLinks .dgroup:first-child{border-top:0}
-html body #featureDrawer #drawerLinks .dgHead{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:34px;margin:0;padding:0 10px;border:0;border-radius:8px;background:transparent;box-shadow:none;color:rgba(167,177,190,.8);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:left}
+html body #featureDrawer #drawerLinks .dgHead{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:34px;margin:0;padding:0 10px;border:0;border-radius:8px;background:transparent;box-shadow:none;color:rgba(167,177,190,.8);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:left}
 html body #featureDrawer #drawerLinks .dgHead:hover{background:rgba(255,255,255,.06);color:#fff;box-shadow:none}
 html body #featureDrawer #drawerLinks .dgHead:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 html body .dgChev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s}
@@ -416,65 +459,63 @@ html body .dgroup.collapsed .dgItems{grid-template-rows:0fr}
 html body .dgroup.collapsed .dgIn{visibility:hidden;transition:visibility 0s .24s}
 html body .dgroup:not(.collapsed) .dgHead{margin-bottom:2px}
 @media(min-width:768px) and (max-width:1099px){
-  html body #featureDrawer #drawerLinks .dgHead{display:none}
-  html body .dgroup.collapsed .dgItems{grid-template-rows:1fr}
-  html body .dgroup.collapsed .dgIn{visibility:visible}
+  html body #featureDrawer:not(.open) #drawerLinks .dgHead{display:none}
+  html body #featureDrawer:not(.open) .dgroup.collapsed .dgItems{grid-template-rows:1fr}
+  html body #featureDrawer:not(.open) .dgroup.collapsed .dgIn{visibility:visible}
 }
 @media(prefers-reduced-motion:reduce){html body .dgItems,html body .dgChev{transition:none}}
 
 
 /* ---------- life: colour where it carries meaning ---------- */
-html body{background:radial-gradient(900px 420px at 88% -80px,rgba(37,99,235,.16),transparent 70%),radial-gradient(700px 360px at 30% -120px,rgba(14,165,164,.10),transparent 70%),var(--bg)!important;background-attachment:fixed!important}
-html body .topbar{background:rgba(238,242,250,.78)}
-html body h2::before{content:"";display:inline-block!important;width:4px;height:16px;border-radius:3px;background:linear-gradient(180deg,#2563EB,#0EA5A4);flex:none}
+html body h2::before{content:"";display:inline-block!important;width:4px;height:16px;border-radius:3px;background:linear-gradient(180deg,#0B5CFF,#0EA5A4);flex:none}
 html body .hd h2::before,html body .lg-card h2::before,html body #pi>h2::before{display:none!important}
-html body .progress-main b{background:linear-gradient(90deg,#2563EB,#0EA5A4);-webkit-background-clip:text;background-clip:text;color:transparent}
-html body #fab{background:linear-gradient(135deg,#2563EB,#0EA5A4);box-shadow:0 14px 28px -8px rgba(37,99,235,.6)}
-html body #fab:hover{background:linear-gradient(135deg,#1D4FD8,#0b918f)}
+html body .progress-main b{background:linear-gradient(90deg,#0B5CFF,#0EA5A4);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body #fab{background:linear-gradient(135deg,#0B5CFF,#0EA5A4);box-shadow:0 14px 28px -8px rgba(11,92,255,.6)}
+html body #fab:hover{background:linear-gradient(135deg,#0B5CFF,#0b918f)}
 html body button:not(.ghost):not(.iconbtn):not(.tb):not(.drawerLink):not(.dgHead):not(.eye){background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0))}
-html body #fcards .schedule-hero{background:radial-gradient(90% 120% at 100% 0%,#2563EB 0%,transparent 60%),radial-gradient(70% 90% at 0% 110%,rgba(14,165,164,.55) 0%,transparent 60%),linear-gradient(135deg,#0B1F3A 0%,#16356b 100%)}
+html body #fcards .schedule-hero{background:radial-gradient(90% 120% at 100% 0%,#0B5CFF 0%,transparent 60%),radial-gradient(70% 90% at 0% 110%,rgba(14,165,164,.55) 0%,transparent 60%),linear-gradient(135deg,#0B1F3A 0%,#16356b 100%)}
 html body #fcards .schedule-hero::after{background:rgba(56,189,248,.28)}
 html body #fcards .schedule-hero-kicker{color:#9bd8ff}
 /* colourful stat tiles */
-html body #ov .glance-tile,html body #stats .pill{--t:#2563EB;background:color-mix(in srgb,var(--t) 8%,#fff);border-color:color-mix(in srgb,var(--t) 22%,#fff);border-top:3px solid var(--t)}
+html body #ov .glance-tile,html body #stats .pill{--t:#0B5CFF;background:color-mix(in srgb,var(--t) 8%,#fff);border-color:color-mix(in srgb,var(--t) 22%,#fff);border-top:3px solid var(--t)}
 html body #ov .glance-tile b,html body #stats .pill b{color:color-mix(in srgb,var(--t) 75%,#0B1F3A)}
 html body #ov .glance-tile:nth-child(2),html body #stats .pill:nth-child(2){--t:#0EA5A4}
 html body #ov .glance-tile:nth-child(3),html body #stats .pill:nth-child(3){--t:#F5A524}
 html body #ov .glance-tile:nth-child(4),html body #stats .pill:nth-child(4){--t:#1FA971}
 html body #ov .glance-tile:nth-child(5),html body #stats .pill:nth-child(5){--t:#EF6B5F}
-html body #ov .glance-tile:nth-child(6),html body #stats .pill:nth-child(6){--t:#2563EB}
+html body #ov .glance-tile:nth-child(6),html body #stats .pill:nth-child(6){--t:#0B5CFF}
 html body .stk b{color:var(--brand)}
 html body .stk:nth-child(1){background:linear-gradient(180deg,#eef4ff,#fff)}html body .stk:nth-child(2){background:linear-gradient(180deg,#e9f8f1,#fff)}html body .stk:nth-child(3){background:linear-gradient(180deg,#fff6e3,#fff)}html body .stk:nth-child(4){background:linear-gradient(180deg,#eff2f6,#fff)}
-html body #sres .sk>div:nth-child(1){border-top:3px solid #1FA971}html body #sres .sk>div:nth-child(2){border-top:3px solid #F5A524}html body #sres .sk>div:nth-child(3){border-top:3px solid #B4BECB}html body #sres .sk>div:nth-child(4){border-top:3px solid #2563EB}
+html body #sres .sk>div:nth-child(1){border-top:3px solid #1FA971}html body #sres .sk>div:nth-child(2){border-top:3px solid #F5A524}html body #sres .sk>div:nth-child(3){border-top:3px solid #B4BECB}html body #sres .sk>div:nth-child(4){border-top:3px solid #0B5CFF}
 /* sidebar: vivid active state + tinted icons */
-html body #featureDrawer #drawerLinks .drawerLink.on{background:linear-gradient(90deg,#2563EB,#1D4FD8);color:#fff;box-shadow:0 8px 18px -8px rgba(37,99,235,.9)}
+html body #featureDrawer #drawerLinks .drawerLink.on{background:linear-gradient(90deg,#0B5CFF,#0B5CFF);color:#fff;box-shadow:0 8px 18px -8px rgba(11,92,255,.9)}
 html body #featureDrawer #drawerLinks .drawerLink.on::before{display:none}
 html body #featureDrawer #drawerLinks .drawerLink.on .drawerIcon{color:#fff}
-html body #featureDrawer #drawerLinks .dgroup:nth-child(1) .drawerIcon{color:#7db4ff}
-html body #featureDrawer #drawerLinks .dgroup:nth-child(2) .drawerIcon{color:#5eead4}
-html body #featureDrawer #drawerLinks .dgroup:nth-child(3) .drawerIcon{color:#fbbf6a}
+html body #featureDrawer #drawerLinks .dgroup:nth-child(1) .drawerIcon{color:#62A8FF}
+html body #featureDrawer #drawerLinks .dgroup:nth-child(2) .drawerIcon{color:#2EE59D}
+html body #featureDrawer #drawerLinks .dgroup:nth-child(3) .drawerIcon{color:#FFB020}
 html body #featureDrawer #drawerLinks .dgroup:nth-child(4) .drawerIcon{color:#f9a8b4}
 html body #featureDrawer #drawerLinks .drawerLink .drawerIcon{opacity:1}
-html body .drawerUser .av{background:linear-gradient(135deg,#2563EB,#0EA5A4)}
+html body .drawerUser .av{background:linear-gradient(135deg,#0B5CFF,#0EA5A4)}
 /* tabs, chips, tables, cards */
-html body #segbar button.on,html body .tabs button.tb.on,html body .chips button.on{color:#2563EB}
-html body #segbar button.on{box-shadow:inset 0 -3px 0 #2563EB,var(--sh1)}
-html body .chip{background:#e3ecff;color:#2563EB}
-html body .program-card[open]{border-color:#2563EB}
-html body .program-card[open] .program-card-chevron{background:#2563EB}
-html body .program-card-track i{background:linear-gradient(90deg,#2563EB,#38BDF8)}
-html body .subprogram-progress>span>i{background:#2563EB}
+html body #segbar button.on,html body .tabs button.tb.on,html body .chips button.on{color:#0B5CFF}
+html body #segbar button.on{box-shadow:inset 0 -3px 0 #0B5CFF,var(--sh1)}
+html body .chip{background:#e3ecff;color:#0B5CFF}
+html body .program-card[open]{border-color:#0B5CFF}
+html body .program-card[open] .program-card-chevron{background:#0B5CFF}
+html body .program-card-track i{background:linear-gradient(90deg,#0B5CFF,#38BDF8)}
+html body .subprogram-progress>span>i{background:#0B5CFF}
 html body tbody tr:hover td:not(.c){background:#eef4ff}
-html body #sres>h3::before{background:linear-gradient(180deg,#2563EB,#0EA5A4)}
-html body .iconbtn:hover{color:#2563EB;border-color:#bcd0f7}
-html body a{color:#2563EB}
-html body .lg-card #lg_go{background:linear-gradient(135deg,#2563EB,#1D4FD8)}
-html body .lg-hero{background:radial-gradient(80% 60% at 0% 0%,#2563EB 0%,transparent 62%),radial-gradient(70% 55% at 100% 100%,rgba(14,165,164,.6) 0%,transparent 60%),linear-gradient(165deg,#0f2747,#0B1F3A 70%)}
+html body #sres>h3::before{background:linear-gradient(180deg,#0B5CFF,#0EA5A4)}
+html body .iconbtn:hover{color:#0B5CFF;border-color:#bcd0f7}
+html body a{color:#0B5CFF}
+html body .lg-card #lg_go{background:linear-gradient(135deg,#0B5CFF,#0B5CFF)}
+html body .lg-hero{background:radial-gradient(80% 60% at 0% 0%,#0B5CFF 0%,transparent 62%),radial-gradient(70% 55% at 100% 100%,rgba(14,165,164,.6) 0%,transparent 60%),linear-gradient(165deg,#0f2747,#0B1F3A 70%)}
 html body .lg-hero li b{color:#7dd3fc}
 html body .lg-kicker{color:#7dd3fc}
 
 /* hero card: beat legacy !important light-card rules on all sizes */
-html body #fcards .schedule-hero{background:radial-gradient(90% 120% at 100% 0%,#2563EB 0%,transparent 60%),radial-gradient(70% 90% at 0% 110%,rgba(14,165,164,.55) 0%,transparent 60%),linear-gradient(135deg,#0B1F3A 0%,#16356b 100%)!important;color:#fff!important;border:0!important;box-shadow:var(--sh2)!important}
+html body #fcards .schedule-hero{background:radial-gradient(90% 120% at 100% 0%,#0B5CFF 0%,transparent 60%),radial-gradient(70% 90% at 0% 110%,rgba(14,165,164,.55) 0%,transparent 60%),linear-gradient(135deg,#0B1F3A 0%,#16356b 100%)!important;color:#fff!important;border:0!important;box-shadow:var(--sh2)!important}
 html body #fcards .schedule-hero .schedule-hero-kicker{background:rgba(255,255,255,.16)!important;color:#bfe6ff!important}
 html body #fcards .schedule-hero .schedule-hero-shift,html body #fcards .schedule-hero .schedule-hero-time span{background:rgba(255,255,255,.16)!important;color:#fff!important}
 html body #fcards .schedule-hero .schedule-hero-school,html body #fcards .schedule-hero .schedule-hero-program,html body #fcards .schedule-hero .schedule-hero-time strong{color:#fff!important}
@@ -489,12 +530,12 @@ html body #fcards .schedule-hero-actions button.secondary{background:rgba(255,25
 html body #pi{padding:22px}
 html body .stOverview{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:16px;margin:0 0 18px}
 html body .stOverview .stkpi{margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
-html body .stRing{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:16px;color:#fff;background:radial-gradient(90% 120% at 100% 0%,#2563EB 0%,transparent 62%),linear-gradient(135deg,#0B1F3A,#16356b);box-shadow:var(--sh2)}
+html body .stRing{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:16px;color:#fff;background:radial-gradient(90% 120% at 100% 0%,#0B5CFF 0%,transparent 62%),linear-gradient(135deg,#0B1F3A,#16356b);box-shadow:var(--sh2)}
 html body .stRing .ring{flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;position:relative}
 html body .stRing .ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#0f2a52}
 html body .stRing .ring>div{position:relative;text-align:center;line-height:1.1}
 html body .stRing .ring b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em}
-html body .stRing .ring small{font-size:10.5px;color:#9fb6d6;letter-spacing:.05em;text-transform:uppercase}
+html body .stRing .ring small{font-size:11px;color:#9fb6d6;letter-spacing:.05em;text-transform:uppercase}
 html body .ringTxt{display:flex;flex-direction:column;gap:4px;min-width:0}
 html body .ringTxt strong{font-size:15px;font-weight:650}
 html body .ringTxt span{font-size:12.5px;color:#a9bddb;line-height:1.4}
@@ -523,7 +564,8 @@ html body .stEmpty{grid-column:1/-1;padding:48px 20px;text-align:center;color:va
 @media(max-width:767px){
   html body #pi{padding:14px}
   html body .stOverview .stkpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  html body .stGrid{grid-template-columns:1fr;gap:10px}
+  html body .stGrid{grid-template-columns:minmax(0,1fr);gap:10px}
+  html body .stLeg{gap:6px 10px}
   html body .stBar{padding:10px;gap:8px}
   html body .stBar .chips{width:100%;overflow-x:auto}
   html body .stBar .chips button{flex:1;white-space:nowrap;padding:0 10px}
@@ -533,23 +575,23 @@ html body .stSearch{display:block;flex:1 1 200px;max-width:280px;min-width:160px
 html body .stSearch input{min-width:0;box-sizing:border-box}
 html body .stBar .chips{flex:none}
 @media(max-width:767px){html body .stSearch{flex:1 1 100%;max-width:none}}
-@media(max-width:767px){html body #segbar button.on{color:#fff;background:linear-gradient(135deg,#2563EB,#1D4FD8);border-color:#2563EB;box-shadow:0 6px 14px -6px rgba(37,99,235,.7)}}
+@media(max-width:767px){html body #segbar button.on{color:#fff;background:linear-gradient(135deg,#0B5CFF,#0B5CFF);border-color:#0B5CFF;box-shadow:0 6px 14px -6px rgba(11,92,255,.7)}}
 
 /* Keep the progress status editor visible outside its card. */
-html body .program-card:has(.proof-admin-menu[open]),
-html body .subprogram-card:has(.proof-admin-menu[open]){
+html body .program-card:has(.proof-admin-menu[open],.cro-progress-panel:not([hidden])),
+html body .subprogram-card:has(.proof-admin-menu[open],.cro-progress-panel:not([hidden])){
   position:relative;
   z-index:40;
   overflow:visible;
 }
-html body .program-card:has(.proof-admin-menu[open]) .program-card-body,
-html body .subprogram-card:has(.proof-admin-menu[open]) .subprogram-actions{
+html body .program-card:has(.proof-admin-menu[open],.cro-progress-panel:not([hidden])) .program-card-body,
+html body .subprogram-card:has(.proof-admin-menu[open],.cro-progress-panel:not([hidden])) .subprogram-actions{
   overflow:visible;
 }
 
 
 /* EIMCTA workspace visual refresh — UI only */
-:root{--ux-navy:#102b52;--ux-blue:#2458d6;--ux-ink:#17263d;--ux-muted:#64748b;--ux-line:#e1e8f2;--ux-bg:#f3f6fc}
+:root{--ux-navy:#102b52;--ux-blue:#0B5CFF;--ux-ink:#17263d;--ux-muted:#64748b;--ux-line:#e1e8f2;--ux-bg:#f3f6fc}
 html{scroll-behavior:smooth}
 body{color:var(--ux-ink);background:radial-gradient(900px 420px at 75% -130px,#e3ecff 0%,transparent 72%),var(--ux-bg)}
 html body .topbar{background:rgba(255,255,255,.92);border-bottom:1px solid var(--ux-line);backdrop-filter:blur(14px)}
@@ -565,7 +607,7 @@ html body .chip{border-radius:999px;font-weight:650}
 html body #featureDrawer{background:linear-gradient(180deg,#0b1d3a,#102b52 60%,#0b1d3a)!important;box-shadow:10px 0 34px rgba(7,22,47,.16)}
 html body #featureDrawer .drawerLink{border-radius:10px;transition:background .18s,transform .18s}
 html body #featureDrawer .drawerLink:hover{transform:translateX(2px);background:rgba(255,255,255,.09)}
-html body #featureDrawer .drawerLink.active,html body #featureDrawer .drawerLink.on{background:linear-gradient(100deg,#2563eb,#3185f5);box-shadow:0 6px 16px rgba(37,99,235,.25)}
+html body #featureDrawer .drawerLink.active,html body #featureDrawer .drawerLink.on{background:linear-gradient(100deg,#0B5CFF,#0B5CFF);box-shadow:0 6px 16px rgba(11,92,255,.25)}
 html body .sk{gap:10px;margin:12px 0 18px}
 html body .sk>div{border:1px solid #e4ebf5;border-radius:13px;padding:13px 15px;background:linear-gradient(145deg,#fff,#f8faff);box-shadow:0 4px 12px rgba(16,43,82,.035)}
 html body .sk>div:nth-child(1){background:linear-gradient(145deg,#effaf5,#fff)}
@@ -583,18 +625,18 @@ html body .program-card{border:1px solid #e1e8f2;border-radius:15px;background:#
 html body .program-card:hover{border-color:#c5d5ef;box-shadow:0 8px 22px rgba(16,43,82,.075)}
 html body .program-card[open]{border-color:#b9cdf2;box-shadow:0 10px 26px rgba(16,43,82,.09)}
 html body .program-card-head{min-height:70px;padding:15px 16px 19px;gap:10px}
-html body .program-group-label{padding:4px 7px;border-radius:6px;background:#eff4ff;color:#3762a7;font-size:9px;letter-spacing:.08em}
+html body .program-group-label{padding:4px 7px;border-radius:6px;background:#eff4ff;color:#3762a7;font-size:11px;letter-spacing:.08em}
 html body .program-card-main strong{font-size:14px;color:#172b49}
 html body .program-card-stats>b{font-size:14px;color:#173d78}
 html body .program-card-track{height:5px;left:16px;right:16px;bottom:8px;background:#e8edf5}
-html body .program-card-track i{background:linear-gradient(90deg,#2563eb,#55a3ff)}
+html body .program-card-track i{background:linear-gradient(90deg,#0B5CFF,#55a3ff)}
 html body .program-card-body{gap:7px;padding:10px 11px 12px;background:#fbfcff}
 html body .subprogram-card{grid-template-columns:minmax(0,1fr) 112px auto;gap:10px;padding:10px 12px;border:1px solid #e8edf5;border-radius:11px;background:#fff;transition:border-color .18s,background .18s}
 html body .subprogram-card:hover{border-color:#cbd9ed;background:#fcfdff}
 html body .subprogram-info>strong{font-size:12px;color:#33445d;font-weight:600}
 html body .subprogram-progress>span{height:6px;background:#e8edf5;border-radius:99px}
-html body .subprogram-progress>span>i{background:linear-gradient(90deg,#3269dc,#5b9bfa);border-radius:99px}
-html body .subprogram-progress small{color:#64748b;font-size:10px}
+html body .subprogram-progress>span>i{background:linear-gradient(90deg,#0B5CFF,#5b9bfa);border-radius:99px}
+html body .subprogram-progress small{color:#64748b;font-size:11px}
 html body .proof-admin-pop{border-color:#dfe7f2;box-shadow:0 16px 38px rgba(16,43,82,.18)}
 @media(max-width:767px){html body .sk{grid-template-columns:repeat(2,minmax(0,1fr))}html body .sk>div{padding:10px}html body .sk>div b{font-size:19px}html body .subprogram-card{grid-template-columns:minmax(0,1fr) auto;gap:8px}html body .subprogram-info{grid-column:1/-1}html body .subprogram-progress{grid-column:1}html body .subprogram-actions{grid-column:2;grid-row:2}}
 @media(min-width:900px){
@@ -606,10 +648,10 @@ html body .proof-admin-pop{border-color:#dfe7f2;box-shadow:0 16px 38px rgba(16,4
  html body .lg-card .fl{margin-bottom:17px}
  html body .lg-card .fl>span{display:block;margin-bottom:7px;font-size:13px;font-weight:650;color:#26374f}
  html body .lg-card input:not([type=checkbox]){height:52px;padding-left:15px;border-radius:11px;background:#fff}
- html body .lg-card #lg_go{height:54px;margin-top:18px;border-radius:11px;background:#2458d6;font-weight:700}
+ html body .lg-card #lg_go{height:54px;margin-top:18px;border-radius:11px;background:#0B5CFF;font-weight:700}
  html body .lg-card .lg-rem{margin-top:16px}
  html body .lg-card .lg-link{float:right;margin-top:-31px}
- html body .lg-hero{order:1;display:flex;padding:58px 5.2vw 48px 4.2vw;justify-content:center;background:radial-gradient(70% 60% at 90% 95%,rgba(37,99,235,.28),transparent 60%),linear-gradient(145deg,#0a1b38,#102b52 60%,#15396d)}
+ html body .lg-hero{order:1;display:flex;padding:58px 5.2vw 48px 4.2vw;justify-content:center;background:radial-gradient(70% 60% at 90% 95%,rgba(11,92,255,.28),transparent 60%),linear-gradient(145deg,#0a1b38,#102b52 60%,#15396d)}
  html body .lg-hero::before{content:"";position:absolute;left:-115px;top:-7%;height:114%;width:220px;border-radius:50%;background:#f8fafc;z-index:0}
  html body .lg-hero-brand{position:absolute;left:4.2vw;top:52px;z-index:2;font-size:13px;letter-spacing:.14em}
  html body .lg-hero-copy{width:min(640px,100%);max-width:640px;margin:auto 0;z-index:2}
@@ -647,6 +689,23 @@ html body .proof-admin-pop{border-color:#dfe7f2;box-shadow:0 16px 38px rgba(16,4
     max-width: 100%!important;
     box-sizing: border-box!important;
   }
+  html body .subprogram-card:has(.proof-admin-menu[open]) .subprogram-actions,
+  html body .proof-admin-menu[open] {
+    grid-column: 1/-1!important;
+    grid-row: auto!important;
+    width: 100%!important;
+  }
+  html body .subprogram-actions:has(.proof-admin-menu[open]) { flex-wrap: wrap!important; }
+  html body .proof-admin-menu[open]>summary { margin-left: auto; }
+  html body .subprogram-actions .proof-admin-menu[open] .proof-admin-pop {
+    position: static!important;
+    width: 100%!important;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+  html body .proof-admin-pop select,
+  html body .proof-admin-pop button,
+  html body .proof-admin-pop input[type="file"] { width: 100%!important; max-width: 100%!important; min-height: 44px!important; font-size: 14px!important; }
   html body .subprogram-card:has(.cro-progress-panel:not([hidden])) {
     grid-template-columns: minmax(0,1fr)!important;
     width: 100%!important;
@@ -712,6 +771,7 @@ html body .proof-admin-pop{border-color:#dfe7f2;box-shadow:0 16px 38px rgba(16,4
   }
 }
 
+@media(min-width:768px){
 /* Compact dashboard header: remove the empty top strip and group utility icons with page actions. */
 html body .topbar{
   position:relative!important;
@@ -725,21 +785,36 @@ html body .topbar{
   box-shadow:none!important;
   backdrop-filter:none!important;
 }
+}
 html body .top .acts2{align-items:center!important;gap:9px!important}
 html body .top .acts2>.hdr{display:flex!important;align-items:center!important;gap:8px!important;order:-1!important;margin:0 3px 0 0!important}
-html body .top .acts2>#rf{display:none!important}
+
 html body .top .acts2 .iconbtn{width:38px!important;height:38px!important;border-radius:10px!important}
-@media(max-width:767px){
-  html body .top .acts2{
-    display:flex!important;
-    width:auto!important;
-    flex:0 0 auto!important;
-    margin:0 0 0 auto!important;
-    padding:0!important;
-    gap:0!important;
-    align-self:flex-start!important;
-  }
-  html body .top .acts2>button{display:none!important}
-  html body .top .acts2>.hdr{display:flex!important;gap:8px!important;margin:0!important}
-  html body .top .acts2 .iconbtn{width:36px!important;height:36px!important}
-}
+
+/* Plain-language explanation under the progress figure */
+html body .how-counted{margin-top:10px;font-size:12px;color:var(--mute)}
+html body .how-counted summary{display:inline-flex;align-items:center;min-height:32px;cursor:pointer;color:var(--brand2);font-weight:600}
+html body .how-counted p{margin:2px 0 6px;line-height:1.5;max-width:70ch}
+@media(min-width:768px){html body #fab{display:none!important}}
+@media(max-width:767px){html body #segbar button{padding:0 12px;min-height:40px}html body .iconbtn{width:40px;height:40px}}
+
+/* Travel: records page, tab state (these styles were only in styles.css, which no page loads) */
+html body #gps.history-only #travelTabs,html body #gps.history-only #travelPanelTrip>:not(#travelHistoryInline){display:none!important}
+html body #gps.history-only #travelHistoryInline{margin-top:0!important;border-top:0!important;padding-top:0!important}
+html body .travel-tab{flex:0 0 auto;min-height:40px;margin:0;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:#fff;background-image:none!important;color:var(--ink2)}
+html body .travel-tab.on{background:#0B5CFF;border-color:#0B5CFF;color:#fff}
+html body .travel-panel[hidden],html body [id$="Box"][hidden]{display:none!important}
+html body .travel-claim-carousel{max-width:100%;overflow:hidden;touch-action:pan-y}
+html body .travel-claim-details small{display:block;color:var(--mute);font-size:11px;margin-bottom:4px}
+html body .travel-claim-details b{display:block;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+html body.drawer-open{overflow:hidden}
+@media(max-width:600px){html body #travelHistorySummary{grid-template-columns:repeat(2,minmax(0,1fr))}html body .travel-claim-card{padding:14px!important}}
+@media(max-width:767px){html body .stBar .chips{flex-wrap:wrap;overflow:visible}}
+html body .proof-file-picker{position:relative;box-sizing:border-box;overflow:hidden}
+html body .cro-progress-panel .proof-file-picker input{width:1px!important;min-width:0!important;min-height:0!important;height:1px!important;padding:0!important;right:8px}
+html body .cro-progress-panel .step-status{width:100%!important;max-width:none;min-height:40px;font-size:14px}
+html body .cro-progress-panel .cro-proof-upload,html body .cro-progress-panel .proof-edit-field{width:100%}
+html body .cro-progress-panel [data-step-save]{background:#0B5CFF!important;border-color:#0B5CFF!important;color:#fff!important}
+@media(max-width:767px){html body .tbtns{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}html body .tbtns button{width:100%;min-height:44px;margin:0}}
+@media(min-width:1100px) and (max-width:1499px){table.cardify th,table.cardify td{padding-inline:8px!important}#cal table.cardify td,.my-schedules-scroll table.cardify td{min-width:0!important}#cal table.cardify td:has(button+button){min-width:215px!important}.my-schedules-scroll table.cardify td:has(.chip+button){min-width:165px!important}}
+html body #gps.history-only>#travelApprovalPanel,html body #gps.history-only #travelApprovalPanel{display:none!important}

@@ -2,6 +2,7 @@
 html body #login .lg-card{
   position:relative!important;
   display:block!important;
+  flex:0 0 auto!important;
   width:min(440px,calc(100% - 72px))!important;
   max-width:440px!important;
   min-height:0!important;
@@ -26,6 +27,7 @@ html body #login .lg-brand-lockup{
 html body #login #lgLogo{
   display:block!important;
   flex:none!important;
+  margin:0!important;
   width:42px!important;
   height:42px!important;
   padding:3px!important;
@@ -68,7 +70,7 @@ html body #login .lg-card input:not([type=checkbox]){
 }
 html body #login .lg-card input:not([type=checkbox])::placeholder{color:#71809a!important;opacity:1}
 html body #login .lg-card .pw input{padding-right:42px!important}
-html body #login .eye{right:5px!important;color:#1f4fc1!important}
+html body #login .eye{right:5px!important;color:#0B5CFF!important}
 html body #login .lg-card .lg-rem{
   grid-column:1!important;
   grid-row:3!important;
@@ -82,7 +84,7 @@ html body #login .lg-card .lg-rem{
 }
 html body #login .lg-card .lg-rem input{
   width:13px!important;height:13px!important;min-width:13px!important;margin:0!important;
-  accent-color:#2864e8!important;
+  accent-color:#0B5CFF!important;
 }
 html body #login .lg-card #lg_fg{
   grid-column:2!important;
@@ -91,7 +93,7 @@ html body #login .lg-card #lg_fg{
   float:none!important;
   margin:0!important;
   color:#9ec2ff!important;
-  font-size:10px!important;
+  font-size:11px!important;
   font-weight:650!important;
   white-space:nowrap!important;
 }
@@ -105,13 +107,13 @@ html body #login .lg-card #lg_go{
   padding:0 14px!important;
   border:0!important;
   border-radius:8px!important;
-  background:#2861e5!important;
+  background:#0B5CFF!important;
   color:#fff!important;
   font-size:12px!important;
   font-weight:700!important;
   box-shadow:0 7px 16px rgba(37,91,220,.25)!important;
 }
-html body #login .lg-card #lg_go:hover{background:#1f55d3!important}
+html body #login .lg-card #lg_go:hover{background:#0B5CFF!important}
 html body #login #lg_msg{color:#f8caca!important}
 html body #login .lg-card #lgv_f1,
 html body #login .lg-card #lgv_f2{color:#fff!important}
@@ -120,8 +122,8 @@ html body #login .lg-card #lgv_f2 .fl>span{color:#f5f7fc!important}
 @media(max-width:480px){
 html body #login .lg-card{width:min(440px,100%)!important;padding:28px 25px 29px!important;border-radius:15px!important}
   html body #login .lg-card h2{font-size:25px!important}
-  html body #login .lg-card .lg-rem{font-size:9px!important}
-  html body #login .lg-card #lg_fg{font-size:9px!important}
+  html body #login .lg-card .lg-rem{font-size:11px!important}
+  html body #login .lg-card #lg_fg{font-size:11px!important}
 }
 
 /* Mobile login repair: keep the complete form inside its card and prevent the hero panel from stretching. */
@@ -139,7 +141,7 @@ html body #login .lg-card{width:min(440px,100%)!important;padding:28px 25px 29px
     overflow-x:hidden!important;
     overflow-y:auto!important;
     box-sizing:border-box!important;
-    background:#f6f6f2!important;
+    background:#EDF1FE!important;
   }
   html body #login .lg-card,
   html body #login .lg-card * {
@@ -226,3 +228,7 @@ html body #login .lg-card{width:min(440px,100%)!important;padding:28px 25px 29px
   html body #login .lg-card {padding:22px 18px!important}
   html body #login .lg-card h2 {font-size:25px!important}
 }
+
+/* Draft 3: the sign-in card uses the same lit edge and main action as the rest of the suite */
+html body #login:not(.hide) .lg-card.lg-card{border:1px solid transparent!important;background:linear-gradient(160deg,#0B1F4E,#081638) padding-box,linear-gradient(135deg,#3E7BFF,#A67BFF 55%,#36C7FF) border-box!important;box-shadow:0 30px 70px -20px rgba(12,30,110,.6)!important}
+html body #login:not(.hide) .lg-card #lg_go#lg_go{background:var(--beam) border-box!important;border-color:transparent!important;box-shadow:0 8px 24px -4px rgba(70,110,255,.6),0 1px 0 rgba(255,255,255,.35) inset!important}

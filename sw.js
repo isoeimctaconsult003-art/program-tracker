@@ -1,5 +1,5 @@
-const CACHE_NAME = "eimcta-ops-shell-v45";
-const APP_SHELL = ["./", "./index.html", "./nepali-patro-js.umd.js?v=1", "./manifest.json", "./icon.svg", "./logo.jpg", "./ui.css?v=11", "./reference-ux.css?v=4", "./login-theme.css?v=3", "./redesign.js?v=7"];
+const CACHE_NAME = "eimcta-ops-shell-v51";
+const APP_SHELL = ["./", "./index.html", "./nepali-patro-js.umd.js?v=1", "./manifest.json", "./icon.svg", "./logo.jpg", "./login-campus.svg", "./ui.css?v=13", "./reference-ux.css?v=10", "./login-theme.css?v=6", "./suite.css?v=1", "./suite.js?v=1", "./redesign.js?v=12", "./focus.js?v=2"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
